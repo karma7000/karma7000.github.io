@@ -13,7 +13,12 @@
    "action": "고객사(중소 브랜드)에 신청 대행·사업계획서 작성 패키지 제안. 1차 공고 뜨면 즉시 고객 리스트에 안내",
    "link": "https://www.exportvoucher.com",
    "kakao": "N",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "해외",
+   "priority": 5,
+   "role": "고객 연결",
+   "when": "예년 12~1월 모집",
+   "why": "고객사 선정을 도와 1순위로 등록한 수행기관 서비스 매출로 연결"
   },
   {
    "id": "export-voucher-provider",
@@ -28,7 +33,12 @@
    "action": "제로투원을 수행기관으로 등록 → 바우처 고객이 제로투원 컨설팅을 구매할 수 있게 됨. 2027 매출 핵심 구조",
    "link": "https://www.exportvoucher.com/portal/board/boardList?bbs_id=1",
    "kakao": "Y",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "해외",
+   "priority": 1,
+   "role": "수행기관",
+   "when": "상시 신청 · 연 6회 선정",
+   "why": "지금 바로 신청할 수 있는 유일한 해외 사업. 등록되면 바우처 고객이 제로투원 컨설팅을 바우처로 결제"
   },
   {
    "id": "startup-integrated-2027",
@@ -43,7 +53,8 @@
    "action": "통합공고에서 초기창업패키지·모두의 창업 일정 확인. 제로투원 업력(개업일) 확인해 둘 것",
    "link": "https://www.k-startup.go.kr",
    "kakao": "N",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "국내"
   },
   {
    "id": "early-startup-2027",
@@ -58,7 +69,8 @@
    "action": "업력 3년 이내면 1순위 지원. 'AI 기반 중화권·동남아 이커머스 진출 컨설팅' 사업계획서 초안을 12월에 미리 작성",
    "link": "https://www.kised.or.kr/menu.es?mid=a10205020000",
    "kakao": "Y",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "국내"
   },
   {
    "id": "modu-startup-2027",
@@ -73,7 +85,8 @@
    "action": "이미 사업자가 있다면 대상 아닐 가능성 큼. 통합공고에서 대상 조건만 확인",
    "link": "https://www.k-startup.go.kr",
    "kakao": "N",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "id": "sbiz-global-voucher-2027",
@@ -88,7 +101,12 @@
    "action": "제로투원 쇼피·라자다 스토어로 직접 신청. 사전에 소상공인확인서 발급 필요",
    "link": "https://www.sbiz24.kr",
    "kakao": "Y",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "해외",
+   "priority": 2,
+   "role": "직접 신청",
+   "when": "2027년 1월 공고 예상",
+   "why": "제로투원 쇼피·라자다 스토어가 최대 600만원 바우처를 직접 받음. 소상공인확인서(12/15까지) 먼저"
   },
   {
    "id": "sbiz-overseas-platform-2027",
@@ -103,7 +121,12 @@
    "action": "이미 쇼피 입점 → '활용지원' 트랙. 동시에 크몽 고객(셀러)에게도 신청 안내 → 컨설팅 연계",
    "link": "https://www.sbiz24.kr",
    "kakao": "N",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "해외",
+   "priority": 3,
+   "role": "직접 신청",
+   "when": "2027년 3월경 예상",
+   "why": "이미 쇼피 입점 → 마케팅비 최대 437.5만원. 운영 실적이 다음 수행기관 공모의 근거가 됨"
   },
   {
    "id": "kosmes-ecommerce-2027",
@@ -118,7 +141,12 @@
    "action": "쇼피코리아 협력 트랙 공고 확인. 크몽 셀러 고객 대상 '정부지원 + 자동화 세팅' 패키지 영업 기회",
    "link": "https://www.kosmes.or.kr",
    "kakao": "N",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "해외",
+   "priority": 4,
+   "role": "직접 신청",
+   "when": "2027년 2~3월 예상",
+   "why": "중진공·쇼피 협력 트랙으로 입점·마케팅 지원. 고비즈코리아 신청과 쇼피 신청 둘 다 필요"
   },
   {
    "id": "online-sales-2027",
@@ -133,7 +161,8 @@
    "action": "국내 판매도 병행 시 신청. 고객 소상공인에게 안내 콘텐츠로 활용(블로그 소재)",
    "link": "https://fanfandaero.kr",
    "kakao": "N",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "국내"
   },
   {
    "id": "ai-voucher-2027",
@@ -148,7 +177,8 @@
    "action": "클로드코드 자동화 솔루션을 '공급기업'으로 등록 가능한지 공고 요건 확인(기술 요건 높음)",
    "link": "https://www.nipa.kr",
    "kakao": "N",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "국내"
   },
   {
    "id": "smart-factory-2027",
@@ -163,7 +193,8 @@
    "action": "제로투원 직접 대상 아님(제조기업). 제조업 고객사에 정보 전달용",
    "link": "https://www.smart-factory.kr",
    "kakao": "N",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "국내"
   },
   {
    "id": "sbiz-policy-fund-2027",
@@ -178,7 +209,8 @@
    "action": "운영자금 필요 시만. 매출 증빙이 적으면 한도 낮음 → 우선순위 낮게",
    "link": "https://ols.semas.or.kr",
    "kakao": "N",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "id": "kotra-shopee",
@@ -193,7 +225,12 @@
    "action": "중화권·동남아 무역관 공고를 주 1회 확인. 대만·홍콩 공고는 경력과 직결",
    "link": "https://www.kotra.or.kr",
    "kakao": "N",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "해외",
+   "priority": 7,
+   "role": "직접 신청",
+   "when": "수시",
+   "why": "대만·홍콩·동남아 무역관 공고를 주 1회 확인"
   },
   {
    "id": "sbiz-cert",
@@ -208,7 +245,8 @@
    "action": "온라인 즉시 발급(무료). 1월 글로벌시장 지원 신청 전에 완료",
    "link": "https://www.sbiz24.kr",
    "kakao": "Y",
-   "checked": "2026-11-25"
+   "checked": "2026-11-25",
+   "scope": "공통"
   },
   {
    "id": "stability-voucher-2026",
@@ -223,7 +261,8 @@
    "action": "2025년 매출 1억 400만원 미만이고 2025년 말 이전 개업이면 접수 여부 확인 후 즉시 신청. 이미 받았다면 12/31 전에 잔액 사용",
    "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117908",
    "kakao": "Y",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "id": "health-care-2027",
@@ -238,7 +277,8 @@
    "action": "공고 확인 후 신청. 검진 조건의 세부 기준은 미정",
    "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148977261",
    "kakao": "N",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "id": "online-promo-2026-4",
@@ -253,7 +293,8 @@
    "action": "국내 판매 상품이 있으면 판판대로에서 바로 신청",
    "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128188",
    "kakao": "Y",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "id": "online-mall-2026-add",
@@ -268,7 +309,8 @@
    "action": "국내 판매 상품이 있으면 판판대로에서 신청",
    "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128295",
    "kakao": "N",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "id": "live-commerce-2026-add",
@@ -283,7 +325,8 @@
    "action": "판매 상품이 있으면 판판대로에서 신청",
    "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128294",
    "kakao": "N",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "id": "sba-shopee-2027",
@@ -298,7 +341,12 @@
    "action": "서울 소재 + 자체 브랜드 상품 필요(단순 유통 제외). 요건에 맞는 고객 셀러에게 안내",
    "link": "https://startuprecipe.co.kr/announcement/5810986",
    "kakao": "N",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "해외",
+   "priority": 8,
+   "role": "고객 연결",
+   "when": "2027년 3~4월 예상",
+   "why": "서울 소재 자체 브랜드 고객에게 안내 → 운영대행 연계"
   },
   {
    "id": "ai-edu-wrtn",
@@ -313,7 +361,8 @@
    "action": "보통·심화 과정 중 선택. 남은 자리는 사이트에서 확인",
    "link": "https://edu.sbiz.or.kr/edu/main/main.do",
    "kakao": "Y",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "id": "ai-edu-online",
@@ -328,7 +377,8 @@
    "action": "AI 이커머스 CS 관리, 일정·고객 관리 자동화 강의부터 수강",
    "link": "https://edu.sbiz.or.kr/edu/main/main.do",
    "kakao": "N",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "id": "ai-edu-2027",
@@ -343,7 +393,8 @@
    "action": "소상공인24 공고 확인. 강사·수행기관 참여 가능성도 함께 확인",
    "link": "https://www.sbiz24.kr",
    "kakao": "N",
-   "checked": "2026-12-09"
+   "checked": "2026-12-09",
+   "scope": "국내"
   },
   {
    "kakao": "Y",
@@ -358,7 +409,8 @@
    "expected": "2027년분 공고 확인 필요(2026년분은 2025-11-18 마감)",
    "amount": "수요기업당 최대 5,000만원 바우처의 서비스 공급",
    "action": "혁신바우처 플랫폼·중진공 공지에서 2027년분 공급기업 모집 마감 여부 확인. 놓쳤다면 다음 공고 대비 실적 정리",
-   "link": "https://www.kosmes.or.kr"
+   "link": "https://www.kosmes.or.kr",
+   "scope": "국내"
   },
   {
    "kakao": "N",
@@ -373,7 +425,12 @@
    "expected": "2026-11~12 예상(2026년분은 2025-12-05 마감)",
    "amount": "기업당 연 1회 최대 600만원 사후 실비",
    "action": "공고 확인 후 전시 참가 계획 있는 고객에게 안내 → 부스·바이어 섭외·통역 대행 제안",
-   "link": "https://akei.or.kr"
+   "link": "https://akei.or.kr",
+   "scope": "해외",
+   "priority": 9,
+   "role": "고객 연결",
+   "when": "2027년분 공고 확인",
+   "why": "전시 참가 고객에게 부스·바이어·통역 대행 제안"
   },
   {
    "kakao": "N",
@@ -388,7 +445,8 @@
    "expected": "2027-02~03 예상(2026년은 2월 말~3월 중순)",
    "amount": "소상공인 온라인 판로 지원 서비스 수행",
    "action": "분야별 자격 요건·포트폴리오 준비. 쇼피·라자다 현지화까지 묶은 서비스로 차별화",
-   "link": "https://fanfandaero.kr"
+   "link": "https://fanfandaero.kr",
+   "scope": "국내"
   },
   {
    "kakao": "N",
@@ -403,7 +461,12 @@
    "expected": "2027-02 예상(2026년 2/18~2/27)",
    "amount": "참여기업 입점·마케팅 지원 수행",
    "action": "온라인 수출 전담 3인 이상 + 쇼핑몰 공식 파트너 요건. 쇼피 파트너 등록 여부부터 확인",
-   "link": "https://kr.gobizkorea.com"
+   "link": "https://kr.gobizkorea.com",
+   "scope": "해외",
+   "priority": 6,
+   "role": "수행기관",
+   "when": "2027년 2월 예상",
+   "why": "쇼핑몰 공식 파트너·전담 3인 요건. 2~4순위 실적을 쌓은 뒤 도전"
   }
  ]
 }

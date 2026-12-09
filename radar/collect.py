@@ -13,8 +13,10 @@ S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0"
 BIZ = "https://www.bizinfo.go.kr/sii/siia/"
 
-SKIP = re.compile(r"의료|로봇|실증|석사|피지컬|스마트팜|농|수산|BuS|특례보증|협약보증|이차보전|이자|컨소시엄|자재|ESG|카드수수료|아이돌봄|중동")
+SKIP = re.compile(r"의료|로봇|실증|석사|피지컬|스마트팜|농|수산|BuS|특례보증|협약보증|이차보전|이자|ESG|카드수수료|아이돌봄|식품|가구|바이오|방산|신발|반도체|제약|건강기능|기계|조선|원전|자동차|항공|에너지|섬유|기술개발|팁스|TIPS|푸드|해외점포")
 SELL = re.compile(r"쇼피|라자다|큐텐|아마존|틱톡|이커머스|전자상거래|역직구|해외 ?온라인|글로벌 ?쇼핑몰|(물류|수출) ?바우처|이동코트라|소상공인.*(수출|해외)")
+EXPORT = re.compile(r"수출|해외|글로벌|바이어|전시회|박람회|무역|KOTRA|코트라|현지")
+OVX = re.compile(r"수출|해외|글로벌|쇼피|라자다|큐텐|아마존|틱톡|동남아|중화권|대만|홍콩|중국|역직구|바이어|전시회|박람회|무역|KOTRA|코트라")
 AI = re.compile(r"AI ?(훈련|교육|활용|홍보|맞춤|솔루션|콘텐츠|컨텐츠)|소상공인.*(AI|인공지능|교육|디지털)|생성형|중소기업.*AI")
 ONLINE = re.compile(r"라이브커머스|홈쇼핑|판판|소담스퀘어|소상공인.*(온라인|쇼핑몰|판로)|크라우드펀딩")
 SBIZ = re.compile(r"소상공인.*(바우처|정책자금|통합|비즈플러스|고용보험|경영안정|건강|립스|지원사업)|1인 ?(기업|자영업)")
@@ -33,7 +35,7 @@ PTOPIC = re.compile(r"수출|해외|글로벌|온라인|판로|쇼핑몰|커머�
 
 
 def group(t):
-    for g, rx in (("수행기관 모집", None), ("쇼피·해외판매", SELL), ("AI·교육", AI), ("온라인 판로", ONLINE), ("소상공인 지원", SBIZ)):
+    for g, rx in (("수행기관 모집", None), ("쇼피·해외판매", SELL), ("해외 진출", EXPORT), ("AI·교육", AI), ("온라인 판로", ONLINE), ("소상공인 지원", SBIZ)):
         if (PARTNER.search(t) and PTOPIC.search(t)) if rx is None else rx.search(t):
             return g
 
@@ -64,7 +66,7 @@ def bizinfo():
             ds = re.findall(r"\d{4}-\d{2}-\d{2}", period)
             if ds and ds[-1] < TODAY.isoformat():
                 continue
-            rows.append({"group": g, "title": t, "agency": td[5].get_text(strip=True), "region": m.group(1) if m else "전국",
+            rows.append({"group": g, "scope": "해외" if g in ("쇼피·해외판매", "해외 진출") or OVX.search(t) else "국내", "title": t, "agency": td[5].get_text(strip=True), "region": m.group(1) if m else "전국",
                          "period": period, "deadline": ds[-1] if ds else "", "posted": td[6].get_text(strip=True),
                          "source": "기업마당", "link": f"{BIZ}selectSIIA200Detail.do?pblancId={pid}"})
         if not got:
@@ -83,7 +85,7 @@ def edu():
         n += 1
         t = re.split(r" (?:상생협업교육|경영개선교육|전용교육장) ", m[1])[0].replace("？", "-")
         if m[3] >= TODAY.isoformat() and re.search(r"AI|커머스|온라인|해외|수출|마케팅", t):
-            rows[t] = {"group": "AI·교육", "title": t, "agency": "소상공인시장진흥공단", "region": m[4], "deadline": m[2],
+            rows[t] = {"group": "AI·교육", "scope": "해외" if OVX.search(t) else "국내", "title": t, "agency": "소상공인시장진흥공단", "region": m[4], "deadline": m[2],
                        "period": f"교육일 {m[2]} · {m[5]}", "posted": "", "source": "지식배움터", "link": url}
     if not n:
         raise ValueError("지식배움터 과정을 읽지 못함")
@@ -102,7 +104,7 @@ def shopee():
         k = re.match(r"\[[^\]]+\][^\[]*", t)
         t = (k[0] if k else t).strip()[:80]
         if d >= TODAY - timedelta(days=30) and re.search(r"웨비나|세미나|모집|지원사업|교육", t):
-            rows[a["href"]] = {"group": "쇼피·해외판매", "title": t, "agency": "쇼피코리아", "region": "온라인", "deadline": "",
+            rows[a["href"]] = {"group": "쇼피·해외판매", "scope": "해외", "title": t, "agency": "쇼피코리아", "region": "온라인", "deadline": "",
                                "period": "마감 여부 확인 필요", "posted": d.isoformat(), "source": "쇼피코리아",
                                "link": "https://shopee.kr" + a["href"]}
     if not n:
@@ -123,5 +125,5 @@ for name, fn in (("기업마당", bizinfo), ("지식배움터", edu), ("쇼피�
     rows += got
 if len(failed) == 3:
     sys.exit(1)
-rows.sort(key=lambda r: (r["deadline"] or "9999", r["group"]))
+rows.sort(key=lambda r: (r.get("scope") != "해외", r["deadline"] or "9999", r["group"]))
 OUT.write_text(json.dumps({"updated": TODAY.isoformat(), "failed": failed, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")

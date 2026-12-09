@@ -75,6 +75,22 @@
   .note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
   footer { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
   .err { color: var(--bad); }
+  .scope { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .scope-k { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  .scope button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; min-height: 40px; }
+  .scope button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
+  .scope button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sc { display: inline-block; font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; vertical-align: 2px; }
+  .sc-해외 { color: var(--accent); } .sc-국내 { color: var(--muted); } .sc-공통 { color: var(--warn); }
+  .prio { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: p; }
+  .prio li { display: grid; grid-template-columns: 2.6em minmax(0,1fr) 9.5em; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .prio .n { font-family: var(--serif); font-size: 24px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .prio li:first-child { border-color: var(--accent); }
+  .prio .t { font-weight: 500; }
+  .prio .w { color: var(--muted); font-size: 13px; }
+  .prio .when { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+  .prio .when .dd { display: block; font-weight: 700; color: var(--bad); }
+  @media (max-width: 600px) { .prio li { grid-template-columns: 2.2em minmax(0,1fr); } .prio .when { grid-column: 2; text-align: left; } }
   .tg { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; vertical-align: 1px; }
   .tg-a { color: var(--bad); } .tg-b { color: var(--ok); } .tg-c { color: var(--accent); }
   .sv { font-size: 11px; color: var(--muted); margin-right: 6px; }
@@ -89,35 +105,34 @@
   <header>
     <a class="brand" href="https://karma7000.github.io">ZERO TO ONE COMPANY</a>
     <h1>제로투원 지원사업 레이더</h1>
-    <p class="chips" style="margin:0 0 10px"><a class="chip" href="#y2027">2027 소상공인 지원</a><a class="chip" href="#connect">수행기업 로드맵</a><a class="chip" href="#live">지금 신청 가능한 공고</a><a class="chip" href="#voucher">수출바우처 수행기관</a><a class="chip" href="#contacts">담당기관 연락처</a></p>
-    <p class="lede">중화권·동남아 진출과 쇼피·라자다 이커머스를 하는 1인 기업·소상공인에게 맞는 정부지원사업과 사업 도구 모음입니다. 지금 챙길 일 <b id="l-urgent">—</b>건, 적합도 '상' <b id="l-high">—</b>건 · 마지막 점검 <b id="l-checked">—</b> (매일 오전 8시 갱신)</p>
+    <p class="chips" style="margin:0 0 10px"><a class="chip" href="#priority">해외 신청 우선순위</a><a class="chip" href="#connect">수행기업 로드맵</a><a class="chip" href="#live">지금 신청 가능한 공고</a><a class="chip" href="#voucher">수출바우처 수행기관</a><a class="chip" href="#y2027">2027 소상공인(국내)</a><a class="chip" href="#contacts">담당기관 연락처</a></p>
+    <p class="lede">중화권·동남아 진출과 쇼피·라자다 이커머스를 하는 1인 기업·소상공인에게 맞는 정부지원사업과 사업 도구 모음입니다. <b>해외 사업을 먼저</b> 보여 줍니다. 지금 챙길 일 <b id="l-urgent">—</b>건, 해외 사업 <b id="l-high">—</b>건 · 마지막 점검 <b id="l-checked">—</b> (매일 오전 8시 갱신)</p>
   </header>
+
+  <div class="scope" role="group" aria-label="보기 범위">
+    <span class="scope-k">보기</span>
+    <button type="button" data-scope="해외" aria-pressed="true">해외 (우선)</button>
+    <button type="button" data-scope="국내" aria-pressed="false">국내</button>
+    <button type="button" data-scope="전체" aria-pressed="false">전체 (해외 먼저)</button>
+  </div>
 
   <section class="tiles" aria-label="요약">
     <div class="tile hot"><div class="k">지금 챙길 일</div><div class="v" id="t-urgent">—</div></div>
-    <div class="tile"><div class="k">적합도 '상' 공고</div><div class="v" id="t-high">—</div></div>
-    <div class="tile"><div class="k">추적 중인 사업</div><div class="v" id="t-total">—</div></div>
+    <div class="tile"><div class="k">해외 사업</div><div class="v" id="t-high">—</div></div>
+    <div class="tile"><div class="k" id="t-total-k">추적 중인 사업</div><div class="v" id="t-total">—</div></div>
     <div class="tile"><div class="k">가장 가까운 마감</div><div class="v" id="t-next">—</div></div>
+  </section>
+
+  <section id="priority">
+    <h2>해외 신청 우선순위</h2>
+    <p class="sub">제로투원이 신청할 해외 사업을 순서대로 정리했습니다. 위에서부터 준비하면 앞 단계 실적이 다음 단계 신청 근거가 됩니다. 이 목록은 보기 범위와 관계없이 항상 해외 사업만 보여 줍니다.</p>
+    <ol class="prio" id="prio"></ol>
   </section>
 
   <section>
     <h2>지금 바로 할 일</h2>
-    <p class="sub">마감이 가깝거나 지금 준비해야 하는 항목입니다.</p>
+    <p class="sub">마감이 가깝거나 지금 준비해야 하는 항목입니다. <span id="todo-scope"></span></p>
     <ul class="todo" id="todo"></ul>
-  </section>
-
-  <section id="y2027">
-    <h2>2027년 소상공인 지원, 무엇이 바뀌나</h2>
-    <p class="sub"><b>경영안정 바우처(25만원)는 2027년 예산에서 빠진 것으로 보도됐습니다.</b> 아래는 12월 2일 국회를 통과한 중기부 예산 18조 2,869억원 중 관련 사업입니다. 신청 일정은 아직 공고 전입니다. (2026-12-09 확인)</p>
-    <div class="ev">
-      <div class="grp"><div class="k sub" style="margin:0">경영안정 바우처</div><div class="big">2027년 제외</div><p>받은 바우처 잔액은 <b>2026-12-31까지</b> 사용. 2026년분 접수는 12/18 18시까지(잠정)이며 예산 소진 시 조기 마감. <a href="https://www.dhilbo.co.kr/news/articleView.html?idxno=2655" target="_blank" rel="noopener">보도</a> · <a href="https://credit.sbiz24.kr/pdf/notice.pdf" target="_blank" rel="noopener">2026 공고문</a></p></div>
-      <div class="grp"><div class="k sub" style="margin:0">건강돌봄비 (신설)</div><div class="big">10만원 이내</div><p>국가건강검진을 받은 소상공인. 예산 1,330억원</p></div>
-      <div class="grp"><div class="k sub" style="margin:0">소상공인 정책자금</div><div class="big">4조 5,500억원</div><p>저금리 대출. 2026년 3조 3,620억원에서 확대</p></div>
-      <div class="grp"><div class="k sub" style="margin:0">수출바우처</div><div class="big">3,137억원</div><p>2026년 1,502억원의 2배 이상, 성장 단계별 지원으로 개편</p></div>
-      <div class="grp"><div class="k sub" style="margin:0">모두의 창업</div><div class="big">4,411억원</div><p>연 2회, 총 2만 명 규모</p></div>
-      <div class="grp"><div class="k sub" style="margin:0">청년 소상공인 보험 (신설)</div><div class="big">300억원</div><p>창업 5년 미만 청년 소상공인의 보험료 지원</p></div>
-    </div>
-    <p class="note">출처: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977261" target="_blank" rel="noopener">정책브리핑 2026-12-04</a>. 바우처 제외는 언론 보도 기준입니다.</p>
   </section>
 
   <section id="connect">
@@ -198,8 +213,8 @@
     <div class="bar"><select id="lg" aria-label="공고 분야"><option value="">분야 전체</option></select></div>
     <div class="tw">
       <table>
-        <thead><tr><th>분야</th><th>공고명 / 기관</th><th>지역</th><th>D-day</th><th>신청기간</th></tr></thead>
-        <tbody id="lrows"><tr><td colspan="5">불러오는 중…</td></tr></tbody>
+        <thead><tr><th>구분</th><th>분야</th><th>공고명 / 기관</th><th>지역</th><th>D-day</th><th>신청기간</th></tr></thead>
+        <tbody id="lrows"><tr><td colspan="6">불러오는 중…</td></tr></tbody>
       </table>
     </div>
   </section>
@@ -212,10 +227,24 @@
     </div>
     <div class="tw">
       <table>
-        <thead><tr><th>상태</th><th>사업명 / 기관</th><th>적합도</th><th>D-day</th><th>일정</th><th>지원 내용</th><th>할 일</th></tr></thead>
-        <tbody id="rows"><tr><td colspan="7">불러오는 중…</td></tr></tbody>
+        <thead><tr><th>구분</th><th>상태</th><th>사업명 / 기관</th><th>적합도</th><th>D-day</th><th>일정</th><th>지원 내용</th><th>할 일</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="8">불러오는 중…</td></tr></tbody>
       </table>
     </div>
+  </section>
+
+  <section id="y2027">
+    <h2>2027년 소상공인 지원, 무엇이 바뀌나 <span class="sc sc-국내">국내</span></h2>
+    <p class="sub"><b>경영안정 바우처(25만원)는 2027년 예산에서 빠진 것으로 보도됐습니다.</b> 아래는 12월 2일 국회를 통과한 중기부 예산 18조 2,869억원 중 관련 사업입니다. 신청 일정은 아직 공고 전입니다. (2026-12-09 확인)</p>
+    <div class="ev">
+      <div class="grp"><div class="k sub" style="margin:0">경영안정 바우처</div><div class="big">2027년 제외</div><p>받은 바우처 잔액은 <b>2026-12-31까지</b> 사용. 2026년분 접수는 12/18 18시까지(잠정)이며 예산 소진 시 조기 마감. <a href="https://www.dhilbo.co.kr/news/articleView.html?idxno=2655" target="_blank" rel="noopener">보도</a> · <a href="https://credit.sbiz24.kr/pdf/notice.pdf" target="_blank" rel="noopener">2026 공고문</a></p></div>
+      <div class="grp"><div class="k sub" style="margin:0">건강돌봄비 (신설)</div><div class="big">10만원 이내</div><p>국가건강검진을 받은 소상공인. 예산 1,330억원</p></div>
+      <div class="grp"><div class="k sub" style="margin:0">소상공인 정책자금</div><div class="big">4조 5,500억원</div><p>저금리 대출. 2026년 3조 3,620억원에서 확대</p></div>
+      <div class="grp"><div class="k sub" style="margin:0">수출바우처</div><div class="big">3,137억원</div><p>2026년 1,502억원의 2배 이상, 성장 단계별 지원으로 개편</p></div>
+      <div class="grp"><div class="k sub" style="margin:0">모두의 창업</div><div class="big">4,411억원</div><p>연 2회, 총 2만 명 규모</p></div>
+      <div class="grp"><div class="k sub" style="margin:0">청년 소상공인 보험 (신설)</div><div class="big">300억원</div><p>창업 5년 미만 청년 소상공인의 보험료 지원</p></div>
+    </div>
+    <p class="note">출처: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977261" target="_blank" rel="noopener">정책브리핑 2026-12-04</a>. 바우처 제외는 언론 보도 기준입니다.</p>
   </section>
 
   <section id="voucher">
@@ -308,46 +337,98 @@
   const ORDER = { '지금': 0, '접수중': 1, '접수예정': 2, '공고예정': 3, '수시': 4, '상시': 5, '미확정': 6 };
   const FIT = { '상': 0, '중': 1, '하': 2 };
   const v = '?v=' + new Date().toISOString().slice(0, 10);
-  let data = [];
+  let data = [], live = [], scope = '해외';
+  try { scope = localStorage.getItem('radar-scope') || '해외'; } catch (e) {}
+  const SR = { '해외': 0, '공통': 1, '국내': 2 };
+  const OVX = /수출|해외|글로벌|쇼피|라자다|큐텐|아마존|틱톡|동남아|중화권|대만|홍콩|중국|역직구|바이어|전시회|무역|KOTRA|코트라/;
+  const scopeOf = (r) => r.scope || (OVX.test(r.title + ' ' + (r.group || '')) ? '해외' : '국내');
+  const inScope = (r) => scope === '전체' || scopeOf(r) === scope || scopeOf(r) === '공통';
+  const bySc = (a, b) => (SR[scopeOf(a)] ?? 9) - (SR[scopeOf(b)] ?? 9);
+  const scTag = (r) => el('span', 'sc sc-' + scopeOf(r), scopeOf(r));
+  const RP = { '수행기관': 'tg tg-a', '직접 신청': 'tg tg-b', '고객 연결': 'tg tg-c' };
+
+  function prio() {
+    const ol = $('prio'); ol.replaceChildren();
+    data.filter((r) => r.priority).sort((a, b) => a.priority - b.priority).forEach((r) => {
+      const li = el('li'); const box = el('div'); const t = el('div', 't');
+      t.append(el('span', RP[r.role] || 'tg', r.role), document.createTextNode(' '), link(r.title, r.link));
+      box.append(t, el('div', 'w', r.why));
+      const w = el('div', 'when'); const n = dday(r.deadline);
+      if (n != null && n >= 0) w.append(el('span', 'dd', fmt(n)));
+      w.append(document.createTextNode(r.when || r.expected));
+      li.append(el('span', 'n', String(r.priority)), box, w); ol.append(li);
+    });
+  }
+
+  function todo() {
+    const ul = $('todo'); ul.replaceChildren();
+    const hot = data.filter((r) => r.kakao === 'Y' && !(dday(r.deadline) < 0) && inScope(r))
+      .sort((a, b) => bySc(a, b) || ((a.deadline || '9999') < (b.deadline || '9999') ? -1 : 1));
+    hot.forEach((r) => {
+      const li = el('li'); const n = dday(r.deadline);
+      const d = el('span', 'd' + (n == null || n > 14 ? ' later' : ''), n == null ? r.status : fmt(n));
+      const box = el('div'); const t = el('div', 't'); t.append(scTag(r), document.createTextNode(' '), link(r.title, r.link)); box.append(t, el('div', 'a', r.action));
+      li.append(d, box); ul.append(li);
+    });
+    if (!hot.length) ul.append(el('li', null, '이 범위에는 지금 급한 일이 없습니다.'));
+    $('todo-scope').textContent = scope === '전체' ? '해외 → 공통 → 국내 순서입니다.' : '지금은 ' + scope + ' 사업과 공통 준비 항목만 보입니다.';
+    const sub = data.filter(inScope);
+    const set = (ids, val) => ids.forEach((i) => { $(i).textContent = val; });
+    set(['l-urgent', 't-urgent'], hot.length);
+    set(['l-high', 't-high'], data.filter((r) => scopeOf(r) === '해외').length);
+    $('t-total').textContent = sub.length;
+    $('t-total-k').textContent = (scope === '전체' ? '추적 중인 사업' : '지금 보이는 사업');
+    const dl = sub.map((r) => r.deadline).filter((d) => d && dday(d) >= 0).sort();
+    $('t-next').textContent = dl[0] || '없음';
+  }
 
   function table() {
     const c = $('cat').value, f = $('fit').value, tb = $('rows');
     tb.replaceChildren();
-    const rows = data.filter((r) => (!c || r.category === c) && (!f || r.fit === f))
-      .sort((a, b) => (ORDER[a.status] ?? 9) - (ORDER[b.status] ?? 9) || (FIT[a.fit] ?? 9) - (FIT[b.fit] ?? 9));
-    if (!rows.length) { const tr = el('tr'); const td = el('td', null, '조건에 맞는 사업이 없습니다.'); td.colSpan = 7; tr.append(td); tb.append(tr); return; }
+    const rows = data.filter((r) => inScope(r) && (!c || r.category === c) && (!f || r.fit === f))
+      .sort((a, b) => bySc(a, b) || (ORDER[a.status] ?? 9) - (ORDER[b.status] ?? 9) || (FIT[a.fit] ?? 9) - (FIT[b.fit] ?? 9));
+    if (!rows.length) { const tr = el('tr'); const td = el('td', null, '조건에 맞는 사업이 없습니다.'); td.colSpan = 8; tr.append(td); tb.append(tr); return; }
     for (const r of rows) {
       const tr = el('tr');
+      const k = el('td'); k.append(scTag(r));
       const s = el('td'); s.append(el('span', 'pill ' + pill(r.status), r.status));
       const t = el('td'); const tt = el('div', 'ttl'); tt.append(link(r.title, r.link)); t.append(tt, el('div', 'ag', r.agency + ' · ' + r.category));
-      tr.append(s, t, el('td', 'f' + r.fit, r.fit), el('td', 'num', fmt(dday(r.deadline))), el('td', null, r.expected), el('td', null, r.amount), el('td', null, r.action));
+      tr.append(k, s, t, el('td', 'f' + r.fit, r.fit), el('td', 'num', fmt(dday(r.deadline))), el('td', null, r.expected), el('td', null, r.amount), el('td', null, r.action));
       tb.append(tr);
     }
   }
 
+  function liveTable() {
+    const tb = $('lrows'); tb.replaceChildren(); const g = $('lg').value;
+    const rows = live.filter((x) => inScope(x) && (!g || x.group === g)).sort(bySc);
+    for (const r of rows) {
+      const n = dday(r.deadline);
+      const tr = el('tr'); const k = el('td'); k.append(scTag(r)); const t = el('td'); const tt = el('div', 'ttl'); tt.append(link(r.title, r.link));
+      t.append(tt, el('div', 'ag', r.agency + ' · ' + r.source + (r.posted ? ' · 게시 ' + r.posted : '')));
+      tr.append(k, el('td', 'num', r.group), t, el('td', null, r.region), el('td', 'num' + (n != null && n <= 14 ? ' now' : ''), fmt(n)), el('td', null, r.period));
+      tb.append(tr);
+    }
+    if (!tb.children.length) { const tr = el('tr'); const td = el('td', null, '이 범위에 지금 접수 중인 공고가 없습니다.'); td.colSpan = 6; tr.append(td); tb.append(tr); }
+  }
+
+  const render = () => {
+    document.querySelectorAll('.scope button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scope === scope)));
+    if (data.length) { todo(); table(); }
+    if (live.length) liveTable();
+  };
+  document.querySelectorAll('.scope button').forEach((b) => b.addEventListener('click', () => {
+    scope = b.dataset.scope; try { localStorage.setItem('radar-scope', scope); } catch (e) {} render();
+  }));
+  render();
+
   fetch('programs.json' + v).then((r) => r.json()).then((j) => {
     data = j.rows || [];
-    const hot = data.filter((r) => r.kakao === 'Y' && !(dday(r.deadline) < 0));
-    const dl = data.map((r) => r.deadline).filter((d) => d && dday(d) >= 0).sort();
     const ck = data.map((r) => r.checked).filter(Boolean).sort();
-    const set = (ids, val) => ids.forEach((i) => { $(i).textContent = val; });
-    set(['l-urgent', 't-urgent'], hot.length);
-    set(['l-high', 't-high'], data.filter((r) => r.fit === '상').length);
-    $('t-total').textContent = data.length;
-    $('t-next').textContent = dl[0] || '없음';
     $('l-checked').textContent = ck[ck.length - 1] || '—';
-    const ul = $('todo');
-    hot.sort((a, b) => (a.deadline || '9999') < (b.deadline || '9999') ? -1 : 1).forEach((r) => {
-      const li = el('li'); const n = dday(r.deadline);
-      const d = el('span', 'd' + (n == null || n > 14 ? ' later' : ''), n == null ? r.status : fmt(n));
-      const box = el('div'); const t = el('div', 't'); t.append(link(r.title, r.link)); box.append(t, el('div', 'a', r.action));
-      li.append(d, box); ul.append(li);
-    });
-    if (!hot.length) ul.append(el('li', null, '지금 급한 일은 없습니다.'));
     [...new Set(data.map((r) => r.category))].forEach((c) => $('cat').append(new Option(c, c)));
     $('cat').onchange = table; $('fit').onchange = table;
-    table();
-  }).catch(() => { $('rows').replaceChildren(); const tr = el('tr'); const td = el('td', 'err', '공고 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'); td.colSpan = 7; tr.append(td); $('rows').append(tr); });
+    prio(); render();
+  }).catch(() => { $('rows').replaceChildren(); const tr = el('tr'); const td = el('td', 'err', '공고 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'); td.colSpan = 8; tr.append(td); $('rows').append(tr); });
 
   const cf = () => { const sv = $('svc').value, ro = $('role').value;
     document.querySelectorAll('.orgs li').forEach((li) => li.classList.toggle('hide', (sv && !li.dataset.svc.includes(sv)) || (ro && li.dataset.role !== ro)));
@@ -355,22 +436,11 @@
   $('svc').onchange = cf; $('role').onchange = cf;
 
   fetch('live.json' + v).then((r) => r.json()).then((j) => {
-    const all = (j.rows || []).filter((r) => !(dday(r.deadline) < 0));
+    live = (j.rows || []).filter((r) => !(dday(r.deadline) < 0));
     $('live-up').textContent = j.updated || '—';
-    [...new Set(all.map((r) => r.group))].forEach((g) => $('lg').append(new Option(g + ' (' + all.filter((r) => r.group === g).length + ')', g)));
-    const draw = () => {
-      const tb = $('lrows'); tb.replaceChildren();
-      for (const r of all.filter((x) => !$('lg').value || x.group === $('lg').value)) {
-        const n = dday(r.deadline);
-        const tr = el('tr'); const t = el('td'); const tt = el('div', 'ttl'); tt.append(link(r.title, r.link));
-        t.append(tt, el('div', 'ag', r.agency + ' · ' + r.source + (r.posted ? ' · 게시 ' + r.posted : '')));
-        tr.append(el('td', 'num', r.group), t, el('td', null, r.region), el('td', 'num' + (n != null && n <= 14 ? ' now' : ''), fmt(n)), el('td', null, r.period));
-        tb.append(tr);
-      }
-      if (!tb.children.length) { const tr = el('tr'); const td = el('td', null, '지금 접수 중인 공고가 없습니다.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
-    };
-    $('lg').onchange = draw; draw();
-  }).catch(() => { const tr = el('tr'); const td = el('td', 'err', '공고를 불러오지 못했습니다.'); td.colSpan = 5; tr.append(td); $('lrows').replaceChildren(tr); });
+    [...new Set(live.map((r) => r.group))].forEach((g) => $('lg').append(new Option(g + ' (' + live.filter((r) => r.group === g).length + ')', g)));
+    $('lg').onchange = liveTable; render();
+  }).catch(() => { const tr = el('tr'); const td = el('td', 'err', '공고를 불러오지 못했습니다.'); td.colSpan = 6; tr.append(td); $('lrows').replaceChildren(tr); });
 
   fetch('tools.json' + v).then((r) => r.json()).then((j) => {
     const g = new Map();
