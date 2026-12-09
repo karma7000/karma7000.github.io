@@ -13,7 +13,7 @@ S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0"
 BIZ = "https://www.bizinfo.go.kr/sii/siia/"
 
-SKIP = re.compile(r"의료|로봇|실증|석사|피지컬|제조|스마트팜|농|수산|BuS|주관기관|특례보증|협약보증|이차보전|이자|컨소시엄|자재|ESG|카드수수료|아이돌봄|중동")
+SKIP = re.compile(r"의료|로봇|실증|석사|피지컬|스마트팜|농|수산|BuS|특례보증|협약보증|이차보전|이자|컨소시엄|자재|ESG|카드수수료|아이돌봄|중동")
 SELL = re.compile(r"쇼피|라자다|큐텐|아마존|틱톡|이커머스|전자상거래|역직구|해외 ?온라인|글로벌 ?쇼핑몰|(물류|수출) ?바우처|이동코트라|소상공인.*(수출|해외)")
 AI = re.compile(r"AI ?(훈련|교육|활용|홍보|맞춤|솔루션|콘텐츠|컨텐츠)|소상공인.*(AI|인공지능|교육|디지털)|생성형|중소기업.*AI")
 ONLINE = re.compile(r"라이브커머스|홈쇼핑|판판|소담스퀘어|소상공인.*(온라인|쇼핑몰|판로)|크라우드펀딩")
@@ -28,9 +28,13 @@ def get(url):
     return BeautifulSoup(r.text, "html.parser")
 
 
+PARTNER = re.compile(r"(수행기관|전문기관|운영기관|공급기업|컨설턴트|전문가|파트너).*(모집|공모|등록)")
+PTOPIC = re.compile(r"수출|해외|글로벌|온라인|판로|쇼핑몰|커머스|소상공인|바우처")
+
+
 def group(t):
-    for g, rx in (("쇼피·해외판매", SELL), ("AI·교육", AI), ("온라인 판로", ONLINE), ("소상공인 지원", SBIZ)):
-        if rx.search(t):
+    for g, rx in (("수행기관 모집", None), ("쇼피·해외판매", SELL), ("AI·교육", AI), ("온라인 판로", ONLINE), ("소상공인 지원", SBIZ)):
+        if (PARTNER.search(t) and PTOPIC.search(t)) if rx is None else rx.search(t):
             return g
 
 

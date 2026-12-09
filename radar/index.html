@@ -75,6 +75,9 @@
   .note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
   footer { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
   .err { color: var(--bad); }
+  .tg { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; vertical-align: 1px; }
+  .tg-a { color: var(--bad); } .tg-b { color: var(--ok); } .tg-c { color: var(--accent); }
+  .cx { gap: 10px !important; } .cx .c { margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -82,7 +85,7 @@
   <header>
     <a class="brand" href="https://karma7000.github.io">ZERO TO ONE COMPANY</a>
     <h1>제로투원 지원사업 레이더</h1>
-    <p class="chips" style="margin:0 0 10px"><a class="chip" href="#y2027">2027 소상공인 지원</a><a class="chip" href="#live">지금 신청 가능한 공고</a><a class="chip" href="#voucher">수출바우처 수행기관</a><a class="chip" href="#contacts">담당기관 연락처</a></p>
+    <p class="chips" style="margin:0 0 10px"><a class="chip" href="#y2027">2027 소상공인 지원</a><a class="chip" href="#connect">사업별 연결 지원사업</a><a class="chip" href="#live">지금 신청 가능한 공고</a><a class="chip" href="#voucher">수출바우처 수행기관</a><a class="chip" href="#contacts">담당기관 연락처</a></p>
     <p class="lede">중화권·동남아 진출과 쇼피·라자다 이커머스를 하는 1인 기업·소상공인에게 맞는 정부지원사업과 사업 도구 모음입니다. 지금 챙길 일 <b id="l-urgent">—</b>건, 적합도 '상' <b id="l-high">—</b>건 · 마지막 점검 <b id="l-checked">—</b> (매일 오전 8시 갱신)</p>
   </header>
 
@@ -111,6 +114,47 @@
       <div class="grp"><div class="k sub" style="margin:0">청년 소상공인 보험 (신설)</div><div class="big">300억원</div><p>창업 5년 미만 청년 소상공인의 보험료 지원</p></div>
     </div>
     <p class="note">출처: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977261" target="_blank" rel="noopener">정책브리핑 2026-12-04</a>. 바우처 제외는 언론 보도 기준입니다.</p>
+  </section>
+
+  <section id="connect">
+    <h2>제로투원 사업과 연결되는 지원사업</h2>
+    <p class="sub"><span class="tg tg-a">수행기관</span> 제로투원이 등록해 지원금으로 서비스 판매 · <span class="tg tg-b">직접 신청</span> 제로투원이 지원받음 · <span class="tg tg-c">고객 연결</span> 고객에게 안내하고 대행·후속 서비스로 연결</p>
+    <div class="tools">
+      <div class="grp">
+        <h3>1. 해외 진출 컨설팅</h3>
+        <p class="note" style="margin:0 0 10px">시장조사·진출전략·서류 컨설팅을 지원금으로 팔 수 있는 사업</p>
+        <ul class="cx">
+          <li><span class="tg tg-a">수행기관</span> <a href="https://www.exportvoucher.com" target="_blank" rel="noopener">수출바우처 수행기관 등록</a><div class="c">상시 신청, 연 6회 선정. 조사·일반컨설팅, 서류대행·현지등록, 역량강화교육 분야로 등록하면 바우처를 받은 기업이 제로투원 컨설팅을 바우처로 결제</div></li>
+          <li><span class="tg tg-c">고객 연결</span> <a href="https://www.exportvoucher.com" target="_blank" rel="noopener">2027 수출바우처 참여기업 모집</a><div class="c">2027년 예산 3,137억원(2배 이상). 고객사 신청서·사업계획서 작성을 돕고, 선정되면 바우처로 제로투원 컨설팅 구매</div></li>
+          <li><span class="tg tg-a">수행기관</span> <a href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인 수출 컨설팅 (소진공)</a><div class="c">전문가 컨설팅을 바우처와 연계하는 사업(2025년 하반기 130여 개사, 최대 10회). 2027년 컨설턴트·수행기관 모집 공고 확인</div></li>
+          <li><span class="tg tg-c">고객 연결</span> <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117953" target="_blank" rel="noopener">이동KOTRA 1:1 무료 수출컨설팅</a><div class="c">상시 접수. 고객에게 무료 진단을 받게 하고, 실행 단계(입점·서류·마케팅)는 제로투원이 맡는 구조</div></li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h3>2. 쇼피·라자다 운영</h3>
+        <p class="note" style="margin:0 0 10px">입점·운영·마케팅을 지원금과 묶는 사업. 판판대로는 국내 상세페이지·홍보를 해외 판매 준비로 연결</p>
+        <ul class="cx">
+          <li><span class="tg tg-b">직접 신청</span> <a href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인 글로벌시장 지원 (온라인 수출 바우처)</a><div class="c">업체당 최대 600만원. 제로투원 쇼피·라자다 스토어로 직접 신청(2027년 1월 공고 예상, 소상공인확인서 필요)</div></li>
+          <li><span class="tg tg-b">직접 신청</span> <a href="https://www.sbiz24.kr" target="_blank" rel="noopener">해외 온라인 플랫폼 활용지원 (소진공)</a><div class="c">쇼피·아마존·큐텐 입점 소상공인에게 마케팅비 최대 437.5만원. 직접 신청 + 고객 셀러에게 신청 안내 후 운영대행 연계</div></li>
+          <li><span class="tg tg-a">수행기관</span> <a href="https://kr.gobizkorea.com/support/ebsns/supporteBsnsInfo.do?svc=e31" target="_blank" rel="noopener">글로벌쇼핑몰 활용 판매지원 수행기관 (중진공)</a><div class="c">2026년은 2월 모집. 자격: 온라인 수출 전담 3인 이상 + 쇼핑몰 운영사 또는 공식 파트너. 쇼피 공식 파트너 등록 여부부터 확인</div></li>
+          <li><span class="tg tg-a">수행기관</span> <a href="https://fanfandaero.kr" target="_blank" rel="noopener">판판대로 수행기관 공모</a><div class="c">상세페이지·라이브커머스·온라인 홍보 등 소상공인 온라인 판로 지원 수행기관. 2026년은 2월 말~3월 중순 접수 → 2027년 같은 시기 예상</div></li>
+          <li><span class="tg tg-c">고객 연결</span> <a href="https://fanfandaero.kr" target="_blank" rel="noopener">판판대로 상세페이지 제작 지원</a><div class="c">상품 진단·사진·상세페이지 최대 160만원(2026년 4차 기준). 고객이 만든 상세페이지를 쇼피·라자다용으로 현지화하는 후속 작업 제안</div></li>
+          <li><span class="tg tg-c">고객 연결</span> <a href="https://fanfandaero.kr" target="_blank" rel="noopener">판판대로 온라인 홍보·라이브커머스 지원</a><div class="c">국내 판매 실적을 먼저 쌓게 하고 해외 입점으로 확장. 현재 접수 중 공고는 아래 목록 참고</div></li>
+          <li><span class="tg tg-c">고객 연결</span> <a href="https://startuprecipe.co.kr/announcement/5810986" target="_blank" rel="noopener">서울경제진흥원 동남아(쇼피) 진출 지원</a><div class="c">서울 소재 자체 브랜드 기업. 8개국 입점, 신규 판매수수료 3개월 0%. 2027년 3~4월 예상</div></li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h3>3. 기타 해외 관련</h3>
+        <p class="note" style="margin:0 0 10px">물류·교육·지역 사업 등 고객의 수출 실행을 돕는 사업</p>
+        <ul class="cx">
+          <li><span class="tg tg-c">고객 연결</span> <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122876" target="_blank" rel="noopener">물류바우처 (국제운송)</a><div class="c">국제운송료·샘플 운송·특송 비용 지원(예산 소진 시까지). 쇼피 SLS 외 B2B 샘플 발송 고객에게 안내</div></li>
+          <li><span class="tg tg-a">수행기관</span> <a href="https://fiifii.kr/business/31750" target="_blank" rel="noopener">소공인 해외진출 지원 전문기관 (소진공)</a><div class="c">2026년은 9월 재공고. 제조 소공인의 해외진출을 돕는 전문기관 모집 → 2027년 공고 확인</div></li>
+          <li><span class="tg tg-c">고객 연결</span> <a href="https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000116763" target="_blank" rel="noopener">글로벌 소상공인 육성 (소진공)</a><div class="c">소비재 수출 교육, 수출상품화, 해외마케팅 패키지. 2027 수출지원 통합공고에서 일정 확인</div></li>
+          <li><span class="tg tg-c">고객 연결</span> <a href="https://dream.kotra.or.kr" target="_blank" rel="noopener">KOTRA 무역관 입점지원·시장뉴스</a><div class="c">대만·홍콩·동남아 무역관 공고를 주 1회 확인해 고객에게 연결</div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">일정은 2026년 공고 기준 예상입니다. 새 수행기관·전문기관 모집 공고는 아래 "지금 신청 가능한 공고"의 '수행기관 모집' 분야에 자동으로 잡힙니다.</p>
   </section>
 
   <section id="live">
