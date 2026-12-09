@@ -82,7 +82,7 @@
   <header>
     <a class="brand" href="https://karma7000.github.io">ZERO TO ONE COMPANY</a>
     <h1>제로투원 지원사업 레이더</h1>
-    <p class="chips" style="margin:0 0 10px"><a class="chip" href="#voucher">수출바우처 수행기관</a><a class="chip" href="#contacts">담당기관 연락처</a></p>
+    <p class="chips" style="margin:0 0 10px"><a class="chip" href="#y2027">2027 소상공인 지원</a><a class="chip" href="#live">지금 신청 가능한 공고</a><a class="chip" href="#voucher">수출바우처 수행기관</a><a class="chip" href="#contacts">담당기관 연락처</a></p>
     <p class="lede">중화권·동남아 진출과 쇼피·라자다 이커머스를 하는 1인 기업·소상공인에게 맞는 정부지원사업과 사업 도구 모음입니다. 지금 챙길 일 <b id="l-urgent">—</b>건, 적합도 '상' <b id="l-high">—</b>건 · 마지막 점검 <b id="l-checked">—</b> (매일 오전 8시 갱신)</p>
   </header>
 
@@ -97,6 +97,32 @@
     <h2>지금 바로 할 일</h2>
     <p class="sub">마감이 가깝거나 지금 준비해야 하는 항목입니다.</p>
     <ul class="todo" id="todo"></ul>
+  </section>
+
+  <section id="y2027">
+    <h2>2027년 소상공인 지원, 무엇이 바뀌나</h2>
+    <p class="sub"><b>경영안정 바우처(25만원)는 2027년 예산에서 빠진 것으로 보도됐습니다.</b> 아래는 12월 2일 국회를 통과한 중기부 예산 18조 2,869억원 중 관련 사업입니다. 신청 일정은 아직 공고 전입니다. (2026-12-09 확인)</p>
+    <div class="ev">
+      <div class="grp"><div class="k sub" style="margin:0">경영안정 바우처</div><div class="big">2027년 제외</div><p>받은 바우처 잔액은 <b>2026-12-31까지</b> 사용. 2026년분 접수는 12/18 18시까지(잠정)이며 예산 소진 시 조기 마감. <a href="https://www.dhilbo.co.kr/news/articleView.html?idxno=2655" target="_blank" rel="noopener">보도</a> · <a href="https://credit.sbiz24.kr/pdf/notice.pdf" target="_blank" rel="noopener">2026 공고문</a></p></div>
+      <div class="grp"><div class="k sub" style="margin:0">건강돌봄비 (신설)</div><div class="big">10만원 이내</div><p>국가건강검진을 받은 소상공인. 예산 1,330억원</p></div>
+      <div class="grp"><div class="k sub" style="margin:0">소상공인 정책자금</div><div class="big">4조 5,500억원</div><p>저금리 대출. 2026년 3조 3,620억원에서 확대</p></div>
+      <div class="grp"><div class="k sub" style="margin:0">수출바우처</div><div class="big">3,137억원</div><p>2026년 1,502억원의 2배 이상, 성장 단계별 지원으로 개편</p></div>
+      <div class="grp"><div class="k sub" style="margin:0">모두의 창업</div><div class="big">4,411억원</div><p>연 2회, 총 2만 명 규모</p></div>
+      <div class="grp"><div class="k sub" style="margin:0">청년 소상공인 보험 (신설)</div><div class="big">300억원</div><p>창업 5년 미만 청년 소상공인의 보험료 지원</p></div>
+    </div>
+    <p class="note">출처: <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977261" target="_blank" rel="noopener">정책브리핑 2026-12-04</a>. 바우처 제외는 언론 보도 기준입니다.</p>
+  </section>
+
+  <section id="live">
+    <h2>지금 신청 가능한 공고</h2>
+    <p class="sub">소상공인 지원, AI 교육, 쇼피·해외판매, 온라인 판로 공고를 기업마당·소상공인 지식배움터·쇼피코리아에서 모았습니다. 전국·수도권 중심, 수집일 <b id="live-up">—</b></p>
+    <div class="bar"><select id="lg" aria-label="공고 분야"><option value="">분야 전체</option></select></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>분야</th><th>공고명 / 기관</th><th>지역</th><th>D-day</th><th>신청기간</th></tr></thead>
+        <tbody id="lrows"><tr><td colspan="5">불러오는 중…</td></tr></tbody>
+      </table>
+    </div>
   </section>
 
   <section>
@@ -222,8 +248,8 @@
 
   fetch('programs.json' + v).then((r) => r.json()).then((j) => {
     data = j.rows || [];
-    const hot = data.filter((r) => r.kakao === 'Y');
-    const dl = data.map((r) => r.deadline).filter(Boolean).sort();
+    const hot = data.filter((r) => r.kakao === 'Y' && !(dday(r.deadline) < 0));
+    const dl = data.map((r) => r.deadline).filter((d) => d && dday(d) >= 0).sort();
     const ck = data.map((r) => r.checked).filter(Boolean).sort();
     const set = (ids, val) => ids.forEach((i) => { $(i).textContent = val; });
     set(['l-urgent', 't-urgent'], hot.length);
@@ -243,6 +269,24 @@
     $('cat').onchange = table; $('fit').onchange = table;
     table();
   }).catch(() => { $('rows').replaceChildren(); const tr = el('tr'); const td = el('td', 'err', '공고 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'); td.colSpan = 7; tr.append(td); $('rows').append(tr); });
+
+  fetch('live.json' + v).then((r) => r.json()).then((j) => {
+    const all = (j.rows || []).filter((r) => !(dday(r.deadline) < 0));
+    $('live-up').textContent = j.updated || '—';
+    [...new Set(all.map((r) => r.group))].forEach((g) => $('lg').append(new Option(g + ' (' + all.filter((r) => r.group === g).length + ')', g)));
+    const draw = () => {
+      const tb = $('lrows'); tb.replaceChildren();
+      for (const r of all.filter((x) => !$('lg').value || x.group === $('lg').value)) {
+        const n = dday(r.deadline);
+        const tr = el('tr'); const t = el('td'); const tt = el('div', 'ttl'); tt.append(link(r.title, r.link));
+        t.append(tt, el('div', 'ag', r.agency + ' · ' + r.source + (r.posted ? ' · 게시 ' + r.posted : '')));
+        tr.append(el('td', 'num', r.group), t, el('td', null, r.region), el('td', 'num' + (n != null && n <= 14 ? ' now' : ''), fmt(n)), el('td', null, r.period));
+        tb.append(tr);
+      }
+      if (!tb.children.length) { const tr = el('tr'); const td = el('td', null, '지금 접수 중인 공고가 없습니다.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
+    };
+    $('lg').onchange = draw; draw();
+  }).catch(() => { const tr = el('tr'); const td = el('td', 'err', '공고를 불러오지 못했습니다.'); td.colSpan = 5; tr.append(td); $('lrows').replaceChildren(tr); });
 
   fetch('tools.json' + v).then((r) => r.json()).then((j) => {
     const g = new Map();
