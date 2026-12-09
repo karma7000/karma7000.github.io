@@ -28,8 +28,8 @@ def get(url):
     return BeautifulSoup(r.text, "html.parser")
 
 
-PARTNER = re.compile(r"(수행기관|전문기관|운영기관|공급기업|컨설턴트|전문가|파트너).*(모집|공모|등록)")
-PTOPIC = re.compile(r"수출|해외|글로벌|온라인|판로|쇼핑몰|커머스|소상공인|바우처")
+PARTNER = re.compile(r"(수행기관|수행사|전문기관|운영기관|공급기업|공급기관|컨설턴트|전문가|파트너|위탁사업자).*(모집|공모|등록|선정)")
+PTOPIC = re.compile(r"수출|해외|글로벌|온라인|판로|쇼핑몰|커머스|소상공인|바우처|전시|마케팅|컨설팅")
 
 
 def group(t):

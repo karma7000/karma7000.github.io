@@ -344,6 +344,66 @@
    "link": "https://www.sbiz24.kr",
    "kakao": "N",
    "checked": "2026-12-09"
+  },
+  {
+   "kakao": "Y",
+   "checked": "2026-12-09",
+   "id": "innovation-voucher-supplier-2027",
+   "title": "중소기업 혁신바우처 공급기업 등록 (컨설팅·마케팅)",
+   "agency": "중기부 / 중진공",
+   "category": "수행기관 등록",
+   "fit": "상",
+   "status": "미확정",
+   "deadline": "",
+   "expected": "2027년분 공고 확인 필요(2026년분은 2025-11-18 마감)",
+   "amount": "수요기업당 최대 5,000만원 바우처의 서비스 공급",
+   "action": "혁신바우처 플랫폼·중진공 공지에서 2027년분 공급기업 모집 마감 여부 확인. 놓쳤다면 다음 공고 대비 실적 정리",
+   "link": "https://www.kosmes.or.kr"
+  },
+  {
+   "kakao": "N",
+   "checked": "2026-12-09",
+   "id": "akei-overseas-expo-2027",
+   "title": "해외전시회 개별참가 지원 (2027년분)",
+   "agency": "KOTRA / 한국전시산업진흥회",
+   "category": "수출·해외진출",
+   "fit": "중",
+   "status": "미확정",
+   "deadline": "",
+   "expected": "2026-11~12 예상(2026년분은 2025-12-05 마감)",
+   "amount": "기업당 연 1회 최대 600만원 사후 실비",
+   "action": "공고 확인 후 전시 참가 계획 있는 고객에게 안내 → 부스·바이어 섭외·통역 대행 제안",
+   "link": "https://akei.or.kr"
+  },
+  {
+   "kakao": "N",
+   "checked": "2026-12-09",
+   "id": "fanfandaero-provider-2027",
+   "title": "판판대로 수행기관 공모 (상세페이지·라이브커머스·홍보)",
+   "agency": "중기부 / 한국중소벤처기업유통원",
+   "category": "수행기관 등록",
+   "fit": "상",
+   "status": "공고예정",
+   "deadline": "",
+   "expected": "2027-02~03 예상(2026년은 2월 말~3월 중순)",
+   "amount": "소상공인 온라인 판로 지원 서비스 수행",
+   "action": "분야별 자격 요건·포트폴리오 준비. 쇼피·라자다 현지화까지 묶은 서비스로 차별화",
+   "link": "https://fanfandaero.kr"
+  },
+  {
+   "kakao": "N",
+   "checked": "2026-12-09",
+   "id": "kosmes-gsm-provider-2027",
+   "title": "글로벌쇼핑몰 활용 판매지원 수행기관",
+   "agency": "중진공 / 고비즈코리아",
+   "category": "수행기관 등록",
+   "fit": "중",
+   "status": "공고예정",
+   "deadline": "",
+   "expected": "2027-02 예상(2026년 2/18~2/27)",
+   "amount": "참여기업 입점·마케팅 지원 수행",
+   "action": "온라인 수출 전담 3인 이상 + 쇼핑몰 공식 파트너 요건. 쇼피 파트너 등록 여부부터 확인",
+   "link": "https://kr.gobizkorea.com"
   }
  ]
 }
