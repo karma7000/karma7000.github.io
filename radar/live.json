@@ -1,7 +1,8 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "failed": [
-  "기업마당"
+  "기업마당",
+  "지식배움터"
  ],
  "rows": [
   {
@@ -291,18 +292,6 @@
    "posted": "2025-12-10",
    "source": "기업마당",
    "link": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000116741"
-  },
-  {
-   "group": "AI·교육",
-   "scope": "국내",
-   "title": "[속초]쉽게 배우는 AI활용 - AI비서에게 일 시키기",
-   "agency": "소상공인시장진흥공단",
-   "region": "강원 / 속초시",
-   "deadline": "2026-12-14",
-   "period": "교육일 2026-12-14 · 무료(국비 100%)",
-   "posted": "",
-   "source": "지식배움터",
-   "link": "https://edu.sbiz.or.kr/edu/main/main.do"
   },
   {
    "group": "온라인 판로",
