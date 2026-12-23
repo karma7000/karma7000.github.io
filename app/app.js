@@ -284,7 +284,7 @@
   function fromSite() {
     if (location.hash.indexOf("#quick?") !== 0) return false;
     var q = new URLSearchParams(location.hash.slice(7)), name = (q.get("name") || "").trim().slice(0, 60), price = num(comma(q.get("price") || ""));
-    history.replaceState(null, "", location.pathname + "#home"); route();
+    history.replaceState(null, "", location.pathname + location.search + "#home"); route();
     if (name && price) quick(name, price); else { $("#f-quick").elements.name.value = name; if (price) $("#f-quick").elements.price.value = comma(price); }
     return true;
   }
