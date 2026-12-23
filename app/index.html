@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -29,7 +29,7 @@
 </header>
 
 <main>
-  <div class="notice" id="kakaoNote" hidden>카카오톡 안에서는 앱 설치가 안 됩니다. <button type="button" id="openExt">기본 브라우저로 열기</button></div>
+  <div class="notice" id="kakaoNote" hidden>지금 이 화면에서 바로 무료 진단을 시작하세요. 홈 화면에 두고 쓰려면 <button type="button" id="openExt">앱 설치로 이동</button></div>
 
   <section id="v-home" class="view">
     <h1>해외진출과 중국 소싱,<br>1분 만에 먼저 진단하세요</h1>
@@ -54,44 +54,40 @@
 
   <section id="v-export" class="view" hidden>
     <h1>해외진출 진단</h1>
+    <p class="lead">제품과 가격만 알려 주세요. 나머지는 앱이 채웁니다. <button type="button" class="textbtn" data-ex="export">예시 결과 먼저 보기</button></p>
     <form id="f-export">
-      <label>제품명<input name="name" required maxlength="60" placeholder="예: 천연 성분 수분크림"></label>
+      <label>어떤 제품인가요?<input name="name" required maxlength="60" placeholder="예: 수분크림" autocomplete="off"></label>
+      <fieldset><legend>카테고리</legend><div class="chips" data-chips="cat"></div></fieldset>
+      <fieldset><legend>어느 나라에 팔고 싶으세요?</legend><div class="chips" data-chips="country"></div></fieldset>
       <div class="two">
-        <label>카테고리<select name="cat"></select></label>
-        <label>진출 희망 국가<select name="country"></select></label>
+        <label>판매 가격 (원)<input name="price" type="text" inputmode="numeric" data-won autocomplete="off" required placeholder="예: 30,000"></label>
+        <label>제품 원가 (선택)<input name="cost" type="text" inputmode="numeric" data-won autocomplete="off" placeholder="몰라도 됩니다"></label>
       </div>
-      <div class="two">
-        <label>현지 판매가 (원)<input name="price" type="number" inputmode="numeric" min="1" required placeholder="30000"></label>
-        <label>제품 원가 (원)<input name="cost" type="number" inputmode="numeric" min="0" required placeholder="9000"></label>
-      </div>
-      <label>개당 배송·통관비 (원)<input name="ship" type="number" inputmode="numeric" min="0" required placeholder="5000"></label>
-      <fieldset><legend>현재 준비된 항목을 모두 선택하세요</legend><div id="ready"></div></fieldset>
-      <button class="btn full">진단 결과 보기</button>
+      <fieldset><legend>이미 준비된 것만 눌러 주세요 (선택)</legend><div class="chips" id="ready"></div></fieldset>
+      <button class="btn full">무료 진단 결과 보기</button>
     </form>
     <div class="result" id="r-export" aria-live="polite"></div>
   </section>
 
   <section id="v-sourcing" class="view" hidden>
     <h1>중국 소싱처 발굴 진단</h1>
+    <p class="lead">한국어로만 입력하세요. 중국어 문의문은 앱이 만들어 드립니다. <button type="button" class="textbtn" data-ex="sourcing">예시 결과 먼저 보기</button></p>
     <form id="f-sourcing">
-      <label>찾는 제품<input name="name" required maxlength="60" placeholder="예: 남성 면 후드티"></label>
-      <label>중국어 제품명 (선택)<input name="zh" maxlength="60" placeholder="예: 男士纯棉卫衣"></label>
+      <label>어떤 제품을 찾으세요?<input name="name" required maxlength="60" placeholder="예: 남성 후드티" autocomplete="off"></label>
+      <fieldset><legend>카테고리</legend><div class="chips" data-chips="cat"></div></fieldset>
+      <fieldset><legend>처음에 몇 개 주문할까요?</legend><div class="chips" data-chips="qty"></div></fieldset>
+      <fieldset><legend>언제까지 필요하세요?</legend><div class="chips" data-chips="weeks"></div></fieldset>
       <div class="two">
-        <label>카테고리<select name="cat"></select></label>
-        <label>첫 주문 수량 (개)<input name="qty" type="number" inputmode="numeric" min="1" required placeholder="500"></label>
+        <label>한국 판매가 (원)<input name="price" type="text" inputmode="numeric" data-won autocomplete="off" required placeholder="예: 39,000"></label>
+        <label>희망 원가 (선택)<input name="cost" type="text" inputmode="numeric" data-won autocomplete="off" placeholder="몰라도 됩니다"></label>
       </div>
-      <div class="two">
-        <label>목표 원가 (원)<input name="cost" type="number" inputmode="numeric" min="1" required placeholder="12000"></label>
-        <label>국내 판매가 (원)<input name="price" type="number" inputmode="numeric" min="1" required placeholder="39000"></label>
-      </div>
-      <label>희망 납기<select name="weeks"><option value="4">4주 이내</option><option value="8" selected>5~8주</option><option value="12">9~12주</option><option value="16">13주 이상</option></select></label>
-      <fieldset><legend>해당하는 항목을 모두 선택하세요</legend>
-        <label class="chk"><input type="checkbox" name="spec"><span>작업지시서나 상세 사양이 있다</span></label>
-        <label class="chk"><input type="checkbox" name="sample"><span>참고 샘플이 있다</span></label>
-        <label class="chk"><input type="checkbox" name="exp"><span>중국 거래 경험이 있다</span></label>
-        <label class="chk"><input type="checkbox" name="kc"><span>국내 수입 요건을 확인했다</span></label>
-      </fieldset>
-      <button class="btn full">진단 결과 보기</button>
+      <fieldset><legend>해당되는 것만 눌러 주세요 (선택)</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="spec"><span>상세 사양 있음</span></label>
+        <label class="chip"><input type="checkbox" name="sample"><span>샘플 있음</span></label>
+        <label class="chip"><input type="checkbox" name="exp"><span>중국 거래 경험</span></label>
+        <label class="chip"><input type="checkbox" name="kc"><span>수입 요건 확인함</span></label>
+      </div></fieldset>
+      <button class="btn full">무료 진단 결과 보기</button>
     </form>
     <div class="result" id="r-sourcing" aria-live="polite"></div>
   </section>
@@ -100,14 +96,17 @@
     <h1>마진 계산기</h1>
     <div class="seg" role="group" aria-label="계산 종류"><button type="button" data-m="out" aria-pressed="true">수출 판매</button><button type="button" data-m="in" aria-pressed="false">중국 수입</button></div>
     <form id="f-out">
-      <div class="two"><label>판매가 (원)<input name="price" type="number" value="30000" min="0"></label><label>제품 원가 (원)<input name="cost" type="number" value="9000" min="0"></label></div>
-      <div class="two"><label>개당 배송·통관비 (원)<input name="ship" type="number" value="5000" min="0"></label><label>플랫폼 수수료 (%)<input name="fee" type="number" value="10" min="0" step="0.1"></label></div>
-      <div class="two"><label>광고비 (%)<input name="ad" type="number" value="10" min="0" step="0.1"></label><label>판매세 부담 (%)<input name="tax" type="number" value="0" min="0" step="0.1"></label></div>
+      <div class="two"><label>판매가 (원)<input name="price" type="text" inputmode="numeric" data-won autocomplete="off" value="30,000"></label><label>제품 원가 (원)<input name="cost" type="text" inputmode="numeric" data-won autocomplete="off" value="9,000"></label></div>
+      <details><summary>배송비·수수료 직접 바꾸기</summary>
+      <div class="two"><label>개당 배송·통관비 (원)<input name="ship" type="text" inputmode="numeric" data-won autocomplete="off" value="4,500"></label><label>플랫폼 수수료 (%)<input name="fee" type="number" inputmode="decimal" value="10" min="0" step="0.1"></label></div>
+      <div class="two"><label>광고비 (%)<input name="ad" type="number" inputmode="decimal" value="10" min="0" step="0.1"></label><label>판매세 부담 (%)<input name="tax" type="number" inputmode="decimal" value="0" min="0" step="0.1"></label></div></details>
     </form>
     <form id="f-in" hidden>
-      <div class="two"><label>공장 단가 (위안)<input name="cny" type="number" value="35" min="0" step="0.01"></label><label>환율 (원/위안)<input name="rate" type="number" value="200" min="0" step="0.1"></label></div>
-      <div class="two"><label>수량 (개)<input name="qty" type="number" value="500" min="1"></label><label>총 운송·통관비 (원)<input name="ship" type="number" value="600000" min="0"></label></div>
-      <div class="two"><label>관세율 (%)<input name="duty" type="number" value="8" min="0" step="0.1"></label><label>국내 판매가 (원)<input name="price" type="number" value="39000" min="0"></label></div>
+      <div class="two"><label>공장 단가 (위안)<input name="cny" type="number" inputmode="decimal" value="35" min="0" step="0.01"></label><label>수량 (개)<input name="qty" type="text" inputmode="numeric" data-won autocomplete="off" value="500"></label></div>
+      <label>한국 판매가 (원)<input name="price" type="text" inputmode="numeric" data-won autocomplete="off" value="39,000"></label>
+      <details><summary>환율·운송비·관세 직접 바꾸기</summary>
+      <div class="two"><label>환율 (원/위안)<input name="rate" type="number" inputmode="decimal" value="200" min="0" step="0.1"></label><label>총 운송·통관비 (원)<input name="ship" type="text" inputmode="numeric" data-won autocomplete="off" value="600,000"></label></div>
+      <label>관세율 (%)<input name="duty" type="number" inputmode="decimal" value="8" min="0" step="0.1"></label></details>
     </form>
     <div class="result" id="r-margin" aria-live="polite"></div>
     <p class="hint">기본값은 예시입니다. 환율, 관세율, 수수료는 실제 값으로 바꿔 주세요.</p>
@@ -121,7 +120,7 @@
   <a href="#margin"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>마진</a>
 </nav>
 <div id="toast" role="status"></div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
