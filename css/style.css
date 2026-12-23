@@ -134,7 +134,7 @@ button{font:inherit;cursor:pointer;border:none;background:none;}
 .brand-mark{width:34px;height:34px;flex-shrink:0;}
 .brand span{color:var(--blue-600);}
 
-.nav-links{display:flex;align-items:center;gap:36px;}
+.nav-links{display:flex;align-items:center;gap:clamp(18px,2.2vw,30px);white-space:nowrap;}
 .nav-links a{
   position:relative;font-size:14.5px;font-weight:600;color:var(--text-mute);
   padding:6px 0;transition:color .2s;
@@ -653,7 +653,7 @@ footer{background:var(--navy-950);color:var(--text-inverse-mute);padding:64px 0 
 .nav.is-scrolled .announce{max-height:0;}
 .nav:not(.is-scrolled) ~ .mobile-menu{inset:112px 0 0 0;}
 .section--tight{padding:96px 0;}
-.finder-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+.finder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 .finder-card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-md);padding:24px 22px 54px;transition:border-color .2s var(--ease),transform .2s var(--ease);}
 .finder-card:hover{border-color:var(--blue-500);transform:translateY(-3px);}
 .finder-num{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--gold);}
@@ -680,3 +680,14 @@ footer{background:var(--navy-950);color:var(--text-inverse-mute);padding:64px 0 
 @media(max-width:1020px){.finder-grid{grid-template-columns:repeat(3,1fr);}.gov-wrap{grid-template-columns:1fr;gap:36px;}}
 @media(max-width:860px){.finder-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:560px){.finder-grid{grid-template-columns:1fr;}.announce{font-size:12px;}.kakao-fab span{display:none;}.kakao-fab{padding:13px;}}
+
+/* ---------- v2.2: free app, inbound business ---------- */
+@media(min-width:861px) and (max-width:1180px){.nav .nav-actions .btn-outline{display:none;}}
+@media(max-width:860px){.finder-grid--3{grid-template-columns:1fr;}}
+.app-qr{justify-self:center;text-align:center;color:var(--white);position:relative;z-index:1;}
+.app-qr img{border-radius:12px;margin:0 auto 14px;}
+.app-qr b{display:block;font-size:15px;}
+.app-qr span{font-size:14px;color:var(--text-inverse-mute);}
+.stage{display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue-600);margin-bottom:8px;}
+.stage--later{color:#86632B;}
+.ai-promo h3,.page-header p,.section-sub,.feature-card p,.finder-card p{word-break:keep-all;}

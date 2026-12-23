@@ -26,6 +26,12 @@ Zero to One Company의 기존 홈페이지([zero-to-one-landing](https://karma70
 기존 사이트에 없던 정보(마켓플레이스 플랫폼별 세부 서비스, 9개국 B2B 진출 서비스 목록, 글로벌 비즈니스 자문 항목)는
 실제 사업 범위를 기반으로 구조화하여 추가했으며, 허위 실적·고객사·수치는 일체 포함하지 않았습니다.
 
+### 무료 진단 앱과 방한 비즈니스 (2026-12-23)
+
+- `app/`: 설치형 웹앱(PWA). 서버와 유료 API 없이 브라우저에서만 계산합니다. 점수와 문구는 `app/data.js`에서 수정합니다.
+- `tourism.html`: 관광통역 × 글로벌 비즈니스 소개. 관광통역안내사 자격 취득 전에는 '자격 취득 후 오픈' 표시를 유지합니다.
+- `ai-diagnosis.html`: 무료 앱 중심으로 변경. 기존 유료 리포트는 FAQ 링크로 유지합니다.
+
 ### AI 해외진출 진단 서비스 연동
 
 Zero to One Company가 별도로 운영 중인 **AI 해외진출 진단 서비스**([zero-to-one-ai-report.vercel.app](https://zero-to-one-ai-report.vercel.app), 저장소: `karma7000/zero-to-one-ai-report`)를

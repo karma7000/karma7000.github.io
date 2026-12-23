@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제로투원 진단 앱 | 해외진출·중국 소싱 무료 진단</title>
+<meta name="description" content="해외진출 준비도와 중국 소싱 전략을 1분 만에 무료로 진단하세요. 가입과 결제 없이 휴대폰과 PC에서 바로 쓰는 제로투원 진단 앱입니다.">
+<link rel="canonical" href="https://karma7000.github.io/app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero to One Company">
+<meta property="og:title" content="제로투원 무료 진단 앱 | 해외진출·중국 소싱">
+<meta property="og:description" content="가입·결제 없이 1분. 해외진출 준비도, 중국 소싱 전략, 예상 마진을 바로 확인하세요.">
+<meta property="og:url" content="https://karma7000.github.io/app/">
+<meta property="og:image" content="https://karma7000.github.io/app/icons/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#132868">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="제로투원 진단">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><img src="../assets/favicon.svg" alt="" width="30" height="30">제로투원 진단</a>
+  <a class="toplink" href="../index.html">홈페이지</a>
+</header>
+
+<main>
+  <div class="notice" id="kakaoNote" hidden>카카오톡 안에서는 앱 설치가 안 됩니다. <button type="button" id="openExt">기본 브라우저로 열기</button></div>
+
+  <section id="v-home" class="view">
+    <h1>해외진출과 중국 소싱,<br>1분 만에 먼저 진단하세요</h1>
+    <p class="lead">가입도 결제도 없습니다. 입력한 내용은 이 기기 안에서만 계산되고 저장됩니다.</p>
+    <a class="menu" href="#export"><b>해외진출 진단</b><span>중화권·동남아 9개국 준비도와 추천 채널</span></a>
+    <a class="menu" href="#sourcing"><b>중국 소싱처 발굴 진단</b><span>추천 산지, 공장 유형, 중국어 문의문</span></a>
+    <a class="menu" href="#margin"><b>마진 계산기</b><span>수출 판매 마진과 중국 수입 원가</span></a>
+    <div class="row">
+      <button type="button" class="btn" id="install">앱 설치하기</button>
+      <button type="button" class="btn line" id="shareApp">앱 공유하기</button>
+    </div>
+    <p class="hint" id="installHelp" hidden></p>
+    <h2>저장한 진단</h2>
+    <div id="saved"></div>
+    <h2>더 필요한 것이 있다면</h2>
+    <ul class="links">
+      <li><a href="../radar/">지금 신청 가능한 정부지원사업 보기</a></li>
+      <li><a href="../tourism.html">중화권 바이어 방한·비즈니스 투어 안내</a></li>
+      <li><a href="https://open.kakao.com/o/sWDRY35h" target="_blank" rel="noopener">대표에게 카카오톡으로 상담하기</a></li>
+    </ul>
+  </section>
+
+  <section id="v-export" class="view" hidden>
+    <h1>해외진출 진단</h1>
+    <form id="f-export">
+      <label>제품명<input name="name" required maxlength="60" placeholder="예: 천연 성분 수분크림"></label>
+      <div class="two">
+        <label>카테고리<select name="cat"></select></label>
+        <label>진출 희망 국가<select name="country"></select></label>
+      </div>
+      <div class="two">
+        <label>현지 판매가 (원)<input name="price" type="number" inputmode="numeric" min="1" required placeholder="30000"></label>
+        <label>제품 원가 (원)<input name="cost" type="number" inputmode="numeric" min="0" required placeholder="9000"></label>
+      </div>
+      <label>개당 배송·통관비 (원)<input name="ship" type="number" inputmode="numeric" min="0" required placeholder="5000"></label>
+      <fieldset><legend>현재 준비된 항목을 모두 선택하세요</legend><div id="ready"></div></fieldset>
+      <button class="btn full">진단 결과 보기</button>
+    </form>
+    <div class="result" id="r-export" aria-live="polite"></div>
+  </section>
+
+  <section id="v-sourcing" class="view" hidden>
+    <h1>중국 소싱처 발굴 진단</h1>
+    <form id="f-sourcing">
+      <label>찾는 제품<input name="name" required maxlength="60" placeholder="예: 남성 면 후드티"></label>
+      <label>중국어 제품명 (선택)<input name="zh" maxlength="60" placeholder="예: 男士纯棉卫衣"></label>
+      <div class="two">
+        <label>카테고리<select name="cat"></select></label>
+        <label>첫 주문 수량 (개)<input name="qty" type="number" inputmode="numeric" min="1" required placeholder="500"></label>
+      </div>
+      <div class="two">
+        <label>목표 원가 (원)<input name="cost" type="number" inputmode="numeric" min="1" required placeholder="12000"></label>
+        <label>국내 판매가 (원)<input name="price" type="number" inputmode="numeric" min="1" required placeholder="39000"></label>
+      </div>
+      <label>희망 납기<select name="weeks"><option value="4">4주 이내</option><option value="8" selected>5~8주</option><option value="12">9~12주</option><option value="16">13주 이상</option></select></label>
+      <fieldset><legend>해당하는 항목을 모두 선택하세요</legend>
+        <label class="chk"><input type="checkbox" name="spec"><span>작업지시서나 상세 사양이 있다</span></label>
+        <label class="chk"><input type="checkbox" name="sample"><span>참고 샘플이 있다</span></label>
+        <label class="chk"><input type="checkbox" name="exp"><span>중국 거래 경험이 있다</span></label>
+        <label class="chk"><input type="checkbox" name="kc"><span>국내 수입 요건을 확인했다</span></label>
+      </fieldset>
+      <button class="btn full">진단 결과 보기</button>
+    </form>
+    <div class="result" id="r-sourcing" aria-live="polite"></div>
+  </section>
+
+  <section id="v-margin" class="view" hidden>
+    <h1>마진 계산기</h1>
+    <div class="seg" role="group" aria-label="계산 종류"><button type="button" data-m="out" aria-pressed="true">수출 판매</button><button type="button" data-m="in" aria-pressed="false">중국 수입</button></div>
+    <form id="f-out">
+      <div class="two"><label>판매가 (원)<input name="price" type="number" value="30000" min="0"></label><label>제품 원가 (원)<input name="cost" type="number" value="9000" min="0"></label></div>
+      <div class="two"><label>개당 배송·통관비 (원)<input name="ship" type="number" value="5000" min="0"></label><label>플랫폼 수수료 (%)<input name="fee" type="number" value="10" min="0" step="0.1"></label></div>
+      <div class="two"><label>광고비 (%)<input name="ad" type="number" value="10" min="0" step="0.1"></label><label>판매세 부담 (%)<input name="tax" type="number" value="0" min="0" step="0.1"></label></div>
+    </form>
+    <form id="f-in" hidden>
+      <div class="two"><label>공장 단가 (위안)<input name="cny" type="number" value="35" min="0" step="0.01"></label><label>환율 (원/위안)<input name="rate" type="number" value="200" min="0" step="0.1"></label></div>
+      <div class="two"><label>수량 (개)<input name="qty" type="number" value="500" min="1"></label><label>총 운송·통관비 (원)<input name="ship" type="number" value="600000" min="0"></label></div>
+      <div class="two"><label>관세율 (%)<input name="duty" type="number" value="8" min="0" step="0.1"></label><label>국내 판매가 (원)<input name="price" type="number" value="39000" min="0"></label></div>
+    </form>
+    <div class="result" id="r-margin" aria-live="polite"></div>
+    <p class="hint">기본값은 예시입니다. 환율, 관세율, 수수료는 실제 값으로 바꿔 주세요.</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="앱 메뉴">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</a>
+  <a href="#export"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>해외진출</a>
+  <a href="#sourcing"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V4h5v17z"/></svg>소싱처</a>
+  <a href="#margin"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>마진</a>
+</nav>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
