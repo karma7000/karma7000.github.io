@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제로투원 진단 앱 | 해외진출·중국 소싱 무료 진단</title>
-<meta name="description" content="해외진출 준비도와 중국 소싱 전략을 1분 만에 무료로 진단하세요. 가입과 결제 없이 휴대폰과 PC에서 바로 쓰는 제로투원 진단 앱입니다.">
+<meta name="description" content="제품명과 가격만 넣으면 해외진출과 중국 소싱 맞춤 진단표가 1분 만에 나옵니다. 가입과 결제 없이 휴대폰과 PC에서 바로 쓰는 제로투원 진단 앱입니다.">
 <link rel="canonical" href="https://karma7000.github.io/app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zero to One Company">
 <meta property="og:title" content="제로투원 무료 진단 앱 | 해외진출·중국 소싱">
-<meta property="og:description" content="가입·결제 없이 1분. 해외진출 준비도, 중국 소싱 전략, 예상 마진을 바로 확인하세요.">
+<meta property="og:description" content="가입·결제 없이 1분. 내 제품에 맞춘 해외진출·중국 소싱 진단표와 예상 마진을 바로 확인하세요.">
 <meta property="og:url" content="https://karma7000.github.io/app/">
 <meta property="og:image" content="https://karma7000.github.io/app/icons/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -34,8 +34,8 @@
   <section id="v-home" class="view">
     <h1>해외진출과 중국 소싱,<br>1분 만에 먼저 진단하세요</h1>
     <p class="lead">가입도 결제도 없습니다. 입력한 내용은 이 기기 안에서만 계산되고 저장됩니다.</p>
-    <a class="menu" href="#export"><b>해외진출 진단</b><span>중화권·동남아 9개국 준비도와 추천 채널</span></a>
-    <a class="menu" href="#sourcing"><b>중국 소싱처 발굴 진단</b><span>추천 산지, 공장 유형, 중국어 문의문</span></a>
+    <a class="menu" href="#export"><b>해외진출 진단</b><span>미국·일본 포함 16개 국가·지역 맞춤 진단표</span></a>
+    <a class="menu" href="#sourcing"><b>중국 소싱처 발굴 진단</b><span>제품별 산지, 검수 항목, 중국어 문의문</span></a>
     <a class="menu" href="#margin"><b>마진 계산기</b><span>수출 판매 마진과 중국 수입 원가</span></a>
     <div class="row">
       <button type="button" class="btn" id="install">앱 설치하기</button>
@@ -56,15 +56,16 @@
     <h1>해외진출 진단</h1>
     <p class="lead">제품과 가격만 알려 주세요. 나머지는 앱이 채웁니다. <button type="button" class="textbtn" data-ex="export">예시 결과 먼저 보기</button></p>
     <form id="f-export">
-      <label>어떤 제품인가요?<input name="name" required maxlength="60" placeholder="예: 수분크림" autocomplete="off"></label>
+      <label>어떤 제품인가요?<input name="name" required maxlength="60" placeholder="예: 비건 수분크림" autocomplete="off"></label>
+      <p class="hint" style="margin-top:6px">비건, 방수, 선물 세트 같은 특징을 함께 쓰면 결과가 더 구체적입니다.</p>
       <fieldset><legend>카테고리</legend><div class="chips" data-chips="cat"></div></fieldset>
-      <fieldset><legend>어느 나라에 팔고 싶으세요?</legend><div class="chips" data-chips="country"></div></fieldset>
+      <fieldset><legend>어느 나라에 팔고 싶으세요?</legend><div class="chips" id="anyCountry"></div><p class="hint sub">전문 지역: 중화권·동남아</p><div class="chips" data-chips="country"></div><p class="hint sub">기본 진단: 미국·일본·유럽 등</p><div class="chips" data-chips="more"></div></fieldset>
       <div class="two">
         <label>판매 가격 (원)<input name="price" type="text" inputmode="numeric" data-won autocomplete="off" required placeholder="예: 30,000"></label>
         <label>제품 원가 (선택)<input name="cost" type="text" inputmode="numeric" data-won autocomplete="off" placeholder="몰라도 됩니다"></label>
       </div>
       <fieldset><legend>이미 준비된 것만 눌러 주세요 (선택)</legend><div class="chips" id="ready"></div></fieldset>
-      <button class="btn full">무료 진단 결과 보기</button>
+      <button class="btn full">무료 진단표 보기</button>
     </form>
     <div class="result" id="r-export" aria-live="polite"></div>
   </section>
@@ -74,6 +75,7 @@
     <p class="lead">한국어로만 입력하세요. 중국어 문의문은 앱이 만들어 드립니다. <button type="button" class="textbtn" data-ex="sourcing">예시 결과 먼저 보기</button></p>
     <form id="f-sourcing">
       <label>어떤 제품을 찾으세요?<input name="name" required maxlength="60" placeholder="예: 남성 후드티" autocomplete="off"></label>
+      <p class="hint" style="margin-top:6px">무선, 가죽, 방수 같은 특징을 함께 쓰면 결과가 더 구체적입니다.</p>
       <fieldset><legend>카테고리</legend><div class="chips" data-chips="cat"></div></fieldset>
       <fieldset><legend>처음에 몇 개 주문할까요?</legend><div class="chips" data-chips="qty"></div></fieldset>
       <fieldset><legend>언제까지 필요하세요?</legend><div class="chips" data-chips="weeks"></div></fieldset>
@@ -87,7 +89,7 @@
         <label class="chip"><input type="checkbox" name="exp"><span>중국 거래 경험</span></label>
         <label class="chip"><input type="checkbox" name="kc"><span>수입 요건 확인함</span></label>
       </div></fieldset>
-      <button class="btn full">무료 진단 결과 보기</button>
+      <button class="btn full">무료 진단표 보기</button>
     </form>
     <div class="result" id="r-sourcing" aria-live="polite"></div>
   </section>
@@ -120,7 +122,8 @@
   <a href="#margin"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>마진</a>
 </nav>
 <div id="toast" role="status"></div>
-<script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="guide.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

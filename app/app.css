@@ -43,12 +43,7 @@ form .chip{position:relative;margin:0;font-weight:500;font-size:15px;cursor:poin
 .textbtn{font:inherit;font-weight:700;color:var(--blue);background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer}
 details{margin-top:16px}summary{cursor:pointer;font-weight:600;color:var(--blue);padding:10px 0}
 .result:not(:empty){margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 20px}
-.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.score strong{font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}
 .good{color:var(--good)}.mid{color:var(--mid)}.bad{color:var(--bad)}
-.bars{margin:14px 0}.bar{display:grid;grid-template-columns:92px 1fr 56px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
-.bar i{display:block;height:8px;background:#E3E8F0;border-radius:4px;overflow:hidden}.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--navy2)}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .result ul,.result ol{padding-left:20px}.result li{margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.sum td{font-weight:800;border-bottom:0;font-size:17px}
 .zh{background:#F2F5FA;border-radius:8px;padding:14px;font-size:15px;white-space:pre-line}
@@ -63,3 +58,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 0;border
 @media(max-width:360px){.two{grid-template-columns:1fr}}
 @media print{.top,.tabs,form,.row,.notice,#toast,.seg,.noprint{display:none!important}body{background:#fff;padding:0}main{max-width:none;padding:0}.result:not(:empty){border:0;padding:0;margin:0}}
 .result,.view{scroll-margin-top:72px}
+.verdict{font-size:20px;font-weight:800;line-height:1.4;color:var(--ink)}
+.sub{margin-top:14px}.sub+.chips{margin-top:6px}
+.diag{margin-top:18px;border-top:2px solid var(--navy)}.diag caption{text-align:left;font-weight:700;color:var(--navy);padding-bottom:8px}
+.diag th,.diag td,.diag td:last-child{vertical-align:top;text-align:left;white-space:normal;padding:12px 0;border-bottom:1px solid var(--line)}
+.diag th{width:104px;padding-right:12px;font-weight:700}
+.st{display:block;width:max-content;margin-top:4px;font-size:13px;font-weight:700;border-radius:5px;padding:1px 7px}
+.st.ok{color:var(--good);background:#E7F4EC}.st.fix{color:var(--bad);background:#FBEBE9}.st.chk{color:#855600;background:#FFF3D6}
+@media print{.st{border:1px solid currentColor}}
