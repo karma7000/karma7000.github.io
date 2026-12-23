@@ -17,12 +17,13 @@
     var h = b.getAttribute("href") || "", a = b.dataset.a;
     if (a === "kakao" || h.indexOf("https://open.kakao.com") === 0) send("consult_kakao");
     else if (h.indexOf("tel:") === 0) send("consult_tel");
+    else if (h.indexOf("mailto:") === 0) send("consult_mail");
     else if (a === "share" || b.id === "shareApp") send("share_app");
   }, true);
   document.addEventListener("submit", function (e) {
     var f = e.target;
-    if (f.id === "f-quick" || f.id === "f-export" || f.hasAttribute("data-quick")) send("diag_export");
-    else if (f.id === "f-sourcing") send("diag_sourcing");
+    if (f.id === "f-quick" || f.id === "f-export" || f.id === "f-sell" || f.hasAttribute("data-quick")) send("diag_export");
+    else if (f.id === "f-sourcing" || f.id === "f-buy") send("diag_sourcing");
   }, true);
   var s = document.createElement("script");
   s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
@@ -32,7 +33,8 @@
   if (box) {
     var p = document.createElement("p");
     p.id = "stats-note"; p.style.cssText = "margin-top:20px;font-size:13px;line-height:1.6;opacity:.85";
-    p.innerHTML = "방문 통계를 위해 Google 애널리틱스와 쿠키를 사용합니다. 진단에 입력한 제품명과 가격은 보내지 않습니다. <a href='https://tools.google.com/dlpage/gaoptout?hl=ko' target='_blank' rel='noopener' style='text-decoration:underline'>수집 거부 방법</a>";
+    var l = document.documentElement.lang.slice(0, 2);
+    p.innerHTML = l === "en" ? "We use Google Analytics and cookies for visit statistics. Product names and prices you enter are not sent. <a href='https://tools.google.com/dlpage/gaoptout?hl=en' target='_blank' rel='noopener' style='text-decoration:underline'>Opt out</a>" : l === "zh" ? "本站使用Google Analytics和Cookie统计访问量，不会发送您输入的产品名称和价格。<a href='https://tools.google.com/dlpage/gaoptout?hl=zh-CN' target='_blank' rel='noopener' style='text-decoration:underline'>拒绝收集</a>" : "방문 통계를 위해 Google 애널리틱스와 쿠키를 사용합니다. 진단에 입력한 제품명과 가격은 보내지 않습니다. <a href='https://tools.google.com/dlpage/gaoptout?hl=ko' target='_blank' rel='noopener' style='text-decoration:underline'>수집 거부 방법</a>";
     box.appendChild(p);
   }
 })();

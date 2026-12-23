@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero to One | Sell in Korea or Buy from Korea: Free Check</title>
+<meta name="description" content="Enter a product and price to see Korean import rules, channels, pricing and a ready-made Korean message. Free, with no sign-up.">
+<link rel="canonical" href="https://karma7000.github.io/app/en/">
+<link rel="alternate" hreflang="ko" href="https://karma7000.github.io/app/">
+<link rel="alternate" hreflang="en" href="https://karma7000.github.io/app/en/">
+<link rel="alternate" hreflang="zh" href="https://karma7000.github.io/app/zh/">
+<link rel="alternate" hreflang="x-default" href="https://karma7000.github.io/app/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero to One Company">
+<meta property="og:title" content="Zero to One | Sell in Korea or Buy from Korea: Free Check">
+<meta property="og:description" content="Enter a product and price to see Korean import rules, channels, pricing and a ready-made Korean message. Free, with no sign-up.">
+<meta property="og:url" content="https://karma7000.github.io/app/en/">
+<meta property="og:image" content="https://karma7000.github.io/app/icons/og-global.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#132868">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="../app.css?v=6">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><img src="../../assets/favicon.svg" alt="" width="30" height="30">Zero to One</a>
+  <div class="topr"><a class="toplink" href="../../en/">Website</a><div class="lang" role="group" aria-label="Language"><a href="../" lang="ko" hreflang="ko" title="한국어" aria-label="한국어">KR</a><a href="../en/" lang="en" hreflang="en" title="English" aria-label="English" aria-current="true" data-keep>EN</a><a href="../zh/" lang="zh" hreflang="zh" title="中文" aria-label="中文" data-keep>CN</a></div></div>
+</header>
+<main>
+  <section id="v-home" class="view">
+    <h1>Can your product<br>sell in Korea?</h1>
+    <p class="lead">Free, about one minute, no sign-up. What you enter stays on this device.</p>
+    <form id="f-quick" class="quick">
+      <label>Product name<input name="name" required maxlength="60" placeholder="e.g. vegan face cream" autocomplete="off"></label>
+      <div class="money"><label>Your supply price per item<input name="price" type="number" inputmode="decimal" min="0.01" step="0.01" data-num required placeholder="e.g. 9"></label><label>Currency<select name="cur" aria-label="Currency"><option value="USD" selected>USD</option><option value="CNY">CNY</option></select></label></div>
+      <fieldset id="quickCat" hidden disabled><legend>Choose a product type</legend><div class="chips" data-chips="cat"></div></fieldset>
+      <button class="btn full">Check for free</button>
+    </form>
+    <h2>More free tools</h2>
+    <a class="menu" href="#buy"><b>Buy products from Korea</b><span>Where to look, what to check, and a Korean message for suppliers</span></a>
+    <a class="menu" href="#price"><b>Korea price calculator</b><span>Landed cost, margin, and the retail price you need</span></a>
+    <h2>Need a person to help?</h2>
+    <ul class="links">
+      <li><a href="mailto:karma700@naver.com">Email us: karma700@naver.com</a></li>
+      <li><a href="https://open.kakao.com/o/sWDRY35h" target="_blank" rel="noopener">Chat on KakaoTalk</a></li>
+      <li><a href="../../en/">Visit our website</a></li>
+    </ul>
+    <div class="row"><button type="button" class="btn line" data-a="share">Share this page</button></div>
+    <p class="hint">Korean company looking to sell abroad? <a href="../" lang="ko">한국어 진단 보기</a></p>
+  </section>
+
+  <section id="v-sell" class="view" hidden>
+    <h1>Sell in Korea</h1>
+    <p class="lead">Only the product and price are required. <button type="button" class="textbtn" data-ex="sell">See an example first</button></p>
+    <form id="f-sell">
+      <label>What do you sell?<input name="name" required maxlength="60" placeholder="e.g. vegan face cream" autocomplete="off"></label>
+      <p class="hint" style="margin-top:6px">Add features such as organic, wireless or leather for a more specific result.</p>
+      <fieldset><legend>Product type</legend><div class="chips" data-chips="cat"></div></fieldset>
+      <div class="money"><label>Your supply price per item<input name="price" type="number" inputmode="decimal" min="0.01" step="0.01" data-num required placeholder="e.g. 9"></label><label>Currency<select name="cur" aria-label="Currency"><option value="USD" selected>USD</option><option value="CNY">CNY</option></select></label></div>
+      <label>Target retail price in Korea, KRW (optional)<input name="retail" type="text" inputmode="numeric" data-won data-num autocomplete="off" placeholder="Leave blank if unsure"></label>
+      <fieldset><legend>How would you like to start?</legend><div class="chips" data-chips="start"></div></fieldset>
+      <fieldset><legend>Select what you already have (optional)</legend><div class="chips" id="ready"></div></fieldset>
+      <button class="btn full">See my free result</button>
+    </form>
+    <div class="result" id="r-sell" aria-live="polite"></div>
+  </section>
+
+  <section id="v-buy" class="view" hidden>
+    <h1>Buy from Korea</h1>
+    <p class="lead">Tell us what you need. We write the Korean message for you. <button type="button" class="textbtn" data-ex="buy">See an example first</button></p>
+    <form id="f-buy">
+      <label>What are you looking for?<input name="name" required maxlength="60" placeholder="e.g. Korean sheet mask" autocomplete="off"></label>
+      <fieldset><legend>Product type</legend><div class="chips" data-chips="cat"></div></fieldset>
+      <fieldset><legend>Where will you sell it?</legend><div class="chips" data-chips="market"></div></fieldset>
+      <fieldset><legend>How many for the first order?</legend><div class="chips" data-chips="qty"></div></fieldset>
+      <fieldset><legend>Select what you already have (optional)</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="auth"><span>Permission to resell</span></label>
+        <label class="chip"><input type="checkbox" name="sample"><span>Sample checked</span></label>
+      </div></fieldset>
+      <button class="btn full">See my free result</button>
+    </form>
+    <div class="result" id="r-buy" aria-live="polite"></div>
+  </section>
+
+  <section id="v-price" class="view" hidden>
+    <h1>Korea price calculator</h1>
+    <form id="f-price">
+      <div class="money"><label>Your supply price per item<input name="price" type="number" inputmode="decimal" min="0" step="0.01" data-num value="9"></label><label>Currency<select name="cur" aria-label="Currency"><option value="USD" selected>USD</option><option value="CNY">CNY</option></select></label></div>
+      <label>Retail price in Korea, KRW incl. VAT<input name="retail" type="text" inputmode="numeric" data-won data-num autocomplete="off" value="35,000"></label>
+      <details><summary>Change rate, freight, duty and fees</summary>
+      <div class="two"><label>Exchange rate (KRW)<input name="rate" type="number" inputmode="decimal" min="0" step="0.1" data-num value="1400"></label><label>Freight (% of price)<input name="freight" type="number" inputmode="decimal" min="0" step="0.1" data-num value="15"></label></div>
+      <div class="two"><label>Duty (%)<input name="duty" type="number" inputmode="decimal" min="0" step="0.1" data-num value="8"></label><label>Platform fee (%)<input name="fee" type="number" inputmode="decimal" min="0" step="0.1" data-num value="12"></label></div>
+      <label>Ads (%)<input name="ad" type="number" inputmode="decimal" min="0" step="0.1" data-num value="10"></label></details>
+    </form>
+    <div class="result" id="r-price" aria-live="polite"></div>
+    <p class="hint">Starting values are examples. Use the current exchange rate, and confirm duty by HS code. A trade agreement can lower it. Import VAT (10%) is left out because registered businesses can usually reclaim it.</p>
+  </section>
+</main>
+<nav class="tabs" aria-label="Menu">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#sell"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>Sell in Korea</a>
+  <a href="#buy"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Buy</a>
+  <a href="#price"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Price</a>
+</nav>
+<div id="toast" role="status"></div>
+<script src="../global.js?v=6"></script>
+<script src="../../js/stats.js?v=3" defer></script>
+</body>
+</html>

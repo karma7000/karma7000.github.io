@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero to One | 进入韩国市场·采购韩国商品 免费诊断</title>
+<meta name="description" content="输入产品和价格，即可查看韩国进口要求、销售渠道、售价估算和可直接发送的韩文内容。免费，无需注册。">
+<link rel="canonical" href="https://karma7000.github.io/app/zh/">
+<link rel="alternate" hreflang="ko" href="https://karma7000.github.io/app/">
+<link rel="alternate" hreflang="en" href="https://karma7000.github.io/app/en/">
+<link rel="alternate" hreflang="zh" href="https://karma7000.github.io/app/zh/">
+<link rel="alternate" hreflang="x-default" href="https://karma7000.github.io/app/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero to One Company">
+<meta property="og:title" content="Zero to One | 进入韩国市场·采购韩国商品 免费诊断">
+<meta property="og:description" content="输入产品和价格，即可查看韩国进口要求、销售渠道、售价估算和可直接发送的韩文内容。免费，无需注册。">
+<meta property="og:url" content="https://karma7000.github.io/app/zh/">
+<meta property="og:image" content="https://karma7000.github.io/app/icons/og-global.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#132868">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="../app.css?v=6">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><img src="../../assets/favicon.svg" alt="" width="30" height="30">Zero to One</a>
+  <div class="topr"><a class="toplink" href="../../zh/">官网</a><div class="lang" role="group" aria-label="Language"><a href="../" lang="ko" hreflang="ko" title="한국어" aria-label="한국어">KR</a><a href="../en/" lang="en" hreflang="en" title="English" aria-label="English" data-keep>EN</a><a href="../zh/" lang="zh" hreflang="zh" title="中文" aria-label="中文" aria-current="true" data-keep>CN</a></div></div>
+</header>
+<main>
+  <section id="v-home" class="view">
+    <h1>您的产品<br>能进入韩国市场吗？</h1>
+    <p class="lead">免费，约1分钟，无需注册。输入内容仅在本设备上计算。</p>
+    <form id="f-quick" class="quick">
+      <label>产品名称<input name="name" required maxlength="60" placeholder="例：保湿面霜" autocomplete="off"></label>
+      <div class="money"><label>单件供货价<input name="price" type="number" inputmode="decimal" min="0.01" step="0.01" data-num required placeholder="例：60"></label><label>币种<select name="cur" aria-label="币种"><option value="USD">USD</option><option value="CNY" selected>CNY</option></select></label></div>
+      <fieldset id="quickCat" hidden disabled><legend>请选择产品类型</legend><div class="chips" data-chips="cat"></div></fieldset>
+      <button class="btn full">免费诊断</button>
+    </form>
+    <h2>更多免费工具</h2>
+    <a class="menu" href="#buy"><b>采购韩国商品</b><span>寻找渠道、确认事项、发给供应商的韩文内容</span></a>
+    <a class="menu" href="#price"><b>韩国售价计算器</b><span>到韩成本、利润率与所需零售价</span></a>
+    <h2>需要专人协助？</h2>
+    <ul class="links">
+      <li><a href="mailto:karma700@naver.com">发送邮件: karma700@naver.com</a></li>
+      <li><a href="https://open.kakao.com/o/sWDRY35h" target="_blank" rel="noopener">KakaoTalk在线咨询</a></li>
+      <li><a href="../../zh/">访问官网</a></li>
+    </ul>
+    <div class="row"><button type="button" class="btn line" data-a="share">分享此页面</button></div>
+    <p class="hint">韩国企业拓展海外市场，请使用<a href="../" lang="ko">한국어 진단</a>。</p>
+  </section>
+
+  <section id="v-sell" class="view" hidden>
+    <h1>进入韩国市场</h1>
+    <p class="lead">只需填写产品和价格。 <button type="button" class="textbtn" data-ex="sell">先看示例结果</button></p>
+    <form id="f-sell">
+      <label>您销售什么产品？<input name="name" required maxlength="60" placeholder="例：保湿面霜" autocomplete="off"></label>
+      <p class="hint" style="margin-top:6px">加上有机、无线、真皮等特征，结果会更具体。</p>
+      <fieldset><legend>产品类型</legend><div class="chips" data-chips="cat"></div></fieldset>
+      <div class="money"><label>单件供货价<input name="price" type="number" inputmode="decimal" min="0.01" step="0.01" data-num required placeholder="例：60"></label><label>币种<select name="cur" aria-label="币种"><option value="USD">USD</option><option value="CNY" selected>CNY</option></select></label></div>
+      <label>韩国目标零售价，韩元（选填）<input name="retail" type="text" inputmode="numeric" data-won data-num autocomplete="off" placeholder="不确定可留空"></label>
+      <fieldset><legend>希望如何开始？</legend><div class="chips" data-chips="start"></div></fieldset>
+      <fieldset><legend>请选择已具备的条件（选填）</legend><div class="chips" id="ready"></div></fieldset>
+      <button class="btn full">查看免费诊断结果</button>
+    </form>
+    <div class="result" id="r-sell" aria-live="polite"></div>
+  </section>
+
+  <section id="v-buy" class="view" hidden>
+    <h1>采购韩国商品</h1>
+    <p class="lead">填写所需商品，自动生成韩文询价内容。 <button type="button" class="textbtn" data-ex="buy">先看示例结果</button></p>
+    <form id="f-buy">
+      <label>您在寻找什么商品？<input name="name" required maxlength="60" placeholder="例：韩国面膜" autocomplete="off"></label>
+      <fieldset><legend>产品类型</legend><div class="chips" data-chips="cat"></div></fieldset>
+      <fieldset><legend>在哪里销售？</legend><div class="chips" data-chips="market"></div></fieldset>
+      <fieldset><legend>首单数量？</legend><div class="chips" data-chips="qty"></div></fieldset>
+      <fieldset><legend>请选择已具备的条件（选填）</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="auth"><span>销售授权</span></label>
+        <label class="chip"><input type="checkbox" name="sample"><span>已确认样品</span></label>
+      </div></fieldset>
+      <button class="btn full">查看免费诊断结果</button>
+    </form>
+    <div class="result" id="r-buy" aria-live="polite"></div>
+  </section>
+
+  <section id="v-price" class="view" hidden>
+    <h1>韩国售价计算器</h1>
+    <form id="f-price">
+      <div class="money"><label>单件供货价<input name="price" type="number" inputmode="decimal" min="0" step="0.01" data-num value="60"></label><label>币种<select name="cur" aria-label="币种"><option value="USD">USD</option><option value="CNY" selected>CNY</option></select></label></div>
+      <label>韩国零售价，韩元（含增值税）<input name="retail" type="text" inputmode="numeric" data-won data-num autocomplete="off" value="35,000"></label>
+      <details><summary>修改汇率、运费、关税与费用</summary>
+      <div class="two"><label>汇率（韩元）<input name="rate" type="number" inputmode="decimal" min="0" step="0.1" data-num value="200"></label><label>运费（占供货价%）<input name="freight" type="number" inputmode="decimal" min="0" step="0.1" data-num value="15"></label></div>
+      <div class="two"><label>关税（%）<input name="duty" type="number" inputmode="decimal" min="0" step="0.1" data-num value="8"></label><label>平台费（%）<input name="fee" type="number" inputmode="decimal" min="0" step="0.1" data-num value="12"></label></div>
+      <label>广告费（%）<input name="ad" type="number" inputmode="decimal" min="0" step="0.1" data-num value="10"></label></details>
+    </form>
+    <div class="result" id="r-price" aria-live="polite"></div>
+    <p class="hint">初始数值仅为示例。请使用最新汇率，并按HS编码确认关税，适用自贸协定时可能更低。进口增值税（10%）通常可由企业抵扣，因此未计入成本。</p>
+  </section>
+</main>
+<nav class="tabs" aria-label="菜单">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>首页</a>
+  <a href="#sell"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>进入韩国</a>
+  <a href="#buy"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>采购</a>
+  <a href="#price"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>售价</a>
+</nav>
+<div id="toast" role="status"></div>
+<script src="../global.js?v=6"></script>
+<script src="../../js/stats.js?v=3" defer></script>
+</body>
+</html>
