@@ -24,8 +24,6 @@ h3{font-size:16px;margin:24px 0 8px;color:var(--navy)}
 .full{width:100%;margin-top:18px}
 .links{padding-left:18px}.links li{margin:8px 0}
 .hint{color:var(--mute);font-size:14px;margin-top:12px}
-.notice{background:#FFF6D8;border:1px solid #E8D48A;border-radius:10px;padding:12px 14px;margin-bottom:20px;font-size:14.5px}
-.notice button{font:inherit;font-weight:700;background:none;border:0;text-decoration:underline;color:var(--navy2);cursor:pointer;padding:4px 0}
 form label{display:block;font-weight:600;font-size:14.5px;margin-top:14px;min-width:0}
 input:not([type=checkbox]),select{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:1px solid #AEB8C8;border-radius:8px;padding:11px 12px;min-height:48px}
 input::placeholder{color:#7B8496}
@@ -56,7 +54,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 0;border
 .tabs a[aria-current]{color:var(--navy)}.tabs a[aria-current] svg{stroke-width:2.3}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:10px 16px;font-size:14.5px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
 @media(max-width:360px){.two{grid-template-columns:1fr}}
-@media print{.top,.tabs,form,.row,.notice,#toast,.seg,.noprint{display:none!important}body{background:#fff;padding:0}main{max-width:none;padding:0}.result:not(:empty){border:0;padding:0;margin:0}}
+@media print{.top,.tabs,form,.row,#toast,.seg,.noprint{display:none!important}body{background:#fff;padding:0}main{max-width:none;padding:0}.result:not(:empty){border:0;padding:0;margin:0}}
 .result,.view{scroll-margin-top:72px}
 .verdict{font-size:20px;font-weight:800;line-height:1.4;color:var(--ink)}
 .sub{margin-top:14px}.sub+.chips{margin-top:6px}
@@ -66,3 +64,5 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:9px 0;border
 .st{display:block;width:max-content;margin-top:4px;font-size:13px;font-weight:700;border-radius:5px;padding:1px 7px}
 .st.ok{color:var(--good);background:#E7F4EC}.st.fix{color:var(--bad);background:#FBEBE9}.st.chk{color:#855600;background:#FFF3D6}
 @media print{.st{border:1px solid currentColor}}
+.quick{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 20px 20px}
+.more{background:#EDF2FA;border-radius:10px;padding:14px 16px;margin-top:18px}.more .btn{margin-top:10px;width:100%}

@@ -1,5 +1,5 @@
 /* 온라인이면 항상 최신 파일, 오프라인이면 저장본을 사용합니다. */
-var C = "z21-app-3", F = ["./", "app.css", "app.js", "data.js", "guide.js", "manifest.webmanifest", "icons/icon-192.png", "../assets/favicon.svg"];
+var C = "z21-app-4", F = ["./", "app.css", "app.js", "data.js", "guide.js", "manifest.webmanifest", "icons/icon-192.png", "../assets/favicon.svg"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(F); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf("z21-app-") === 0 && x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {

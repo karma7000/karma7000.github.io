@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var D = window.Z21, $ = function (s) { return document.querySelector(s); };
-  var KEY = "z21-saved", installEvt = null, last = null;
+  var KEY = "z21-saved", last = null, toResult = false;
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
@@ -183,12 +183,12 @@
     var r = type === "export" ? diagExport(v) : diagSourcing(v), box = $("#r-" + type);
     last = { type: type, v: v, r: r };
     box.innerHTML = "<h2 style='margin-top:0'>" + esc(r.title) + "</h2><p class='verdict'>" + esc(r.verdict) + "</p><p class='hint' style='margin-top:4px'>" + esc(r.intro) + "</p><table class='diag'><caption>간단 진단표</caption><tbody>" +
-      r.rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "<span class='st " + x[1] + "'>" + LABEL[x[1]] + "</span></th><td>" + esc(x[2]) + "</td></tr>"; }).join("") + "</tbody></table><p class='hint'>" + esc(r.note) + "</p>" +
+      r.rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "<span class='st " + x[1] + "'>" + LABEL[x[1]] + "</span></th><td>" + esc(x[2]) + "</td></tr>"; }).join("") + "</tbody></table><p class='hint'>" + esc(r.note) + "</p>" + (type === "export" && !v.cost && !D.ready.some(function (x) { return v[x[0]]; }) ? "<div class='more noprint'><p>국가, 원가, 준비된 항목을 더하면 결과가 구체적으로 바뀝니다.</p><button type='button' class='btn line' data-a='edit'>조건 더 넣기</button></div>" : "") +
       r.blocks.map(function (b) { return "<h3>" + b[0] + "</h3><ul>" + b[1].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }).join("") +
       (r.zh ? "<h3>공장에 바로 보내는 중국어 문의문</h3>" + (r.sure ? "" : "<p class='hint' style='margin-top:0'>제품명을 자동으로 옮기지 못해 카테고리 이름으로 적었습니다. 제품 사진을 함께 보내세요.</p>") + "<div class='zh' lang='zh'>" + esc(r.zh) + "</div><p class='hint'>" + esc(r.zhNote) + "</p><div class='row noprint'><button type='button' class='btn line' data-a='zh'>문의문 복사</button></div>" +
         "<h3 class='noprint'>공장 찾기</h3><ul class='noprint'><li><a target='_blank' rel='noopener' href='https://www.alibaba.com/trade/search?SearchText=" + encodeURIComponent(r.zhName) + "'>알리바바에서 검색</a></li><li><a target='_blank' rel='noopener' href='https://www.1688.com'>1688 열기</a> (검색어: " + esc(r.zhName) + ")</li><li><a target='_blank' rel='noopener' href='https://www.qcc.com'>기업정보 조회(企查查)</a></li></ul>" : "") +
       "<div class='noprint'><h3>AI로 더 깊이 분석하기</h3><p class='hint' style='margin-top:0'>위 진단표가 담긴 질문을 복사해 평소 쓰는 AI에 붙여넣으세요. 각 서비스의 무료 이용 범위 안에서 쓸 수 있습니다.</p><div class='row'><button type='button' class='btn' data-a='prompt'>AI 질문 복사</button></div><p class='hint'><a target='_blank' rel='noopener' href='https://claude.ai'>Claude</a> · <a target='_blank' rel='noopener' href='https://chatgpt.com'>ChatGPT</a> · <a target='_blank' rel='noopener' href='https://gemini.google.com'>Gemini</a></p>" +
-      "<div class='row'><button type='button' class='btn line' data-a='edit'>입력 고치기</button>" + (r.calc ? "<button type='button' class='btn line' data-a='calc'>비용 직접 계산</button>" : "") + "</div><div class='row'><button type='button' class='btn line' data-a='save'>저장</button><button type='button' class='btn line' data-a='share'>결과 공유</button><button type='button' class='btn line' data-a='print'>PDF·인쇄</button></div><div class='row'><button type='button' class='btn kakao' data-a='kakao'>결과 복사 후 카카오톡 상담</button></div></div>" +
+      "<div class='row'><button type='button' class='btn line' data-a='edit'>조건 바꾸기</button>" + (r.calc ? "<button type='button' class='btn line' data-a='calc'>비용 직접 계산</button>" : "") + "</div><div class='row'><button type='button' class='btn line' data-a='save'>저장</button><button type='button' class='btn line' data-a='share'>결과 공유</button><button type='button' class='btn line' data-a='print'>PDF·인쇄</button></div><div class='row'><button type='button' class='btn kakao' data-a='kakao'>결과 복사 후 카카오톡 상담</button></div></div>" +
       "<p class='hint'>입력하신 내용을 미리 정리한 기준과 비교한 참고 자료이며 시장 통계나 법률 자문이 아닙니다. 인증·관세는 계약 전에 관할기관이나 관세사에게 확인하세요.</p>";
     if (scroll) box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
   }
@@ -229,6 +229,7 @@
     document.querySelectorAll(".view").forEach(function (e) { e.hidden = e.id !== "v-" + h; });
     document.querySelectorAll(".tabs a").forEach(function (a) { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
+    if (toResult) { toResult = false; $("#r-export").scrollIntoView(); }
   }
 
   /* ---------- 시작 ---------- */
@@ -265,22 +266,29 @@
     if (b.dataset.del) { var s = load(); s.splice(b.dataset.del, 1); store(s); saved(); }
     if (b.dataset.open) { var x = load()[b.dataset.open]; fill($("#f-" + x.type), x.v); render(x.type, x.v, false); location.hash = x.type; }
   });
-  $("#shareApp").addEventListener("click", function () { share("제로투원 무료 진단 앱", "해외진출·중국 소싱을 1분 만에 무료로 진단해 보세요.", D.url); });
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; });
-  $("#install").addEventListener("click", function () {
-    if (inKakao) { goInstall(); return; }
-    if (installEvt) { installEvt.prompt(); installEvt = null; return; }
-    var h = $("#installHelp"); h.hidden = false;
-    h.textContent = /iPhone|iPad/.test(navigator.userAgent) ? "Safari 아래쪽 공유 버튼을 누르고 '홈 화면에 추가'를 선택하세요." : "브라우저 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.";
-  });
-  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("#install").hidden = true;
-  /* 카카오톡에서는 진단을 바로 쓰고, 설치를 원하면 기본 브라우저의 설치 안내로 이어 준다 */
-  var inKakao = /KAKAOTALK/i.test(navigator.userAgent);
-  function goInstall() { location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.origin + location.pathname + "?install=1"); }
-  if (inKakao) $("#kakaoNote").hidden = false;
-  $("#openExt").addEventListener("click", goInstall);
-  if (!inKakao && /[?&]install=1/.test(location.search)) { $("#installHelp").hidden = false; $("#installHelp").textContent = "위의 '앱 설치하기'를 누르면 홈 화면에 추가할 수 있습니다."; }
-  window.addEventListener("hashchange", route);
-  saved(); margin(); route();
+  $("#shareApp").addEventListener("click", function () { share("제로투원 무료 진단", "내 제품, 어느 나라에 팔면 좋을까? 설치 없이 1분 만에 무료로 진단해 보세요.", D.url); });
+  /* 첫 화면의 두 칸 진단. 홈페이지에서는 #quick?name=…&price=… 로 넘어온다(# 뒤 내용은 서버로 전송되지 않음) */
+  function quick(name, price, cat) {
+    var w = word(name), c = cat || (w && w[2]);
+    if (!c) {
+      $("#f-quick").elements.name.value = name; $("#f-quick").elements.price.value = comma(price);
+      $("#quickCat").hidden = $("#quickCat").disabled = false; $("#quickCat").scrollIntoView({ block: "center" });
+      return;
+    }
+    fill($("#f-export"), { name: name, price: price, cat: c, country: "ANY" });
+    render("export", vals($("#f-export")), false); toResult = true;
+    if (location.hash === "#export") route(); else location.hash = "export";
+  }
+  $("#f-quick").addEventListener("submit", function (e) { e.preventDefault(); var v = vals(e.target); quick(v.name, v.price, !$("#quickCat").disabled && v.cat); });
+  $("#f-quick").elements.name.addEventListener("input", function (e) { if (!$("#quickCat").disabled && word(e.target.value)) $("#quickCat").hidden = $("#quickCat").disabled = true; });
+  function fromSite() {
+    if (location.hash.indexOf("#quick?") !== 0) return false;
+    var q = new URLSearchParams(location.hash.slice(7)), name = (q.get("name") || "").trim().slice(0, 60), price = num(comma(q.get("price") || ""));
+    history.replaceState(null, "", location.pathname + "#home"); route();
+    if (name && price) quick(name, price); else { $("#f-quick").elements.name.value = name; if (price) $("#f-quick").elements.price.value = comma(price); }
+    return true;
+  }
+  window.addEventListener("hashchange", function () { if (!fromSite()) route(); });
+  saved(); margin(); if (!fromSite()) route();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
