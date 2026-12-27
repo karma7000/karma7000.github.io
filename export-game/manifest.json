@@ -1,0 +1,16 @@
+{
+  "name": "해외진출 탐험 게임 | Zero to One",
+  "short_name": "해외진출 게임",
+  "description": "5개 미션으로 배우는 해외진출 퀘스트 게임",
+  "start_url": "/export-game/",
+  "scope": "/export-game/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c4a6e",
+  "theme_color": "#0c4a6e",
+  "lang": "ko",
+  "icons": [
+    { "src": "/export-game/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/export-game/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

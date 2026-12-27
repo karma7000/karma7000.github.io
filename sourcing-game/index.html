@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중국 소싱 마스터 게임 | Zero to One Company</title>
+<meta name="description" content="수익성·품질·안전도 게이지를 지키며 5라운드 항만 시뮬레이터로 중국 소싱을 배우는 무료 게임. S/A/B/C 등급과 리스크 요약을 알려 드립니다.">
+<meta name="theme-color" content="#1e2a44">
+<link rel="manifest" href="/sourcing-game/manifest.json">
+<link rel="icon" href="/sourcing-game/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/sourcing-game/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="중국 소싱 마스터 게임 | Zero to One Company">
+<meta property="og:description" content="5라운드 항만 시뮬레이터 · 실시간 게이지 · S/A/B/C 등급">
+<meta property="og:url" content="https://karma7000.github.io/sourcing-game/">
+<style>
+:root{--navy:#1e2a44;--navy2:#2b3b63;--terra:#c2593b;--terra-d:#9c4129;--amber:#f59e0b;--amber-l:#fde68a;--sea:#7dd3fc;--ink:#1b2333;--mute:#64708a;--line:#e5e1da;--paper:#fbf7f1;--g1:#16a34a;--g2:#3b82f6;--g3:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;word-break:keep-all;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 30px}
+header.bar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+header.bar .in{max-width:640px;margin:0 auto;padding:10px 14px}
+.brand{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800}
+.brand img{width:22px;height:22px}
+.brand .rd{margin-left:auto;font-size:12px;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:99px}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.gg span{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;opacity:.92}
+.gg .tr{height:9px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:3px}
+.gg .fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1),background .3s}
+.gg.bump .fill{animation:bump .5s}
+@keyframes bump{50%{filter:brightness(1.6)}}
+.delta{font-size:11px;font-weight:900;margin-left:4px}
+.up{color:#86efac}.down{color:#fca5a5}
+.port{background:linear-gradient(180deg,#dbeafe 0%,#e0f2fe 55%,#7dd3fc 56%,#38bdf8 100%);border-radius:18px;margin-top:14px;overflow:hidden;position:relative;box-shadow:0 8px 22px rgba(30,42,68,.15)}
+.port svg{display:block;width:100%;height:auto}
+#ship{transition:transform 1s cubic-bezier(.3,.7,.3,1)}
+.wave{animation:wave 3s ease-in-out infinite}
+@keyframes wave{50%{transform:translateX(-12px)}}
+h1{font-size:clamp(24px,6.5vw,32px);font-weight:900;line-height:1.25;color:var(--navy);margin:18px 0 6px;letter-spacing:-.5px}
+.lead{color:var(--mute);font-size:14.5px}
+.rules{display:grid;gap:8px;margin-top:14px}
+.rule{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.rule .e{font-size:22px}
+.rule b{font-size:14px;display:block}
+.rule small{font-size:12.5px;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:16px;font-weight:900;font-size:16px;margin-top:16px}
+.btn-go{background:linear-gradient(120deg,var(--terra),var(--amber));color:#fff;box-shadow:0 10px 22px rgba(194,89,59,.32)}
+.btn-line{background:#fff;border:2px solid var(--line);color:var(--ink);font-size:14.5px;padding:13px;margin-top:0}
+.round{background:#fff;border-radius:20px;padding:20px 18px;margin-top:14px;box-shadow:0 10px 26px rgba(30,42,68,.1);border:1px solid var(--line)}
+.rtag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:1px;color:#fff;background:var(--terra);padding:4px 10px;border-radius:99px}
+.round h2{font-size:20px;font-weight:900;margin:10px 0 6px;color:var(--navy)}
+.round p.q{font-size:14.5px;color:var(--mute);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);display:flex;gap:10px;align-items:flex-start}
+.opt:hover{border-color:var(--amber)}
+.opt .k{flex:0 0 28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.opt b{display:block;font-size:14.5px}
+.opt small{font-size:12.5px;color:var(--mute)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots i{width:30px;height:6px;border-radius:99px;background:#e2ddd4}
+.dots i.on{background:var(--terra)}
+.dots i.done{background:var(--amber)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(15,20,35,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow:auto}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:22px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .ic{font-size:40px}
+.sheet h3{font-size:19px;font-weight:900;margin:6px 0;color:var(--navy)}
+.sheet p{font-size:14.5px;color:var(--ink)}
+.chg{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.chg span{font-size:13px;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--paper)}
+.chg .p{color:var(--g1);background:#dcfce7}.chg .m{color:#dc2626;background:#fee2e2}.chg .z{color:var(--mute)}
+.lesson{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:14px;padding:12px;font-size:13.8px;margin-top:8px}
+.lesson b{color:var(--terra-d)}
+/* result */
+.res{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(30,42,68,.16);margin-top:14px;border:1px solid var(--line)}
+.res-top{background:linear-gradient(130deg,var(--navy),var(--navy2) 55%,var(--terra));color:#fff;padding:22px 18px;text-align:center}
+.grade{width:96px;height:96px;border-radius:50%;margin:4px auto 8px;display:grid;place-items:center;font-size:52px;font-weight:900;background:#fff;color:var(--terra);box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.res-top h2{font-size:23px;font-weight:900}
+.res-top p{font-size:13.5px;opacity:.9;margin-top:4px}
+.res-body{padding:18px}
+.res-body h3{font-size:15.5px;font-weight:900;margin:14px 0 8px;color:var(--navy)}
+.final{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fk{background:var(--paper);border-radius:12px;padding:12px 8px;text-align:center}
+.fk span{font-size:11.5px;color:var(--mute);font-weight:800;display:block}
+.fk b{font-size:22px;font-weight:900}
+.risks{display:grid;gap:8px}
+.rk{border-radius:12px;padding:12px;font-size:13.5px;background:#fef2f2;border-left:4px solid #dc2626}
+.rk.ok{background:#f0fdf4;border-left-color:var(--g1)}
+.rk b{display:block;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lk{display:block;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;background:#fff;color:var(--ink)}
+.lk b{display:block;font-size:13.5px}
+.lk span{font-size:11.8px;color:var(--mute)}
+.lk.hl{background:linear-gradient(120deg,var(--navy),var(--terra));color:#fff;border:0}
+.lk.hl span{color:#fde3d8}
+.best-rec{font-size:12.5px;color:var(--mute);text-align:center;margin-top:8px}
+footer{background:var(--navy);color:#cdd5e6;padding:26px 18px 40px;font-size:12.8px;margin-top:20px}
+footer .in{max-width:640px;margin:0 auto}
+footer .in>*{margin-bottom:10px}
+footer b{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
+footer nav a{color:#fff;text-decoration:none;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:380px){.links{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <div class="brand"><img src="/sourcing-game/icon.svg" alt="">Zero to One · 중국 소싱 마스터<span class="rd" id="rdBadge">READY</span></div>
+    <div class="gauges" aria-live="polite">
+      <div class="gg" id="g0"><span>💰 수익성<em id="v0">50</em></span><div class="tr"><div class="fill" id="f0"></div></div></div>
+      <div class="gg" id="g1"><span>🔍 품질<em id="v1">50</em></span><div class="tr"><div class="fill" id="f1"></div></div></div>
+      <div class="gg" id="g2"><span>🛡 안전도<em id="v2">50</em></span><div class="tr"><div class="fill" id="f2"></div></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="port" aria-hidden="true">
+    <svg viewBox="0 0 600 180">
+      <g fill="#94a3b8"><rect x="20" y="60" width="16" height="44"/><path d="M28 30v30M28 30h70M90 30v18" stroke="#475569" stroke-width="5" fill="none"/></g>
+      <g id="stack">
+        <rect x="46" y="78" width="40" height="26" rx="3" fill="#c2593b"/><rect x="90" y="78" width="40" height="26" rx="3" fill="#f59e0b"/><rect x="68" y="50" width="40" height="26" rx="3" fill="#1e2a44"/>
+      </g>
+      <rect x="0" y="104" width="160" height="12" fill="#64748b"/>
+      <text x="14" y="135" font-size="12" font-weight="800" fill="#1e3a5f" font-family="sans-serif">🇨🇳 NINGBO</text>
+      <text x="508" y="135" font-size="12" font-weight="800" fill="#1e3a5f" font-family="sans-serif">🇰🇷 BUSAN</text>
+      <rect x="520" y="104" width="80" height="12" fill="#64748b"/>
+      <g id="ship">
+        <path d="M150 112h120l-16 26H166z" fill="#c2593b"/>
+        <rect x="168" y="92" width="26" height="20" rx="2" fill="#f59e0b"/><rect x="196" y="92" width="26" height="20" rx="2" fill="#1e2a44"/><rect x="224" y="92" width="26" height="20" rx="2" fill="#fbbf24"/>
+        <rect x="236" y="74" width="16" height="18" fill="#f8fafc"/>
+      </g>
+      <path class="wave" d="M0 150c30-8 50 8 80 0s50 8 80 0 50 8 80 0 50 8 80 0 50 8 80 0 50 8 80 0 50 8 80 0 50 8 80 0" stroke="#e0f2fe" stroke-width="4" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- START -->
+  <section id="sStart">
+    <h1>🎲 중국 소싱 마스터에<br>도전하세요</h1>
+    <p class="lead">당신은 닝보항에서 부산으로 첫 컨테이너를 보내는 바이어입니다. 5라운드 동안 선택할 때마다 세 게이지가 실시간으로 움직입니다. 하나라도 바닥나면 위험해요!</p>
+    <div class="rules">
+      <div class="rule"><span class="e">💰</span><div><b>수익성</b><small>단가·비용 관리. 너무 아끼면 다른 게이지가 무너집니다.</small></div></div>
+      <div class="rule"><span class="e">🔍</span><div><b>품질</b><small>샘플·사양·검수. 불량은 반품과 리뷰 폭탄으로 돌아옵니다.</small></div></div>
+      <div class="rule"><span class="e">🛡</span><div><b>안전도</b><small>계약·결제·인증·통관 리스크. 사고 한 번이면 끝입니다.</small></div></div>
+    </div>
+    <button class="btn btn-go" id="startBtn">출항 준비 ⚓ 게임 시작</button>
+    <p class="best-rec" id="bestRec"></p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="sPlay" class="hidden">
+    <div class="round" id="round"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="sResult" class="hidden">
+    <div class="res">
+      <div class="res-top">
+        <div class="grade" id="rGrade">S</div>
+        <h2 id="rTitle"></h2>
+        <p id="rDesc"></p>
+      </div>
+      <div class="res-body">
+        <h3>📊 최종 게이지</h3>
+        <div class="final" id="rFinal"></div>
+        <h3>⚠️ 리스크 요약</h3>
+        <div class="risks" id="rRisks"></div>
+        <div class="row2">
+          <button class="btn btn-line" id="shareBtn">📋 결과 복사</button>
+          <button class="btn btn-line" id="againBtn">↺ 다시 도전</button>
+        </div>
+        <h3>🚢 실전 소싱으로 이어 가기</h3>
+        <div class="links" id="nextLinks"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="in">
+    <div><b>Zero to One Company</b> · 중화권 &amp; 동남아권 전문 B2B 컨설팅</div>
+    <nav id="footLinks"></nav>
+    <div>기기 안에서만 계산되는 참고용 자가진단 게임이며, 인증·관세·계약 등 비용이 걸린 결정은 관할기관·전문가 확인이 필요합니다.</div>
+    <div>© Zero to One Company</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="z21-sourcing-game-v1";
+var LINKS=[
+  {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
+  {t:"기존 해외진출 진단",d:"상세 진단표·PDF",u:"https://karma7000.github.io/app/#export"},
+  {t:"기존 중국 소싱 진단",d:"내 제품으로 실제 진단",u:"https://karma7000.github.io/app/#sourcing",hl:1},
+  {t:"마진 계산기",d:"수수료·광고비·발주 자금",u:"https://karma7000.github.io/app/#margin"},
+  {t:"AI 해외진출 심층 리포트",d:"AI가 쓰는 맞춤 리포트",u:"https://zero-to-one-ai-report.vercel.app"},
+  {t:"AI 중국 소싱 리포트",d:"AI 소싱 전략 리포트",u:"https://ai-china-sourcing-diagnosis.vercel.app"},
+  {t:"컨설팅·문의",d:"대표가 직접 상담",u:"https://karma7000.github.io/contact.html",hl:1}
+];
+/* d: [수익성, 품질, 안전도] 변화 / risk: 결과 화면 리스크 문구(나쁜 선택일 때) */
+var ROUNDS=[
+  {tag:"ROUND 1 · 공장 유형",title:"누구와 거래할까?",q:"1688에서 같은 제품을 파는 곳이 300곳이 넘습니다. 첫 거래 상대는?",
+   o:[{t:"가장 싼 곳",s:"단가 최저 업체에 바로 연락",d:[15,-15,-15],ic:"💸",fb:"단가는 좋지만 실체 없는 중개상일 수 있어요. 품질·사기 리스크가 커졌습니다.",ls:"최저가는 대개 이유가 있습니다. 영업허가증(营业执照)·공장 실사 인증·거래 연수를 먼저 확인하세요.",risk:"검증 없이 최저가 업체 선택 → 사기·품질 리스크"},
+      {t:"검증된 원천 공장",s:"공장 실사 인증·수출 실적·인증서 확인 후 3곳 비교",d:[0,15,15],ic:"🏭",fb:"정석입니다! 단가는 평범해도 이후 모든 단계가 쉬워집니다.",ls:"1688 '실력상가(实力商家)', '원천 공장(源头工厂)' 표시와 영상 공장 투어를 활용하세요."},
+      {t:"무역회사",s:"여러 공장을 대신 관리해 주는 무역회사",d:[-5,5,10],ic:"🤝",fb:"편하고 안전하지만 중간 마진만큼 단가가 올라갑니다.",ls:"소량·다품목이면 무역회사가 효율적입니다. 수량이 커지면 공장 직거래로 전환을 검토하세요."}]},
+  {tag:"ROUND 2 · 샘플",title:"샘플은 어떻게?",q:"공장이 '샘플비 200위안, 바로 본 생산 가능해요'라고 합니다.",
+   o:[{t:"샘플 생략",s:"사진·영상으로 확인하고 바로 본 주문",d:[10,-20,-10],ic:"📸",fb:"시간과 샘플비는 아꼈지만, 실물이 사진과 다를 위험이 매우 큽니다.",ls:"샘플은 가장 싼 보험입니다. 최소 2~3개 공장 샘플을 비교하세요.",risk:"샘플 없이 본 주문 → 사진과 다른 제품이 올 위험"},
+      {t:"2~3곳 샘플 비교",s:"샘플을 비교하고 기준 샘플(골든 샘플)을 확정",d:[-5,20,10],ic:"📦",fb:"훌륭합니다! 기준 샘플은 나중에 검수·분쟁 때 결정적인 증거가 됩니다.",ls:"확정 샘플에 서명·날짜를 남기고 공장과 1개씩 나눠 보관하세요."},
+      {t:"한 곳 샘플만",s:"마음에 든 한 곳만 샘플 확인",d:[0,8,0],ic:"🔎",fb:"기본은 했지만 비교 대상이 없어 협상력이 약합니다.",ls:"비교 샘플이 있으면 단가 협상과 품질 개선 요청이 훨씬 쉬워집니다."}]},
+  {tag:"ROUND 3 · 단가 협상",title:"단가 협상 테이블",q:"공장 견적은 개당 10위안. 목표는 8위안입니다.",
+   o:[{t:"무조건 깎기",s:"'8위안 아니면 안 한다' 강하게 압박",d:[15,-15,-5],ic:"🔨",fb:"단가는 내려갔지만, 공장이 몰래 재질을 바꿀 수 있습니다.",ls:"과도하게 깎으면 품질에서 빠져나갑니다. 재질·사양을 계약서에 고정한 뒤 협상하세요.",risk:"무리한 단가 압박 → 몰래 재질 변경(偷工减料) 위험"},
+      {t:"수량·조건 교환",s:"수량 단계별 단가, 포장 단순화, 결제 조건으로 교환",d:[12,5,5],ic:"⚖️",fb:"고수의 협상입니다! 서로 남는 거래가 장기 파트너를 만듭니다.",ls:"'수량을 늘리면?', '포장을 바꾸면?', '선금 비율을 높이면?' 처럼 조건을 바꿔 단가를 끌어내리세요."},
+      {t:"견적 그대로",s:"관계를 위해 10위안 그대로 수락",d:[-12,5,5],ic:"🙂",fb:"관계는 좋아졌지만 마진이 얇아졌습니다.",ls:"첫 견적은 대부분 협상 여지를 둔 가격입니다. 최소 2~3곳 견적과 비교하세요."}]},
+  {tag:"ROUND 4 · 선적 전 검수",title:"생산 완료! 검수는?",q:"공장에서 '다 만들었어요, 바로 선적할까요?'라고 연락이 왔습니다.",
+   o:[{t:"믿고 바로 선적",s:"검수 없이 잔금 송금 후 선적",d:[8,-20,-15],ic:"🙈",fb:"검수비는 아꼈지만 불량이 섞여 와도 되돌릴 방법이 없습니다.",ls:"잔금을 보내기 전이 유일한 협상 시점입니다. 선적 전 검수(PSI) 후 잔금을 지급하세요.",risk:"검수 없이 잔금 지급 → 불량 발생 시 대응 불가"},
+      {t:"제3자 검수(PSI)",s:"검수업체로 AQL 기준 선적 전 검수 후 잔금",d:[-5,20,15],ic:"🔍",fb:"완벽합니다! 불량률을 확인하고 재작업까지 요구할 수 있습니다.",ls:"검수 보고서에 수량·외관·치수·기능·포장·라벨 항목을 넣고, 불합격 시 재작업 조건을 계약에 명시하세요."},
+      {t:"사진 검수",s:"공장에 사진·영상만 요청해 확인",d:[3,5,0],ic:"📱",fb:"안 하는 것보단 낫지만, 공장이 좋은 것만 골라 보여 줄 수 있어요.",ls:"랜덤 샘플링 영상(박스를 무작위로 열어 보기)을 요청하면 신뢰도가 올라갑니다."}]},
+  {tag:"ROUND 5 · 운송/통관",title:"부산항으로!",q:"마지막 관문, 운송과 통관입니다.",
+   o:[{t:"최저가 운송",s:"가장 싼 포워더, 서류는 공장에 맡김",d:[10,0,-20],ic:"🚢",fb:"운임은 아꼈지만 인보이스·HS코드 오류로 통관이 보류될 수 있습니다.",ls:"HS코드·원산지증명(한-중 FTA)·KC 인증 서류를 출항 전에 관세사와 확인하세요.",risk:"서류 미확인 → 통관 보류·과태료·관세 추가 위험"},
+      {t:"관세사와 사전 확인",s:"HS코드·FTA 원산지증명·인증 서류 확인 후 출항",d:[5,0,20],ic:"🧾",fb:"무사 통관! FTA 원산지증명으로 관세까지 절감했습니다.",ls:"한-중 FTA 원산지증명서가 있으면 관세가 줄어드는 품목이 많습니다. 공장에 발급을 꼭 요청하세요."},
+      {t:"항공 특송",s:"빠르게 받으려고 전량 항공 특송",d:[-15,0,8],ic:"✈️",fb:"빨리 받았지만 운송비가 마진을 크게 깎았습니다.",ls:"긴급 소량만 항공, 본 물량은 해상(LCL/FCL)으로 나누면 비용과 속도를 함께 잡을 수 있습니다."}]}
+];
+var TITLES={S:["소싱 마스터","세 가지를 모두 지킨 진짜 프로입니다. 이 방식 그대로 실전에 적용하세요."],A:["노련한 바이어","대부분 잘 지켰습니다. 낮은 게이지 한 가지만 보완하면 완벽합니다."],B:["성장하는 바이어","기본은 했지만 리스크가 남아 있습니다. 아래 리스크 요약을 꼭 확인하세요."],C:["초보 바이어","실전이라면 손실이 날 수 있었어요. 무료 소싱 진단으로 내 제품부터 점검해 보세요."]};
+
+var $=function(id){return document.getElementById(id)};
+var g=[50,50,50],step=0,picks=[];
+function clamp(v){return Math.max(0,Math.min(100,v))}
+function color(v){return v>=65?"#4ade80":v>=40?"#fbbf24":"#f87171"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},1800)}
+function store(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+function persist(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(store(),o)))}catch(e){}}
+function draw(d){
+  for(var i=0;i<3;i++){
+    $("f"+i).style.width=g[i]+"%";$("f"+i).style.background=color(g[i]);
+    $("v"+i).innerHTML=g[i]+(d&&d[i]?'<span class="delta '+(d[i]>0?"up":"down")+'">'+(d[i]>0?"+":"")+d[i]+'</span>':"");
+    if(d&&d[i]){var el=$("g"+i);el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}
+  }
+}
+function moveShip(i){var x=i/5*330;$("ship").style.transform="translateX("+x+"px)"}
+function show(id){["sStart","sPlay","sResult"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo({top:0,behavior:"smooth"})}
+function dots(){$("dots").innerHTML=ROUNDS.map(function(r,i){return '<i class="'+(i<step?"done":i===step?"on":"")+'"></i>'}).join("")}
+function renderRound(){
+  var r=ROUNDS[step];$("rdBadge").textContent="ROUND "+(step+1)+"/5";
+  $("round").innerHTML='<span class="rtag">'+esc(r.tag)+'</span><h2>'+esc(r.title)+'</h2><p class="q">'+esc(r.q)+'</p><div class="opts">'+r.o.map(function(o,i){return '<button type="button" class="opt" data-o="'+i+'"><span class="k">'+"ABC"[i]+'</span><span><b>'+esc(o.t)+'</b><small>'+esc(o.s)+'</small></span></button>'}).join("")+'</div>';
+  $("round").querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){pick(+b.dataset.o)})});
+  dots();
+}
+function pick(i){
+  var o=ROUNDS[step].o[i];
+  for(var k=0;k<3;k++)g[k]=clamp(g[k]+o.d[k]);
+  picks.push(o);draw(o.d);moveShip(step+1);
+  var names=["💰 수익성","🔍 품질","🛡 안전도"];
+  var chg=o.d.map(function(v,k){return '<span class="'+(v>0?"p":v<0?"m":"z")+'">'+names[k]+' '+(v>0?"+":"")+v+'</span>'}).join("");
+  var last=step===ROUNDS.length-1;
+  $("modalRoot").innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mh"><div class="sheet"><div class="ic">'+o.ic+'</div><h3 id="mh">'+esc(o.t)+'</h3><p>'+esc(o.fb)+'</p><div class="chg">'+chg+'</div><div class="lesson"><b>💡 실전 교훈</b> '+esc(o.ls)+'</div><button class="btn btn-go" id="mNext">'+(last?"부산항 도착! 결과 보기 🏁":"다음 라운드 →")+'</button></div></div>';
+  var nb=$("mNext");nb.focus();
+  nb.addEventListener("click",function(){$("modalRoot").innerHTML="";if(last)finish();else{step++;renderRound()}});
+}
+function gradeOf(){
+  var avg=(g[0]+g[1]+g[2])/3,mn=Math.min(g[0],g[1],g[2]);
+  if(avg>=72&&mn>=60)return "S";if(avg>=60&&mn>=45)return "A";if(avg>=45&&mn>=25)return "B";return "C";
+}
+function finish(){
+  var gr=gradeOf(),t=TITLES[gr];
+  $("rdBadge").textContent="ARRIVED";
+  $("rGrade").textContent=gr;$("rTitle").textContent=gr+"등급 · "+t[0];$("rDesc").textContent=t[1];
+  var names=["💰 수익성","🔍 품질","🛡 안전도"];
+  $("rFinal").innerHTML=g.map(function(v,i){return '<div class="fk"><span>'+names[i]+'</span><b style="color:'+(v>=65?"#16a34a":v>=40?"#b45309":"#dc2626")+'">'+v+'</b></div>'}).join("");
+  var risks=picks.filter(function(p){return p.risk}).map(function(p){return {t:p.risk,ls:p.ls}});
+  var low=[];if(g[0]<40)low.push({t:"수익성 부족",ls:"운송·협상 단계에서 비용이 새고 있습니다. 마진 계산기로 개당 도착 원가를 먼저 계산하세요."});
+  if(g[1]<40)low.push({t:"품질 관리 취약",ls:"샘플 비교와 선적 전 검수(PSI) 없이 진행하면 불량·반품 비용이 커집니다."});
+  if(g[2]<40)low.push({t:"계약·통관 안전도 낮음",ls:"계약서(불량 기준·결제 조건)와 통관 서류(HS코드·FTA·KC 인증)를 사전에 확인하세요."});
+  var all=risks.concat(low);
+  $("rRisks").innerHTML=all.length?all.map(function(r){return '<div class="rk"><b>'+esc(r.t)+'</b>'+esc(r.ls)+'</div>'}).join(""):'<div class="rk ok"><b>큰 리스크 없음</b>공장 검증 → 샘플 비교 → 조건 협상 → 선적 전 검수 → 사전 통관 확인. 이 순서를 실전에서도 지키세요.</div>';
+  var best=store().best,rank={S:4,A:3,B:2,C:1};
+  if(!best||rank[gr]>rank[best.g]){persist({best:{g:gr,t:t[0]}})}
+  finish.txt="[중국 소싱 마스터 게임 결과]\n등급: "+gr+" ("+t[0]+")\n수익성 "+g[0]+" / 품질 "+g[1]+" / 안전도 "+g[2]+"\n리스크: "+(all.length?all.map(function(r){return r.t}).join(", "):"큰 리스크 없음")+"\n\n나도 해보기 👉 https://karma7000.github.io/sourcing-game/\nZero to One Company · 중화권 & 동남아권 전문 B2B 컨설팅";
+  show("sResult");
+}
+function start(){g=[50,50,50];step=0;picks=[];draw();moveShip(0);show("sPlay");renderRound()}
+$("startBtn").addEventListener("click",start);
+$("againBtn").addEventListener("click",function(){$("rdBadge").textContent="READY";g=[50,50,50];draw();moveShip(0);var b=store().best;if(b)$("bestRec").textContent="내 최고 기록: "+b.g+"등급 · "+b.t;show("sStart")});
+$("shareBtn").addEventListener("click",function(){
+  var txt=finish.txt||"";
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){toast("복사했습니다")},fb);else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했습니다")}catch(e){toast("복사에 실패했습니다")}document.body.removeChild(ta)}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("mNext"))$("mNext").click()});
+$("nextLinks").innerHTML=LINKS.map(function(l){return '<a class="lk'+(l.hl?" hl":"")+'" href="'+l.u+'" target="_blank" rel="noopener"><b>'+l.t+'</b><span>'+l.d+'</span></a>'}).join("");
+$("footLinks").innerHTML=LINKS.map(function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+'</a>'}).join("");
+var b0=store().best;if(b0)$("bestRec").textContent="내 최고 기록: "+b0.g+"등급 · "+b0.t;
+draw();
+})();
+</script>
+</body>
+</html>

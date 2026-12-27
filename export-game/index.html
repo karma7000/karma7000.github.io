@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해외진출 탐험 게임 | Zero to One Company</title>
+<meta name="description" content="보딩패스를 들고 5개 미션을 통과하며 해외진출 실전 노하우를 배우는 무료 퀘스트 게임. 칭호·점수·추천 국가 TOP 3·약점을 알려 드립니다.">
+<meta name="theme-color" content="#0c4a6e">
+<link rel="manifest" href="/export-game/manifest.json">
+<link rel="icon" href="/export-game/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/export-game/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="해외진출 탐험 게임 | Zero to One Company">
+<meta property="og:description" content="5개 미션 · 스탬프 · XP · 칭호 · 추천 국가 TOP 3">
+<meta property="og:url" content="https://karma7000.github.io/export-game/">
+<style>
+:root{--sky:#0ea5e9;--sky-d:#0369a1;--deep:#0c4a6e;--teal:#0d9488;--coral:#f97366;--gold:#f5b301;--ink:#0b2238;--mute:#5a7088;--line:#dbe7f1;--paper:#fffdf7;--soft:#eef7fc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:linear-gradient(180deg,#bfe6fb 0%,#e6f5fd 40%,var(--soft) 100%);color:var(--ink);line-height:1.55;word-break:keep-all;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 30px}
+.top{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--deep)}
+.top img{width:24px;height:24px}
+.top .xp{margin-left:auto;background:#fff;border-radius:99px;padding:4px 12px;box-shadow:0 2px 8px rgba(12,74,110,.12)}
+.screen{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+/* boarding pass */
+.pass{background:var(--paper);border-radius:20px;box-shadow:0 14px 34px rgba(12,74,110,.18);overflow:hidden;margin-top:14px;position:relative}
+.pass-head{background:linear-gradient(120deg,var(--deep),var(--sky));color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.pass-head b{font-size:13px;letter-spacing:2px}
+.pass-head span{font-size:12px;opacity:.85}
+.pass-body{padding:18px}
+.pass-cut{position:relative;border-top:2px dashed var(--line);margin:0 18px}
+.pass-cut::before,.pass-cut::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#d9effb}
+.pass-cut::before{left:-31px}.pass-cut::after{right:-31px}
+.route{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.route .ap b{font-size:30px;font-weight:900;letter-spacing:1px;display:block;line-height:1}
+.route .ap span{font-size:11.5px;color:var(--mute)}
+.route .plane{flex:1;text-align:center;color:var(--sky);font-size:22px;position:relative}
+.route .plane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dotted #9fd3f0;z-index:0}
+.route .plane span{position:relative;background:var(--paper);padding:0 6px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.meta div{font-size:11px;color:var(--mute)}
+.meta b{display:block;font-size:14px;color:var(--ink)}
+h1{font-size:clamp(24px,6.5vw,32px);font-weight:900;line-height:1.25;letter-spacing:-.5px;margin:18px 0 6px;color:var(--deep)}
+.lead{color:var(--mute);font-size:14.5px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.item{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center;font-weight:800;font-size:13px;color:var(--ink);transition:transform .15s}
+.item .e{font-size:30px;display:block;margin-bottom:4px}
+.item:active{transform:scale(.97)}
+.item[aria-pressed=true]{border-color:var(--sky);background:#e0f2fe;color:var(--sky-d)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:16px;font-weight:900;font-size:16px;margin-top:16px}
+.btn-go{background:linear-gradient(120deg,var(--coral),var(--gold));color:#fff;box-shadow:0 10px 22px rgba(249,115,102,.35)}
+.btn-go:disabled{opacity:.45;box-shadow:none}
+.btn-line{background:#fff;border:2px solid var(--line);color:var(--ink);font-size:14.5px;padding:13px}
+/* map progress */
+.map{background:#fff;border-radius:18px;padding:12px;margin-top:14px;box-shadow:0 6px 18px rgba(12,74,110,.1)}
+.map svg{width:100%;height:auto;display:block}
+.stamps{display:flex;justify-content:space-between;gap:6px;margin-top:10px}
+.stamp{flex:1;aspect-ratio:1;border-radius:50%;border:2px dashed #b9d9ec;display:grid;place-items:center;font-size:20px;color:#b9d9ec;position:relative}
+.stamp.on{border:3px solid var(--coral);color:var(--coral);background:#fff5f4;transform:rotate(-8deg);animation:pop .4s ease}
+.stamp.on.gold{border-color:var(--gold);color:#b07f00;background:#fff9e3}
+@keyframes pop{0%{transform:scale(1.6) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.mission{background:#fff;border-radius:20px;padding:20px 18px;margin-top:14px;box-shadow:0 10px 26px rgba(12,74,110,.12)}
+.mtag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:1px;color:#fff;background:var(--teal);padding:4px 10px;border-radius:99px}
+.mtag.boss{background:linear-gradient(120deg,#be123c,var(--coral))}
+.mission h2{font-size:20px;font-weight:900;margin:10px 0 6px}
+.mission p.q{font-size:14.5px;color:var(--mute);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--soft);border:2px solid transparent;border-radius:14px;padding:14px;font-size:14.5px;font-weight:700;color:var(--ink);display:flex;gap:10px;align-items:flex-start}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:#fff;display:grid;place-items:center;font-weight:900;color:var(--sky-d);font-size:13px}
+.opt:hover{border-color:#9fd3f0}
+.opt:disabled{cursor:default}
+.opt.best{border-color:var(--teal);background:#ecfdf5}
+.opt.mid{border-color:var(--gold);background:#fffbeb}
+.opt.low{border-color:var(--coral);background:#fff1f0}
+.fb{margin-top:14px;border-radius:14px;padding:14px;font-size:14px;animation:in .3s ease}
+.fb.best{background:#ecfdf5;border:1.5px solid #6ee7b7}
+.fb.mid{background:#fffbeb;border:1.5px solid #fcd34d}
+.fb.low{background:#fff1f0;border:1.5px solid #fca5a5}
+.fb b{display:block;font-size:15px;margin-bottom:4px}
+.fb .tip{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12);color:var(--ink)}
+.xpgain{float:right;font-weight:900;color:var(--sky-d)}
+/* result */
+.res{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(12,74,110,.18);margin-top:14px}
+.res-top{background:linear-gradient(130deg,var(--deep),var(--teal));color:#fff;padding:22px 18px;text-align:center}
+.res-top .ttl{font-size:13px;opacity:.85;font-weight:700}
+.res-top h2{font-size:26px;font-weight:900;margin:6px 0}
+.res-top .sc{display:inline-flex;align-items:baseline;gap:4px;font-weight:900}
+.res-top .sc b{font-size:46px;line-height:1;color:var(--gold)}
+.res-body{padding:18px}
+.res-body h3{font-size:15.5px;font-weight:900;margin:14px 0 8px;color:var(--deep)}
+.ctry{display:grid;gap:8px}
+.cc{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.cc:first-child{border-color:var(--gold);background:#fffbeb}
+.cc .fl{font-size:28px}
+.cc b{font-size:15px}
+.cc p{font-size:12.5px;color:var(--mute)}
+.weak{display:grid;gap:8px}
+.wk{background:#fff1f0;border-radius:12px;padding:12px;font-size:13.5px}
+.wk b{color:#be123c}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lk{display:block;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;background:#fff;color:var(--ink)}
+.lk b{display:block;font-size:13.5px}
+.lk span{font-size:11.8px;color:var(--mute)}
+.lk.hl{background:linear-gradient(120deg,var(--deep),var(--sky));color:#fff;border:0}
+.lk.hl span{color:#d6efff}
+.best-rec{font-size:12.5px;color:var(--mute);text-align:center;margin-top:8px}
+footer{background:var(--deep);color:#cfe8f7;padding:26px 18px 40px;font-size:12.8px;margin-top:20px}
+footer .in{max-width:640px;margin:0 auto}
+footer .in>*{margin-bottom:10px}
+footer b{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
+footer nav a{color:#fff;text-decoration:none;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:380px){.items{grid-template-columns:repeat(2,1fr)}.links{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="/export-game/icon.svg" alt="">Zero to One · 해외진출 탐험 게임<span class="xp" id="xpBadge">XP 0</span></div>
+
+  <!-- START -->
+  <section class="screen" id="sStart">
+    <h1>🎮 보딩패스를 받고<br>해외진출 퀘스트를 시작하세요</h1>
+    <p class="lead">아이템을 고르고 5개 미션에서 선택하면 스탬프와 XP가 쌓입니다. 마지막에 칭호와 추천 국가, 보완할 약점을 알려 드려요. (약 2분)</p>
+    <div class="pass">
+      <div class="pass-head"><b>BOARDING PASS</b><span>Zero to One Air</span></div>
+      <div class="pass-body">
+        <div class="route"><div class="ap"><b>ICN</b><span>Seoul</span></div><div class="plane"><span>✈</span></div><div class="ap" style="text-align:right"><b id="destCode">???</b><span id="destName">어디로 갈까요?</span></div></div>
+        <div class="meta"><div>PASSENGER<b>CEO</b></div><div>ITEM<b id="itemName">선택 전</b></div><div>MISSIONS<b>5 STAGES</b></div></div>
+      </div>
+      <div class="pass-cut"></div>
+      <div class="pass-body">
+        <div style="font-size:13px;font-weight:800;color:var(--mute)">수출할 아이템을 고르세요</div>
+        <div class="items" id="items"></div>
+      </div>
+    </div>
+    <button class="btn btn-go" id="startBtn" disabled>탑승하고 미션 시작 ✈</button>
+    <p class="best-rec" id="bestRec"></p>
+  </section>
+
+  <!-- MISSION -->
+  <section class="screen hidden" id="sPlay">
+    <div class="map">
+      <svg viewBox="0 0 600 260" aria-hidden="true">
+        <rect width="600" height="260" rx="14" fill="#e0f2fe"/>
+        <g fill="#bae6fd">
+          <path d="M40 70c30-24 90-30 130-16s40 40 20 58-60 20-80 40-60 10-70-20 0-62 0-62z"/>
+          <path d="M150 160c20-10 50 0 56 22s-10 50-30 58-40-10-40-34 14-46 14-46z"/>
+          <path d="M260 60c40-20 110-26 170-10s110 20 120 50-30 40-70 44-60 30-100 24-70-20-100-40-60-46-20-68z"/>
+          <path d="M300 150c20-8 44 4 48 26s-6 46-24 50-34-14-36-34 12-42 12-42z"/>
+          <path d="M470 180c24-10 60-6 74 12s-8 34-36 36-50-6-52-24 14-24 14-24z"/>
+        </g>
+        <path id="flight" d="M330 92 C 380 60, 430 70, 460 120 S 500 170, 470 190" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="6 7"/>
+        <g font-size="13" font-weight="800" fill="#0c4a6e" font-family="sans-serif">
+          <circle cx="330" cy="92" r="7" fill="#f97366"/><text x="300" y="80">ICN</text>
+          <circle id="p1" cx="372" cy="70" r="6" fill="#cbd5e1"/>
+          <circle id="p2" cx="425" cy="78" r="6" fill="#cbd5e1"/>
+          <circle id="p3" cx="458" cy="118" r="6" fill="#cbd5e1"/>
+          <circle id="p4" cx="487" cy="158" r="6" fill="#cbd5e1"/>
+          <circle id="p5" cx="470" cy="190" r="8" fill="#cbd5e1"/>
+        </g>
+        <text id="planeIcon" x="322" y="100" font-size="22">✈️</text>
+      </svg>
+      <div class="stamps" id="stamps"></div>
+    </div>
+    <div class="mission" id="mission"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen hidden" id="sResult">
+    <div class="res">
+      <div class="res-top">
+        <div class="ttl" id="rItem"></div>
+        <h2 id="rTitle"></h2>
+        <div class="sc"><b id="rScore">0</b><span>/ 150 XP</span></div>
+        <div style="font-size:13px;opacity:.9;margin-top:6px" id="rDesc"></div>
+      </div>
+      <div class="res-body">
+        <h3>🌏 추천 국가 TOP 3</h3>
+        <div class="ctry" id="rCountries"></div>
+        <h3>🛠 보완할 약점 2가지</h3>
+        <div class="weak" id="rWeak"></div>
+        <div class="row2" style="margin-top:14px">
+          <button class="btn btn-line" id="shareBtn" style="margin-top:0">📋 결과 복사</button>
+          <button class="btn btn-line" id="againBtn" style="margin-top:0">↺ 다시 도전</button>
+        </div>
+        <h3>🚀 실전으로 이어 가기</h3>
+        <div class="links" id="nextLinks"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="in">
+    <div><b>Zero to One Company</b> · 중화권 &amp; 동남아권 전문 B2B 컨설팅</div>
+    <nav id="footLinks"></nav>
+    <div>기기 안에서만 계산되는 참고용 자가진단 게임이며, 인증·관세·계약 등 비용이 걸린 결정은 관할기관·전문가 확인이 필요합니다.</div>
+    <div>© Zero to One Company</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="z21-export-game-v1";
+var LINKS=[
+  {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
+  {t:"기존 해외진출 진단",d:"내 제품으로 실제 진단",u:"https://karma7000.github.io/app/#export",hl:1},
+  {t:"기존 중국 소싱 진단",d:"산지·검수·문의문",u:"https://karma7000.github.io/app/#sourcing"},
+  {t:"마진 계산기",d:"수수료·광고비·발주 자금",u:"https://karma7000.github.io/app/#margin"},
+  {t:"AI 해외진출 심층 리포트",d:"AI가 쓰는 맞춤 리포트",u:"https://zero-to-one-ai-report.vercel.app"},
+  {t:"AI 중국 소싱 리포트",d:"AI 소싱 전략 리포트",u:"https://ai-china-sourcing-diagnosis.vercel.app"},
+  {t:"컨설팅·문의",d:"대표가 직접 상담",u:"https://karma7000.github.io/contact.html",hl:1}
+];
+var ITEMS=[
+  {id:"beauty",n:"K-뷰티",e:"💄"},{id:"food",n:"K-푸드",e:"🍜"},{id:"fashion",n:"패션·잡화",e:"👜"},
+  {id:"living",n:"생활용품",e:"🧴"},{id:"kids",n:"유아동",e:"🧸"},{id:"tech",n:"전자 액세서리",e:"🎧"}
+];
+var CTRY={
+  CN:{n:"중국",f:"🇨🇳",c:"PVG",r:"gc",d:"초대형 시장, 티몰·도우인 크로스보더"},
+  HK:{n:"홍콩",f:"🇭🇰",c:"HKG",r:"gc",d:"규제 부담 낮은 중화권 테스트베드"},
+  TW:{n:"대만",f:"🇹🇼",c:"TPE",r:"gc",d:"한국 제품 친숙, 쇼피·모모 활발"},
+  SG:{n:"싱가포르",f:"🇸🇬",c:"SIN",r:"sea",d:"구매력 최상위 동남아 거점"},
+  MY:{n:"말레이시아",f:"🇲🇾",c:"KUL",r:"sea",d:"쇼피·라자다 성숙, 할랄 확장"},
+  TH:{n:"태국",f:"🇹🇭",c:"BKK",r:"sea",d:"K-뷰티·패션 강세, 라이브커머스"},
+  VN:{n:"베트남",f:"🇻🇳",c:"SGN",r:"sea",d:"젊은 인구, 가성비 제품 반응 빠름"},
+  ID:{n:"인도네시아",f:"🇮🇩",c:"CGK",r:"sea",d:"2.8억 대형 시장, 규제 대응 필수"},
+  PH:{n:"필리핀",f:"🇵🇭",c:"MNL",r:"sea",d:"영어권, 한류 팬덤, 낮은 진입 장벽"},
+  JP:{n:"일본",f:"🇯🇵",c:"NRT",r:"west",d:"높은 객단가와 재구매율"},
+  US:{n:"미국",f:"🇺🇸",c:"LAX",r:"west",d:"아마존 중심 최대 이커머스"}
+};
+var ITEM_FIT={
+  beauty:{CN:3,HK:3,TW:3,SG:3,MY:3,TH:3,VN:3,ID:2,PH:3,JP:3,US:3},
+  food:{CN:2,HK:3,TW:3,SG:2,MY:2,TH:2,VN:3,ID:2,PH:2,JP:2,US:2},
+  fashion:{CN:2,HK:2,TW:2,SG:2,MY:2,TH:3,VN:2,ID:2,PH:2,JP:2,US:2},
+  living:{CN:3,HK:2,TW:3,SG:2,MY:2,TH:2,VN:2,ID:2,PH:2,JP:3,US:2},
+  kids:{CN:3,HK:2,TW:2,SG:2,MY:2,TH:2,VN:3,ID:3,PH:2,JP:2,US:1},
+  tech:{CN:2,HK:2,TW:2,SG:3,MY:2,TH:2,VN:2,ID:2,PH:2,JP:2,US:3}
+};
+/* each option: t text, s score(30/15/5), w region weights, fb, tip */
+var MISSIONS=[
+  {k:"시장",tag:"MISSION 1 · 시장 탐색",title:"첫 진출국은 어떻게 고를까?",q:"수출 담당자가 '일단 큰 시장부터!'를 외칩니다. 당신의 선택은?",
+   o:[{t:"인구가 가장 많은 나라에 바로 대규모로 진출한다",s:5,w:{gc:1},fb:"큰 시장일수록 경쟁·규제·마케팅 비용도 큽니다.",tip:"첫 진출은 '이길 수 있는 시장'이 우선입니다. 시장 크기보다 경쟁 강도와 진입 비용을 함께 보세요."},
+      {t:"한국 제품 선호도·규제 난이도·경쟁을 비교해 1개국을 정한다",s:30,w:{sea:1,gc:1},fb:"정답에 가까운 전략입니다! 1개국 집중 후 확장이 성공 확률이 가장 높습니다.",tip:"KOTRA 해외시장뉴스, 쇼피·라자다 베스트셀러, 현지 경쟁 제품 리뷰 50개를 먼저 보세요."},
+      {t:"지인이 추천한 나라로 일단 가 본다",s:15,w:{sea:1},fb:"현지 네트워크는 큰 자산이지만 데이터 검증이 함께 필요합니다.",tip:"지인 추천 국가도 경쟁 제품 가격·리뷰로 수요를 한 번 확인하세요."}]},
+  {k:"가격",tag:"MISSION 2 · 가격 전략",title:"현지 판매가는 얼마로?",q:"국내 판매가 2만 원인 제품. 해외 판매가를 정해야 합니다.",
+   o:[{t:"국내가 그대로 2만 원에 맞춘다",s:5,w:{},fb:"수수료·관세·물류비·광고비를 빼면 적자가 날 수 있어요.",tip:"해외 판매가 = 원가 + 물류비 + 관세 + 플랫폼 수수료(10~20%) + 광고비(10~15%) + 목표 이익으로 계산하세요."},
+      {t:"모든 비용을 넣어 원가표를 만들고 경쟁 제품 가격대와 맞춘다",s:30,w:{west:1,gc:1},fb:"훌륭합니다! 비용 기반 + 시장 기반을 함께 본 가격입니다.",tip:"경쟁 제품보다 비싸다면 용량·구성(번들)·인증 마크로 가치를 보여 주세요."},
+      {t:"일단 최저가로 들어가 점유율부터 확보한다",s:15,w:{sea:1},fb:"초기 리뷰 확보엔 도움이 되지만, 나중에 가격을 올리기 어렵습니다.",tip:"할인은 정가를 먼저 정한 뒤 '런칭 프로모션'으로 기간을 정해 진행하세요."}]},
+  {k:"인증·상표",tag:"BOSS · 인증/상표 보스전",boss:1,title:"⚔️ 보스 등장: 짝퉁 상표와 통관 보류!",q:"현지에서 누군가 우리 브랜드를 먼저 상표 출원했고, 첫 선적은 인증 서류 문제로 통관이 보류됐습니다.",
+   o:[{t:"진출 전에 상표 출원과 필수 인증을 끝냈어야 했다 → 지금이라도 전문가와 함께 대응",s:30,w:{gc:1,west:1},fb:"보스 격파! 상표·인증은 '선 준비, 후 진출'이 철칙입니다.",tip:"중국·동남아는 먼저 출원한 사람이 권리를 갖습니다(선출원주의). 진출 6개월 전 상표 출원, 국가별 인증(NMPA·BPOM·FDA 등) 일정을 먼저 잡으세요."},
+      {t:"브랜드명을 바꿔서 다시 시작한다",s:15,w:{sea:1},fb:"빠른 대처지만 그동안 쌓은 브랜드 자산을 잃게 됩니다.",tip:"새 이름으로 갈 때도 진출 예정국 모두에 먼저 출원하세요. 마드리드 국제출원으로 여러 나라를 한 번에 할 수 있습니다."},
+      {t:"인증 없이 개인 직구 형태로 계속 판다",s:5,w:{},fb:"보스에게 당했습니다… 단속·판매 중지 위험이 큽니다.",tip:"크로스보더 직구도 품목별 규정이 있습니다. 판매 채널별 허용 범위를 확인하세요."}]},
+  {k:"언어",tag:"MISSION 4 · 언어 장비",title:"상세페이지·고객 응대 언어 장비 장착!",q:"현지 고객이 볼 상세페이지와 CS를 준비합니다.",
+   o:[{t:"번역기로 한국어 상세페이지를 그대로 번역한다",s:5,w:{},fb:"어색한 번역은 신뢰도와 구매 전환율을 크게 떨어뜨립니다.",tip:"번역보다 '현지화'가 중요합니다. 현지인이 검색하는 키워드와 표현을 쓰세요."},
+      {t:"현지 키워드·사용 장면·리뷰 표현을 반영해 현지어로 새로 만든다",s:30,w:{gc:1,sea:1},fb:"전설급 장비 획득! 현지화된 상세페이지는 광고 효율까지 올려 줍니다.",tip:"중화권은 번체·간체 구분, 동남아는 영어+현지어 병기, 인증 마크와 사용 전후 사진을 넣으세요."},
+      {t:"영어 하나로 모든 나라에 대응한다",s:15,w:{west:1,sea:1},fb:"싱가포르·필리핀엔 통하지만 중화권·태국·베트남에선 아쉽습니다.",tip:"1순위 국가만큼은 현지어 상세페이지와 현지어 FAQ를 준비하세요."}]},
+  {k:"물류·CS",tag:"MISSION 5 · 물류/CS 최종 관문",title:"주문 폭주! 물류와 CS는?",q:"라이브커머스 이후 주문이 몰렸습니다. 배송 지연 문의가 쏟아집니다.",
+   o:[{t:"한국에서 건별 택배로 하나씩 보낸다",s:15,w:{gc:1},fb:"초기엔 가능하지만 배송비·배송 기간이 경쟁력을 깎습니다.",tip:"월 주문이 일정량을 넘으면 플랫폼 물류(쇼피 SLS·라자다 LGS)나 현지 창고를 검토하세요."},
+      {t:"포워더·현지 창고(풀필먼트)를 미리 정하고 반품·CS 매뉴얼을 준비했다",s:30,w:{sea:1,west:1},fb:"완벽한 착륙! 물류·CS 준비가 재구매와 리뷰 점수를 만듭니다.",tip:"자주 묻는 질문 20개를 현지어 템플릿으로 만들고, 응답 시간 24시간 이내를 목표로 하세요."},
+      {t:"문의는 나중에 몰아서 답한다",s:5,w:{},fb:"응답이 늦으면 플랫폼 평점이 떨어지고 노출이 줄어듭니다.",tip:"쇼피·라자다는 채팅 응답률이 판매자 평가에 반영됩니다. 자동 응답부터 설정하세요."}]}
+];
+var TITLES=[[140,"🏆 글로벌 개척왕","거의 완벽한 해외진출 전략가입니다. 바로 실전 테스트 판매를 시작하세요!"],[110,"🥇 아시아 마켓 파일럿","큰 방향은 정확합니다. 약점 1~2개만 보완하면 성공 확률이 크게 오릅니다."],[80,"🥈 성장하는 탐험가","기본기는 있습니다. 가격과 인증을 먼저 다지면 빠르게 레벨업합니다."],[0,"🧭 초보 여행자","지금 알게 된 것이 큰 자산입니다. 무료 진단으로 내 제품부터 점검해 보세요."]];
+
+var $=function(id){return document.getElementById(id)};
+var st={item:null,step:0,xp:0,picks:[],w:{gc:0,sea:0,west:0}};
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},1800)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function store(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+function persist(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(store(),o)))}catch(e){}}
+function show(id){["sStart","sPlay","sResult"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo({top:0,behavior:"smooth"})}
+function setXp(){$("xpBadge").textContent="XP "+st.xp}
+
+$("items").innerHTML=ITEMS.map(function(i){return '<button type="button" class="item" data-i="'+i.id+'" aria-pressed="false"><span class="e">'+i.e+'</span>'+i.n+'</button>'}).join("");
+$("items").addEventListener("click",function(e){var b=e.target.closest(".item");if(!b)return;st.item=b.dataset.i;document.querySelectorAll(".item").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});var it=ITEMS.filter(function(x){return x.id===st.item})[0];$("itemName").textContent=it.n;$("startBtn").disabled=false;persist({lastItem:st.item})});
+var saved=store();
+if(saved.best)$("bestRec").textContent="내 최고 기록: "+saved.best.xp+" XP · "+saved.best.title;
+if(saved.lastItem){var pre=document.querySelector('.item[data-i="'+saved.lastItem+'"]');if(pre)pre.click()}
+
+$("stamps").innerHTML=MISSIONS.map(function(m,i){return '<div class="stamp" id="st'+i+'">'+(i+1)+'</div>'}).join("");
+$("startBtn").addEventListener("click",function(){st.step=0;st.xp=0;st.picks=[];st.w={gc:0,sea:0,west:0};setXp();resetMap();show("sPlay");renderMission()});
+
+function resetMap(){for(var i=1;i<=5;i++)$("p"+i).setAttribute("fill","#cbd5e1");moveplane(0);MISSIONS.forEach(function(m,i){var s=$("st"+i);s.className="stamp";s.textContent=i+1})}
+var PTS=[[322,100],[364,78],[417,86],[450,126],[479,166],[462,198]];
+function moveplane(i){var p=PTS[i];$("planeIcon").setAttribute("x",p[0]);$("planeIcon").setAttribute("y",p[1])}
+function renderMission(){
+  var m=MISSIONS[st.step];
+  $("mission").innerHTML='<span class="mtag'+(m.boss?" boss":"")+'">'+esc(m.tag)+'</span><h2>'+esc(m.title)+'</h2><p class="q">'+esc(m.q)+'</p><div class="opts">'+
+    m.o.map(function(o,i){return '<button type="button" class="opt" data-o="'+i+'"><span class="k">'+"ABC"[i]+'</span><span>'+esc(o.t)+'</span></button>'}).join("")+'</div><div id="fbBox"></div>';
+  $("mission").querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){choose(+b.dataset.o)})});
+}
+function choose(i){
+  var m=MISSIONS[st.step],o=m.o[i];
+  var cls=o.s>=30?"best":o.s>=15?"mid":"low";
+  $("mission").querySelectorAll(".opt").forEach(function(b,j){b.disabled=true;var s=m.o[j].s;if(j===i)b.classList.add(cls);else if(s>=30)b.classList.add("best")});
+  st.xp+=o.s;st.picks.push({m:m.k,s:o.s,tip:o.tip});Object.keys(o.w).forEach(function(k){st.w[k]+=o.w[k]});setXp();
+  var stp=$("st"+st.step);stp.className="stamp on"+(o.s>=30?" gold":"");stp.textContent=o.s>=30?"★":o.s>=15?"✓":"!";
+  $("p"+(st.step+1)).setAttribute("fill",o.s>=30?"#f5b301":o.s>=15?"#0d9488":"#f97366");moveplane(st.step+1);
+  var last=st.step===MISSIONS.length-1;
+  $("fbBox").innerHTML='<div class="fb '+cls+'"><span class="xpgain">+'+o.s+' XP</span><b>'+(cls==="best"?"🎉 훌륭해요!":cls==="mid"?"🙂 나쁘지 않아요":"😵 아쉬워요")+'</b>'+esc(o.fb)+'<div class="tip">💡 <b style="display:inline;font-size:14px">실전 팁</b> '+esc(o.tip)+'</div></div><button class="btn btn-go" id="nextBtn">'+(last?"착륙! 결과 보기 🛬":"다음 미션 ✈")+'</button>';
+  $("nextBtn").addEventListener("click",function(){if(last)finish();else{st.step++;renderMission();$("mission").scrollIntoView({behavior:"smooth",block:"start"})}});
+  $("nextBtn").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function topCountries(){
+  var fit=ITEM_FIT[st.item];
+  var all=Object.keys(CTRY).map(function(k,i){var c=CTRY[k];var s=fit[k]*10+st.w[c.r]*6+(c.r!=="west"?8:0)-i*0.01;return {k:k,c:c,s:s}}).sort(function(a,b){return b.s-a.s});
+  var out=[],cnt={};all.forEach(function(x){if(out.length<3&&(cnt[x.c.r]||0)<2){out.push(x);cnt[x.c.r]=(cnt[x.c.r]||0)+1}});
+  return out;
+}
+function weaknesses(){
+  var sorted=st.picks.slice().sort(function(a,b){return a.s-b.s});
+  var w=sorted.filter(function(p){return p.s<30}).slice(0,2);
+  if(w.length<2){var extra=[{m:"실행 속도",tip:"전략이 좋을수록 '작게 빨리' 테스트해 보는 것이 중요합니다. 1개국·1개 채널로 3개월 테스트 판매를 계획하세요."},{m:"자금 계획",tip:"인증·샘플·광고비가 동시에 들어갑니다. 수출바우처·지자체 해외판로 지원사업으로 초기 비용을 줄이세요."}];while(w.length<2)w.push(extra[w.length])}
+  return w;
+}
+function finish(){
+  var t=TITLES.filter(function(x){return st.xp>=x[0]})[0];
+  var it=ITEMS.filter(function(x){return x.id===st.item})[0];
+  var top=topCountries(),weak=weaknesses();
+  $("rItem").textContent=it.e+" "+it.n+" 수출 탐험 완료";$("rTitle").textContent=t[1];$("rScore").textContent=st.xp;$("rDesc").textContent=t[2];
+  $("rCountries").innerHTML=top.map(function(x,i){return '<div class="cc"><span class="fl">'+x.c.f+'</span><div><b>'+(i+1)+'. '+x.c.n+'</b><p>'+esc(x.c.d)+'</p></div></div>'}).join("");
+  $("rWeak").innerHTML=weak.map(function(w){return '<div class="wk"><b>'+esc(w.m)+'</b> · '+esc(w.tip)+'</div>'}).join("");
+  $("destCode").textContent=top[0].c.c;$("destName").textContent=top[0].c.n;
+  var best=store().best;if(!best||st.xp>best.xp){persist({best:{xp:st.xp,title:t[1]}});$("bestRec").textContent="내 최고 기록: "+st.xp+" XP · "+t[1]}
+  st.result={t:t,top:top,weak:weak,it:it};
+  show("sResult");
+}
+$("againBtn").addEventListener("click",function(){show("sStart")});
+$("shareBtn").addEventListener("click",function(){
+  var r=st.result;if(!r)return;
+  var txt="[해외진출 탐험 게임 결과]\n아이템: "+r.it.n+"\n칭호: "+r.t[1]+" ("+st.xp+"/150 XP)\n추천 국가: "+r.top.map(function(x){return x.c.n}).join(", ")+"\n보완할 약점: "+r.weak.map(function(w){return w.m}).join(", ")+"\n\n나도 해보기 👉 https://karma7000.github.io/export-game/\nZero to One Company · 중화권 & 동남아권 전문 B2B 컨설팅";
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){toast("복사했습니다")},fb);else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했습니다")}catch(e){toast("복사에 실패했습니다")}document.body.removeChild(ta)}
+});
+$("nextLinks").innerHTML=LINKS.map(function(l){return '<a class="lk'+(l.hl?" hl":"")+'" href="'+l.u+'" target="_blank" rel="noopener"><b>'+l.t+'</b><span>'+l.d+'</span></a>'}).join("");
+$("footLinks").innerHTML=LINKS.map(function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+'</a>'}).join("");
+})();
+</script>
+</body>
+</html>

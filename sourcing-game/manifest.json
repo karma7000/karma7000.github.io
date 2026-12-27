@@ -1,0 +1,16 @@
+{
+  "name": "중국 소싱 마스터 게임 | Zero to One",
+  "short_name": "소싱 마스터",
+  "description": "5라운드 항만 시뮬레이터로 배우는 중국 소싱 게임",
+  "start_url": "/sourcing-game/",
+  "scope": "/sourcing-game/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e2a44",
+  "theme_color": "#1e2a44",
+  "lang": "ko",
+  "icons": [
+    { "src": "/sourcing-game/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/sourcing-game/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

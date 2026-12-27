@@ -1,0 +1,16 @@
+{
+  "name": "중국 소싱 무료 진단 | Zero to One",
+  "short_name": "중국 소싱 진단",
+  "description": "추천 중국 산지·공장 유형, 수입 원가 계산, 검수 체크리스트, 중국어 문의문 생성",
+  "start_url": "/china-sourcing/",
+  "scope": "/china-sourcing/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b3b3c",
+  "theme_color": "#0b3b3c",
+  "lang": "ko",
+  "icons": [
+    { "src": "/china-sourcing/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/china-sourcing/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

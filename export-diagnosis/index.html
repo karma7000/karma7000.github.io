@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해외진출 무료 진단 | Zero to One Company</title>
+<meta name="description" content="제품명과 가격, 준비 상태만 넣으면 해외진출 준비도 점수, 추천 국가 TOP 3, 실행 체크리스트, 수출 마진을 바로 계산합니다. 가입 없이 무료.">
+<meta name="theme-color" content="#0f1a2e">
+<link rel="manifest" href="/export-diagnosis/manifest.json">
+<link rel="icon" href="/export-diagnosis/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/export-diagnosis/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="해외진출 무료 진단 | Zero to One Company">
+<meta property="og:description" content="준비도 점수 · 추천 국가 TOP 3 · 체크리스트 · 수출 마진 계산">
+<meta property="og:url" content="https://karma7000.github.io/export-diagnosis/">
+<style>
+:root{
+  --bg:#0f1a2e; --bg2:#16233d; --card:#ffffff; --ink:#0f1a2e; --mute:#5b6b85;
+  --line:#e3e8f1; --blue:#2f6fed; --blue-d:#1f55c4; --em:#10b981; --em-d:#0b8a62;
+  --amber:#f59e0b; --red:#ef4444; --soft:#f4f7fb; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--soft);color:var(--ink);line-height:1.55;word-break:keep-all}
+a{color:inherit}
+button,input,select{font:inherit}
+.hero{background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 60%,#1d3b6e 100%);color:#fff;padding:28px 18px 64px}
+.wrap{max-width:760px;margin:0 auto}
+.brandline{display:flex;align-items:center;gap:8px;font-size:12.5px;opacity:.85;font-weight:700;letter-spacing:.2px}
+.brandline img{width:22px;height:22px}
+.hero h1{font-size:clamp(24px,6vw,34px);font-weight:900;margin:14px 0 8px;letter-spacing:-.5px}
+.hero p{opacity:.85;font-size:15px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+main{padding:0 14px 40px;margin-top:-40px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(15,26,46,.08);padding:22px 18px;margin-bottom:16px;border:1px solid var(--line)}
+.card h2{font-size:18px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card .sub{font-size:13.5px;color:var(--mute);margin-bottom:16px}
+label.f{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=number],input[inputmode],select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s}
+input:focus,select:focus{border-color:var(--blue)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cat{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink)}
+.cat .e{display:block;font-size:22px;margin-bottom:2px}
+.cat[aria-pressed=true]{border-color:var(--blue);background:#eef4ff;color:var(--blue-d)}
+.toggles{display:grid;gap:8px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;text-align:left;width:100%;color:var(--ink)}
+.tg b{font-size:14.5px}
+.tg small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}
+.sw{flex:0 0 46px;height:26px;border-radius:99px;background:#d5dce8;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.tg[aria-checked=true]{border-color:var(--em)}
+.tg[aria-checked=true] .sw{background:var(--em)}
+.tg[aria-checked=true] .sw::after{left:23px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:14px 18px;font-weight:800;font-size:15.5px;cursor:pointer;text-decoration:none}
+.btn-main{background:linear-gradient(135deg,var(--blue),var(--em));color:#fff;width:100%;margin-top:18px;box-shadow:0 8px 20px rgba(47,111,237,.3)}
+.btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.hidden{display:none!important}
+.score-box{display:flex;align-items:center;gap:18px}
+.ring{--p:0;width:118px;height:118px;border-radius:50%;flex:0 0 118px;background:conic-gradient(var(--em) calc(var(--p)*1%),#e6ebf3 0);display:grid;place-items:center}
+.ring>div{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font-size:30px;font-weight:900;line-height:1}
+.ring span{font-size:11.5px;color:var(--mute)}
+.grade{display:inline-block;font-weight:900;font-size:13px;padding:4px 10px;border-radius:8px;background:var(--bg);color:#fff;margin-bottom:6px}
+.score-box h3{font-size:17px;margin-bottom:4px}
+.score-box p{font-size:13.5px;color:var(--mute)}
+.items{display:grid;gap:8px;margin-top:6px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--soft)}
+.it .st{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:6px;color:#fff;margin-top:2px}
+.st.ok{background:var(--em)} .st.warn{background:var(--amber)} .st.bad{background:var(--red)}
+.it b{font-size:14px;display:block}
+.it p{font-size:12.8px;color:var(--mute)}
+.ctry{display:grid;gap:10px}
+.cc{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1.5px solid var(--line)}
+.cc:first-child{border-color:var(--em);background:#ecfdf5}
+.cc .rk{font-size:13px;font-weight:900;color:#fff;background:var(--bg);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:0 0 28px}
+.cc .fl{font-size:28px}
+.cc b{font-size:15px}
+.cc p{font-size:12.8px;color:var(--mute)}
+.cc .tag{font-size:11px;font-weight:800;color:var(--blue-d);background:#eef4ff;padding:2px 7px;border-radius:6px;margin-left:4px}
+.chk{list-style:none;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--soft);cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--em);flex:0 0 18px}
+.chk li.done span{text-decoration:line-through;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.kpi{background:var(--soft);border-radius:12px;padding:12px 10px;text-align:center}
+.kpi span{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.kpi b{font-size:17px;font-weight:900}
+.kpi.pos b{color:var(--em-d)} .kpi.neg b{color:var(--red)}
+.note{font-size:12.3px;color:var(--mute);margin-top:10px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lk{display:block;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;background:#fff}
+.lk b{display:block;font-size:13.5px}
+.lk span{font-size:11.8px;color:var(--mute)}
+.lk.hl{background:linear-gradient(135deg,#0f1a2e,#1d3b6e);color:#fff;border:0}
+.lk.hl span{color:#c7d4ee}
+footer{background:var(--bg);color:#c7d4ee;padding:28px 18px 40px;font-size:12.8px}
+footer .wrap>*{margin-bottom:10px}
+footer b{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
+footer nav a{color:#fff;text-decoration:none;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--bg);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:420px){.cats{grid-template-columns:repeat(2,1fr)}.links{grid-template-columns:1fr}.calc-out{grid-template-columns:1fr 1fr}.ring{width:100px;height:100px;flex-basis:100px}.ring>div{width:80px;height:80px}}
+@media print{.hero,.no-print,footer{display:none}main{margin:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brandline"><img src="/export-diagnosis/icon.svg" alt="">Zero to One Company · 해외진출 무료 진단</div>
+    <h1>🌏 우리 제품, 해외 어디부터?</h1>
+    <p>제품 정보와 준비 상태를 넣으면 준비도 점수, 추천 국가 TOP 3, 할 일 목록, 수출 마진까지 1분 안에 정리합니다.</p>
+    <div class="pills"><span class="pill">가입 없음</span><span class="pill">무료</span><span class="pill">기기 안에서만 계산</span><span class="pill">16개국 비교</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="formCard">
+    <h2>1. 제품 정보</h2>
+    <p class="sub">입력값은 이 기기에만 저장됩니다.</p>
+    <label class="f" for="pname">제품명</label>
+    <input type="text" id="pname" maxlength="60" placeholder="예: 비건 수분크림 50ml" autocomplete="off">
+    <label class="f">카테고리</label>
+    <div class="cats" id="cats" role="group" aria-label="카테고리"></div>
+    <label class="f" for="price">국내 판매가 (원)</label>
+    <input type="text" id="price" inputmode="numeric" placeholder="예: 28,000" autocomplete="off">
+
+    <h2 style="margin-top:26px">2. 준비 상태</h2>
+    <p class="sub">이미 준비된 항목만 켜 주세요.</p>
+    <div class="toggles" id="toggles"></div>
+
+    <label class="f" for="region">희망 지역·국가 (선택)</label>
+    <input type="text" id="region" placeholder="예: 동남아, 대만, 미국" autocomplete="off">
+    <button class="btn btn-main" id="runBtn">무료 진단 결과 보기</button>
+  </section>
+
+  <div id="result" class="hidden">
+    <section class="card">
+      <div class="score-box">
+        <div class="ring" id="ring"><div><b id="scoreNum">0</b><span>/ 100점</span></div></div>
+        <div>
+          <span class="grade" id="gradeTag">등급</span>
+          <h3 id="gradeTitle"></h3>
+          <p id="gradeDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>항목별 준비 상태</h2>
+      <p class="sub">인증 · 가격 · 상표 · 상세페이지 · 물류</p>
+      <div class="items" id="items"></div>
+    </section>
+
+    <section class="card">
+      <h2>추천 국가 TOP 3</h2>
+      <p class="sub">카테고리 적합도, 가격대, 준비 상태, 희망 지역을 함께 반영했습니다.</p>
+      <div class="ctry" id="countries"></div>
+    </section>
+
+    <section class="card">
+      <h2>실행 체크리스트</h2>
+      <p class="sub">눌러서 완료 표시하면 이 기기에 저장됩니다.</p>
+      <ul class="chk" id="checklist"></ul>
+    </section>
+
+    <section class="card" id="calc">
+      <h2>수출 마진 계산기</h2>
+      <p class="sub">현지 판매가는 원화로 환산해 넣어 주세요.</p>
+      <div class="grid2">
+        <div><label class="f" for="cCost">제조원가 (원/개)</label><input type="text" inputmode="numeric" id="cCost" placeholder="예: 7,000"></div>
+        <div><label class="f" for="cSell">현지 판매가 (원 환산)</label><input type="text" inputmode="numeric" id="cSell" placeholder="예: 35,000"></div>
+        <div><label class="f" for="cShip">물류비 (원/개)</label><input type="text" inputmode="numeric" id="cShip" placeholder="예: 3,000"></div>
+        <div><label class="f" for="cDuty">관세·세금 (%)</label><input type="number" id="cDuty" placeholder="예: 8" step="0.1"></div>
+        <div><label class="f" for="cFee">플랫폼 수수료 (%)</label><input type="number" id="cFee" placeholder="예: 15" step="0.1"></div>
+        <div><label class="f" for="cAd">광고·프로모션 (%)</label><input type="number" id="cAd" placeholder="예: 10" step="0.1"></div>
+      </div>
+      <div class="calc-out">
+        <div class="kpi" id="kProfit"><span>개당 이익</span><b>-</b></div>
+        <div class="kpi" id="kMargin"><span>마진율</span><b>-</b></div>
+        <div class="kpi" id="kBe"><span>손익분기 판매가</span><b>-</b></div>
+      </div>
+      <p class="note">관세·세금은 (원가+물류비) 기준, 수수료·광고비는 판매가 기준의 단순 계산입니다. 실제 세율은 HS코드와 국가별로 다릅니다.</p>
+    </section>
+
+    <section class="card no-print">
+      <h2>결과 저장·공유</h2>
+      <p class="sub">결과를 복사하거나, AI에게 물어볼 질문을 복사해 더 깊게 알아보세요.</p>
+      <div class="btn-row">
+        <button class="btn btn-line" id="copyResult">📋 결과 복사</button>
+        <button class="btn btn-line" id="copyAi">🤖 AI 질문 복사</button>
+        <button class="btn btn-line" id="printBtn">🖨 PDF 저장</button>
+        <button class="btn btn-line" id="resetBtn">↺ 다시 진단</button>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2>다음 단계</h2>
+      <p class="sub">더 자세한 분석이나 실행이 필요하면 아래로 이어 가세요.</p>
+      <div class="links" id="nextLinks"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Zero to One Company</b> · 중화권 &amp; 동남아권 전문 B2B 컨설팅</div>
+    <nav id="footLinks"></nav>
+    <div>기기 안에서만 계산되는 참고용 자가진단이며, 인증·관세·계약 등 비용이 걸린 결정은 관할기관·전문가 확인이 필요합니다.</div>
+    <div>© Zero to One Company</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="z21-export-diagnosis-v1";
+var LINKS=[
+  {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
+  {t:"기존 해외진출 진단",d:"상세 진단표·PDF",u:"https://karma7000.github.io/app/#export"},
+  {t:"기존 중국 소싱 진단",d:"산지·검수·문의문",u:"https://karma7000.github.io/app/#sourcing"},
+  {t:"마진 계산기",d:"수수료·광고비·발주 자금",u:"https://karma7000.github.io/app/#margin"},
+  {t:"AI 해외진출 심층 리포트",d:"AI가 쓰는 맞춤 리포트",u:"https://zero-to-one-ai-report.vercel.app",hl:1},
+  {t:"AI 중국 소싱 리포트",d:"AI 소싱 전략 리포트",u:"https://ai-china-sourcing-diagnosis.vercel.app"},
+  {t:"컨설팅·문의",d:"대표가 직접 상담",u:"https://karma7000.github.io/contact.html",hl:1}
+];
+var CATS=[
+  {id:"beauty",n:"뷰티·화장품",e:"💄"},
+  {id:"food",n:"식품·건강식품",e:"🍜"},
+  {id:"fashion",n:"패션·잡화",e:"👜"},
+  {id:"living",n:"생활·주방",e:"🍳"},
+  {id:"kids",n:"유아동",e:"🧸"},
+  {id:"tech",n:"전자·소형가전",e:"🔌"}
+];
+var PREP=[
+  {id:"cert",n:"인증·등록",d:"수출국 제품 인증·등록 서류 준비",w:22},
+  {id:"price",n:"수출 가격",d:"수출용 가격표·현지 판매가 설정",w:18},
+  {id:"tm",n:"해외 상표",d:"진출국 상표 출원·등록",w:20},
+  {id:"page",n:"외국어 상세페이지",d:"영문·중문 등 현지어 상세페이지",w:20},
+  {id:"logi",n:"물류·CS",d:"포워더·배송·반품/CS 체계",w:20}
+];
+var CERT_TIP={
+  beauty:"화장품은 국가별 신고가 필요합니다 (중국 NMPA, 대만 TFDA 등록, 아세안 각국 화장품 신고, 미국 MoCRA 등록 등).",
+  food:"식품은 수입식품 등록·성분·라벨 기준이 가장 까다롭습니다 (중국 CIFER 등록, 할랄 인증 검토, 미국 FDA 시설등록 등).",
+  fashion:"패션·잡화는 인증 부담이 적은 편이지만 섬유 표시·소재 표기, 가죽·금속 성분 기준을 확인하세요.",
+  living:"주방·식기류는 식품접촉 재질 시험(중국 GB, 미국 FDA, EU LFGB 등)이 필요할 수 있습니다.",
+  kids:"유아동 제품은 안전 인증이 필수인 경우가 많습니다 (중국 CCC, 미국 CPC/CPSIA, 아세안 완구 안전기준 등).",
+  tech:"전자제품은 전파·전기 안전 인증이 필요합니다 (중국 CCC, 미국 FCC, 태국 NBTC, 싱가포르 IMDA 등)."
+};
+/* fit: beauty,food,fashion,living,kids,tech (0~3) / band: 1저가 2중가 3고가 선호 / strict: 인증 엄격도 1~3 */
+var C=[
+  {n:"중국",f:"🇨🇳",r:"중화권",fit:[3,2,2,3,3,2],band:2,strict:3,why:"세계 최대 소비시장, 티몰·도우인 등 크로스보더 채널 발달"},
+  {n:"홍콩",f:"🇭🇰",r:"중화권",fit:[3,3,2,2,2,2],band:3,strict:1,why:"인증 부담이 낮고 중화권 테스트베드로 적합, 프리미엄 선호"},
+  {n:"대만",f:"🇹🇼",r:"중화권",fit:[3,3,2,3,2,2],band:2,strict:2,why:"한국 제품 친숙도가 높고 쇼피·모모 등 온라인 판매 활발"},
+  {n:"싱가포르",f:"🇸🇬",r:"동남아",fit:[3,2,2,2,2,3],band:3,strict:2,why:"구매력 최상위, 동남아 거점·영어권 테스트 시장"},
+  {n:"말레이시아",f:"🇲🇾",r:"동남아",fit:[3,2,2,2,2,2],band:2,strict:2,why:"쇼피·라자다 성숙, 할랄 대응 시 무슬림 시장 확장 가능"},
+  {n:"태국",f:"🇹🇭",r:"동남아",fit:[3,2,3,2,2,2],band:2,strict:2,why:"K-뷰티·K-패션 수요 강세, 라이브커머스 활발"},
+  {n:"베트남",f:"🇻🇳",r:"동남아",fit:[3,3,2,2,3,2],band:1,strict:2,why:"젊은 인구와 한류 선호, 가성비 제품 반응 빠름"},
+  {n:"인도네시아",f:"🇮🇩",r:"동남아",fit:[2,2,2,2,3,2],band:1,strict:3,why:"인구 2.8억 대형 시장, BPOM·할랄 등 규제 대응 필요"},
+  {n:"필리핀",f:"🇵🇭",r:"동남아",fit:[3,2,2,2,2,2],band:1,strict:1,why:"영어 사용, 한류 팬덤 강함, 진입 장벽이 비교적 낮음"},
+  {n:"일본",f:"🇯🇵",r:"동북아",fit:[3,2,2,3,2,2],band:3,strict:2,why:"품질 기준이 높은 대신 객단가·재구매율이 높음"},
+  {n:"미국",f:"🇺🇸",r:"북미",fit:[3,2,2,2,1,3],band:3,strict:2,why:"아마존 중심 최대 이커머스 시장, 브랜드 스토리 중요"},
+  {n:"캐나다",f:"🇨🇦",r:"북미",fit:[2,2,2,2,1,2],band:3,strict:2,why:"미국과 함께 공략하기 좋은 영어권 시장"},
+  {n:"호주",f:"🇦🇺",r:"오세아니아",fit:[2,2,2,2,2,2],band:3,strict:2,why:"구매력이 높고 아시아 식품·뷰티 수요 증가"},
+  {n:"UAE",f:"🇦🇪",r:"중동",fit:[3,1,2,1,1,2],band:3,strict:2,why:"중동 허브, 프리미엄 뷰티·패션 수요, 할랄 고려"},
+  {n:"몽골",f:"🇲🇳",r:"중앙아시아",fit:[2,3,1,2,2,1],band:2,strict:1,why:"한국 제품 선호도가 매우 높은 틈새 시장"},
+  {n:"카자흐스탄",f:"🇰🇿",r:"중앙아시아",fit:[2,2,1,2,2,1],band:2,strict:2,why:"CIS 권역 거점, 한국 화장품·식품 인지도 상승"}
+];
+var REGION_KEYS={"중화권":["중화","중국","홍콩","대만","china","greater"],"동남아":["동남아","아세안","asean","sea"],"북미":["북미","미주","america"],"동북아":["동북아","일본"],"중동":["중동","middle"],"오세아니아":["오세아니아","호주"],"중앙아시아":["중앙아","cis","몽골","카자흐"]};
+
+var $=function(id){return document.getElementById(id)};
+var state={cat:"beauty",prep:{},checks:{}};
+function num(v){v=String(v||"").replace(/[^0-9.]/g,"");return v?parseFloat(v):0}
+function won(n){return (n<0?"-":"")+Math.round(Math.abs(n)).toLocaleString("ko-KR")+"원"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},1800)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")state=Object.assign(state,s)}catch(e){}}
+function copy(text){
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast("복사했습니다")},fallback)}else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했습니다")}catch(e){toast("복사에 실패했습니다")}document.body.removeChild(ta)}
+}
+function fmtInput(el){el.addEventListener("input",function(){var n=el.value.replace(/[^0-9]/g,"");el.value=n?parseInt(n,10).toLocaleString("ko-KR"):""})}
+
+function renderForm(){
+  $("cats").innerHTML=CATS.map(function(c){return '<button type="button" class="cat" data-c="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'"><span class="e">'+c.e+'</span>'+c.n+'</button>'}).join("");
+  $("toggles").innerHTML=PREP.map(function(p){return '<button type="button" class="tg" role="switch" data-p="'+p.id+'" aria-checked="'+(!!state.prep[p.id])+'"><span><b>'+p.n+'</b><small>'+p.d+'</small></span><span class="sw" aria-hidden="true"></span></button>'}).join("");
+  $("pname").value=state.name||"";$("price").value=state.price?Number(state.price).toLocaleString("ko-KR"):"";$("region").value=state.region||"";
+}
+document.addEventListener("click",function(e){
+  var c=e.target.closest(".cat");if(c){state.cat=c.dataset.c;document.querySelectorAll(".cat").forEach(function(b){b.setAttribute("aria-pressed",b===c)});save();return}
+  var t=e.target.closest(".tg");if(t){var id=t.dataset.p;state.prep[id]=!state.prep[id];t.setAttribute("aria-checked",state.prep[id]);save();return}
+});
+
+function priceBand(p){return p<15000?1:p<50000?2:3}
+function compute(){
+  var score=0;PREP.forEach(function(p){if(state.prep[p.id])score+=p.w});
+  var grade=score>=85?"S":score>=70?"A":score>=50?"B":score>=30?"C":"D";
+  var catIdx=CATS.findIndex(function(c){return c.id===state.cat});
+  var band=priceBand(state.price||0);
+  var reg=(state.region||"").toLowerCase();
+  var ranked=C.map(function(c){
+    var s=c.fit[catIdx]*20;
+    s+=(3-Math.abs(c.band-band))*6;
+    if(!state.prep.cert)s-=(c.strict-1)*7;
+    if(!state.prep.page&&(c.r==="중화권"))s-=3;
+    if(c.r==="중화권"||c.r==="동남아")s+=4;
+    var pref=false;
+    if(reg){
+      if(reg.indexOf(c.n.toLowerCase())>-1)pref=true;
+      var keys=REGION_KEYS[c.r]||[];keys.forEach(function(k){if(reg.indexOf(k)>-1)pref=true});
+      if(pref)s+=22;
+    }
+    return {c:c,s:s,pref:pref};
+  }).sort(function(a,b){return b.s-a.s}).slice(0,3);
+  return {score:score,grade:grade,ranked:ranked,catIdx:catIdx};
+}
+var GRADE_TXT={
+  S:["바로 진출 가능","핵심 준비가 거의 끝났습니다. 테스트 판매로 반응을 확인하고 채널을 넓혀 보세요."],
+  A:["진출 직전 단계","1~2개 항목만 보완하면 됩니다. 보완 항목부터 처리하고 1개국 테스트를 시작하세요."],
+  B:["기본기 다지는 단계","가격·인증·상표 중 빠진 부분을 먼저 채우면 실패 비용을 크게 줄일 수 있습니다."],
+  C:["준비 시작 단계","1개국을 정해 인증·가격부터 차근차근 준비하세요. 무리한 다국가 진출은 피하는 게 좋습니다."],
+  D:["탐색 단계","시장 조사부터 시작하세요. 추천 국가 1곳의 규제와 경쟁 제품을 먼저 확인하는 것을 권합니다."]
+};
+var ITEM_TIP={
+  cert:{ok:"인증·등록 서류가 준비되어 있습니다. 국가별 유효기간과 라벨 표기만 다시 확인하세요."},
+  price:{ok:"수출 가격 체계가 있습니다. 채널 수수료·관세를 반영했는지 마진 계산기로 점검하세요.",no:"국내가 그대로 팔면 수수료·관세·물류비로 적자가 나기 쉽습니다. 아래 계산기로 현지가를 먼저 정하세요."},
+  tm:{ok:"상표가 확보되어 있습니다. 중국·동남아는 선출원주의라 국가별 등록 범위를 확인하세요.",no:"중국·동남아는 먼저 출원한 사람이 권리를 가집니다. 진출국 상표부터 출원하세요 (마드리드 국제출원 검토)."},
+  page:{ok:"현지어 상세페이지가 있습니다. 현지 리뷰·키워드를 반영해 주기적으로 개선하세요.",no:"번역만 한 상세페이지는 전환율이 낮습니다. 현지 키워드·사용 장면·인증 마크를 넣어 다시 만드세요."},
+  logi:{ok:"물류·CS 체계가 있습니다. 반품·교환 비용을 마진에 반영했는지 확인하세요.",no:"포워더·배송 방식(직배송/현지창고/플랫폼 물류)과 반품 처리 방법을 먼저 정하세요."}
+};
+function renderResult(){
+  var r=compute();
+  $("scoreNum").textContent=r.score;$("ring").style.setProperty("--p",r.score);
+  $("gradeTag").textContent=r.grade+" 등급";$("gradeTitle").textContent=(state.name?state.name+" · ":"")+GRADE_TXT[r.grade][0];$("gradeDesc").textContent=GRADE_TXT[r.grade][1];
+  $("items").innerHTML=PREP.map(function(p){
+    var ok=!!state.prep[p.id];var tip=ok?ITEM_TIP[p.id].ok:(p.id==="cert"?CERT_TIP[state.cat]:ITEM_TIP[p.id].no);
+    var cls=ok?"ok":(p.id==="cert"||p.id==="tm")?"bad":"warn";var lab=ok?"양호":(cls==="bad"?"확인 필요":"보완");
+    return '<div class="it"><span class="st '+cls+'">'+lab+'</span><div><b>'+p.n+'</b><p>'+esc(tip)+'</p></div></div>';
+  }).join("");
+  $("countries").innerHTML=r.ranked.map(function(x,i){
+    var c=x.c;return '<div class="cc"><span class="rk">'+(i+1)+'</span><span class="fl">'+c.f+'</span><div><b>'+c.n+'</b><span class="tag">'+c.r+'</span>'+(x.pref?'<span class="tag">희망 지역</span>':'')+'<p>'+esc(c.why)+'</p></div></div>';
+  }).join("");
+  var list=buildChecklist(r);
+  $("checklist").innerHTML=list.map(function(t,i){var k="c"+i+"_"+t.length;var d=!!state.checks[k];return '<li class="'+(d?"done":"")+'" data-k="'+k+'"><input type="checkbox" '+(d?"checked":"")+' aria-label="완료"><span>'+esc(t)+'</span></li>'}).join("");
+  if(!$("cSell").value&&state.price){$("cSell").value=Math.round(state.price*1.3).toLocaleString("ko-KR")}
+  calc();
+  $("result").classList.remove("hidden");
+  return r;
+}
+function buildChecklist(r){
+  var top=r.ranked[0].c.n,L=[];
+  L.push("1순위 국가 "+top+"의 경쟁 제품 5개 가격·리뷰 조사 (쇼피·라자다·티몰 등)");
+  if(!state.prep.cert)L.push(top+" 수출에 필요한 인증·등록 항목 확인 (KOTRA·관할기관 문의)");
+  if(!state.prep.price)L.push("수출 원가표 작성 후 현지 판매가 결정 (아래 마진 계산기 활용)");
+  if(!state.prep.tm)L.push(top+" 상표 검색 및 출원 (선출원주의 대비)");
+  if(!state.prep.page)L.push("현지어 상세페이지 제작: 핵심 효능·사용 장면·인증 마크 포함");
+  if(!state.prep.logi)L.push("포워더 2곳 이상 견적 비교, 반품·CS 처리 방식 결정");
+  L.push("수출바우처·KOTRA·지자체 해외판로 지원사업 신청 가능 여부 확인");
+  L.push("소량 테스트 판매(1~3개월) 목표 매출·광고비 한도 정하기");
+  return L;
+}
+document.addEventListener("change",function(e){
+  var li=e.target.closest(".chk li");if(li){state.checks[li.dataset.k]=e.target.checked;li.classList.toggle("done",e.target.checked);save()}
+});
+function calc(){
+  var cost=num($("cCost").value),sell=num($("cSell").value),ship=num($("cShip").value),duty=num($("cDuty").value),fee=num($("cFee").value),ad=num($("cAd").value);
+  state.calc={cost:$("cCost").value,sell:$("cSell").value,ship:$("cShip").value,duty:$("cDuty").value,fee:$("cFee").value,ad:$("cAd").value};save();
+  if(!sell||!cost){["kProfit","kMargin","kBe"].forEach(function(k){$(k).className="kpi";$(k).querySelector("b").textContent="-"});return null}
+  var landed=(cost+ship)*(1+duty/100);var varPct=(fee+ad)/100;
+  var profit=sell-landed-sell*varPct;var margin=profit/sell*100;var be=varPct<1?landed/(1-varPct):0;
+  $("kProfit").className="kpi "+(profit>=0?"pos":"neg");$("kProfit").querySelector("b").textContent=won(profit);
+  $("kMargin").className="kpi "+(margin>=0?"pos":"neg");$("kMargin").querySelector("b").textContent=margin.toFixed(1)+"%";
+  $("kBe").className="kpi";$("kBe").querySelector("b").textContent=be?won(be):"-";
+  return {profit:profit,margin:margin,be:be};
+}
+["cCost","cSell","cShip"].forEach(function(id){fmtInput($(id))});
+["cCost","cSell","cShip","cDuty","cFee","cAd"].forEach(function(id){$(id).addEventListener("input",calc)});
+fmtInput($("price"));
+
+function resultText(){
+  var r=compute(),m=calc(),cat=CATS[r.catIdx].n;
+  var t="[해외진출 무료 진단 결과]\n제품: "+(state.name||"-")+" ("+cat+", 국내가 "+won(state.price||0)+")\n준비도: "+r.score+"점 / "+r.grade+"등급 - "+GRADE_TXT[r.grade][0]+"\n\n[항목별]\n";
+  PREP.forEach(function(p){t+="- "+p.n+": "+(state.prep[p.id]?"양호":"보완 필요")+"\n"});
+  t+="\n[추천 국가 TOP 3]\n";r.ranked.forEach(function(x,i){t+=(i+1)+". "+x.c.n+" - "+x.c.why+"\n"});
+  if(m)t+="\n[마진] 개당 이익 "+won(m.profit)+" / 마진율 "+m.margin.toFixed(1)+"%\n";
+  t+="\n※ 참고용 자가진단입니다. 인증·관세·계약 등은 관할기관·전문가 확인이 필요합니다.\nZero to One Company · https://karma7000.github.io/export-diagnosis/";
+  return t;
+}
+function aiText(){
+  var r=compute(),cat=CATS[r.catIdx].n,miss=PREP.filter(function(p){return !state.prep[p.id]}).map(function(p){return p.n});
+  return "나는 한국 중소기업이고 '"+(state.name||"내 제품")+"'("+cat+", 국내 판매가 "+won(state.price||0)+")을 해외에 판매하려고 해. 1순위 후보 국가는 "+r.ranked.map(function(x){return x.c.n}).join(", ")+"이야.\n아직 준비되지 않은 항목: "+(miss.join(", ")||"없음")+".\n1) 각 국가에서 이 제품에 필요한 인증·등록과 예상 기간·비용\n2) 현지 경쟁 제품 가격대와 적정 판매가\n3) 추천 판매 채널(마켓플레이스·B2B)과 첫 3개월 실행 계획\n을 표로 정리해 줘. 확실하지 않은 규제 정보는 확인이 필요하다고 표시해 줘.";
+}
+$("runBtn").addEventListener("click",function(){
+  state.name=$("pname").value.trim();state.price=num($("price").value);state.region=$("region").value.trim();
+  if(!state.name){$("pname").focus();toast("제품명을 입력해 주세요");return}
+  if(!state.price){$("price").focus();toast("국내 판매가를 입력해 주세요");return}
+  save();renderResult();setTimeout(function(){$("result").scrollIntoView({behavior:"smooth"})},50);
+});
+$("copyResult").addEventListener("click",function(){copy(resultText())});
+$("copyAi").addEventListener("click",function(){copy(aiText())});
+$("printBtn").addEventListener("click",function(){window.print()});
+$("resetBtn").addEventListener("click",function(){$("result").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});$("pname").focus()});
+
+function renderLinks(){
+  $("nextLinks").innerHTML=LINKS.map(function(l){return '<a class="lk'+(l.hl?" hl":"")+'" href="'+l.u+'" target="_blank" rel="noopener"><b>'+l.t+'</b><span>'+l.d+'</span></a>'}).join("");
+  $("footLinks").innerHTML=LINKS.map(function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+'</a>'}).join("");
+}
+load();renderForm();renderLinks();
+if(state.calc){Object.keys(state.calc).forEach(function(k){var id="c"+k.charAt(0).toUpperCase()+k.slice(1);if($(id))$(id).value=state.calc[k]||""})}
+if(state.name&&state.price)renderResult();
+})();
+</script>
+</body>
+</html>
