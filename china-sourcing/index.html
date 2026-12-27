@@ -4,202 +4,213 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>중국 소싱 무료 진단 | Zero to One Company</title>
-<meta name="description" content="제품과 수량만 넣으면 추천 중국 산지와 공장 유형, 수입 원가, 검수 체크리스트, 중국어 공장 문의문을 바로 만들어 드립니다. 가입 없이 무료.">
+<meta name="description" content="제품과 원화 기준 목표 단가만 넣으면 추천 산지 TOP 3, 거래처 유형, 1688 검색 키워드, 공장 검증·검품 체크리스트, 일정·계약·물류·한국 수입 규제, 중국어 공장 문의문까지 담은 무료 소싱 리포트를 만들어 드립니다.">
 <meta name="theme-color" content="#0b3b3c">
 <link rel="manifest" href="/china-sourcing/manifest.json">
 <link rel="icon" href="/china-sourcing/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/china-sourcing/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="중국 소싱 무료 진단 | Zero to One Company">
-<meta property="og:description" content="추천 산지 · 공장 유형 · 수입 원가 · 검수 체크리스트 · 중국어 문의문">
+<meta property="og:title" content="중국 소싱 무료 진단 리포트 | Zero to One Company">
+<meta property="og:description" content="추천 산지 · 공장 유형 · 1688 키워드 · 공장 검증 · 일정 · 계약 · 한국 수입 규제 · 중국어 문의문">
 <meta property="og:url" content="https://karma7000.github.io/china-sourcing/">
 <style>
-:root{--bg:#0b3b3c;--bg2:#0f5856;--teal:#0f766e;--teal-l:#ccfbf1;--amber:#f59e0b;--amber-d:#b45309;--ink:#0b2526;--mute:#58706f;--line:#dfe9e8;--soft:#f3f8f7;--red:#dc2626;--green:#059669;--radius:16px}
+:root{--bg:#0b3b3c;--bg2:#0f5254;--ink:#10282a;--mute:#56716f;--line:#dfe9e8;--teal:#0f9488;--teal-d:#0b7268;--red:#e5484d;--amber:#f59e0b;--soft:#f2f7f6;--radius:16px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--soft);color:var(--ink);line-height:1.55;word-break:keep-all}
-button,input,select,textarea{font:inherit}
-.hero{background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 65%,#137a6f 100%);color:#fff;padding:28px 18px 64px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.35),transparent 70%)}
-.wrap{max-width:760px;margin:0 auto;position:relative}
-.brandline{display:flex;align-items:center;gap:8px;font-size:12.5px;opacity:.85;font-weight:700}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--soft);color:var(--ink);line-height:1.6;word-break:keep-all}
+a{color:inherit}
+button,input,textarea{font:inherit}
+.hero{background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 60%,#c2410c 140%);color:#fff;padding:28px 18px 64px}
+.wrap{max-width:800px;margin:0 auto}
+.brandline{display:flex;align-items:center;gap:8px;font-size:12.5px;opacity:.88;font-weight:700}
 .brandline img{width:22px;height:22px}
 .hero h1{font-size:clamp(24px,6vw,34px);font-weight:900;margin:14px 0 8px;letter-spacing:-.5px}
-.hero p{opacity:.88;font-size:15px}
+.hero p{opacity:.9;font-size:15px}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
 main{padding:0 14px 40px;margin-top:-40px}
 .card{background:#fff;border-radius:var(--radius);box-shadow:0 10px 30px rgba(11,59,60,.08);padding:22px 18px;margin-bottom:16px;border:1px solid var(--line)}
-.card h2{font-size:18px;font-weight:800;margin-bottom:4px}
-.card .sub{font-size:13.5px;color:var(--mute);margin-bottom:16px}
-label.f{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
-input[type=text],input[type=number],select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;color:var(--ink);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--teal)}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cat,.seg button{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink)}
-.cat .e{display:block;font-size:22px;margin-bottom:2px}
-.cat[aria-pressed=true],.seg button[aria-pressed=true]{border-color:var(--teal);background:#f0fdfa;color:var(--teal)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card h2{font-size:18px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card h2 .no{font-size:12px;background:var(--bg);color:#fff;border-radius:6px;padding:2px 7px}
+.card .sub{font-size:13.5px;color:var(--mute);margin-bottom:14px}
+label.f{display:block;font-size:13.5px;font-weight:700;margin:16px 0 6px}
+label.f small{font-weight:500;color:var(--mute)}
+input[type=text],input[inputmode]{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;color:var(--ink);outline:none}
+input:focus{border-color:var(--teal)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cat,.chip{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink)}
+.cat .e{display:block;font-size:22px;margin-bottom:2px}
+.cat[aria-pressed=true],.chip[aria-pressed=true]{border-color:var(--teal);background:#e6f6f4;color:var(--teal-d)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:8px 12px;border-radius:99px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:14px 18px;font-weight:800;font-size:15.5px;cursor:pointer;text-decoration:none}
-.btn-main{background:linear-gradient(135deg,var(--teal),var(--amber));color:#fff;width:100%;margin-top:18px;box-shadow:0 8px 20px rgba(15,118,110,.3)}
+.btn-main{background:linear-gradient(135deg,var(--teal),#ea580c);color:#fff;width:100%;margin-top:20px;box-shadow:0 8px 20px rgba(15,148,136,.3)}
 .btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
-.btn-amber{background:var(--amber);color:#3b2300}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .hidden{display:none!important}
-.sum{display:flex;gap:14px;align-items:center}
-.sum .big{font-size:44px}
-.sum h3{font-size:18px}
-.sum p{font-size:13.5px;color:var(--mute)}
-.hubs{display:grid;gap:10px}
-.hub{border:1.5px solid var(--line);border-radius:14px;padding:14px}
-.hub:first-child{border-color:var(--amber);background:#fffbeb}
-.hub-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.hub-h b{font-size:16px}
-.hub-h .zh{font-size:13px;color:var(--mute)}
-.hub-h .rk{margin-left:auto;font-size:11px;font-weight:800;color:#fff;background:var(--teal);padding:3px 8px;border-radius:6px}
-.hub:first-child .rk{background:var(--amber-d)}
-.hub p{font-size:13px;color:var(--mute)}
-.ftype{display:flex;gap:12px;padding:14px;border-radius:14px;background:#f0fdfa;border:1.5px solid #99f6e4}
-.ftype .e{font-size:30px}
-.ftype b{font-size:15.5px;display:block}
-.ftype p{font-size:13px;color:var(--mute)}
-.alt{font-size:12.8px;color:var(--mute);margin-top:10px;padding-left:4px}
-.out{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
+.sum{background:linear-gradient(135deg,#0b3b3c,#115e59);color:#fff;border:0}
+.sum h2{color:#fff}
+.sum .lead{font-size:16px;font-weight:700;margin:6px 0 14px}
+.sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px}
+.sg span{display:block;font-size:11.5px;color:#a7d7d2;font-weight:700}
+.sg b{font-size:14.5px;display:block;margin-top:2px;line-height:1.4}
+.first3{margin-top:14px;background:rgba(255,255,255,.07);border-radius:12px;padding:12px 14px}
+.first3 b{font-size:13px;color:#fed7aa}
+.first3 ol{padding-left:18px;font-size:14px;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kpi{background:var(--soft);border-radius:12px;padding:12px 10px;text-align:center}
 .kpi span{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
-.kpi b{font-size:17px;font-weight:900}
-.kpi.pos b{color:var(--green)} .kpi.neg b{color:var(--red)} .kpi.hl{background:#fffbeb}
-table.br{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
-table.br td{padding:8px 4px;border-bottom:1px dashed var(--line)}
-table.br td:last-child{text-align:right;font-weight:700}
-.note{font-size:12.3px;color:var(--mute);margin-top:10px}
+.kpi b{font-size:17px;font-weight:900;display:block}
+.kpi small{font-size:11.5px;color:var(--mute)}
+.verdict{margin-top:10px;border-radius:12px;padding:12px 14px;font-size:14px}
+.verdict.g{background:#e6f6f4}.verdict.a{background:#fef3c7}.verdict.r{background:#fee2e2}
+.rate{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.rate input{width:90px;padding:7px 10px;font-size:14px}
+details.hub{border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.hub[open]{border-color:var(--teal)}
+details.hub summary{list-style:none;cursor:pointer;padding:14px;display:flex;align-items:center;gap:10px}
+details.hub summary::-webkit-details-marker{display:none}
+.rk{font-size:13px;font-weight:900;color:#fff;background:var(--bg);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:0 0 28px}
+.hub .nm b{font-size:16px}
+.hub .nm small{color:var(--mute);font-size:12.5px;margin-left:4px}
+.hub .nm p{font-size:12.8px;color:var(--mute)}
+.chev{margin-left:auto;color:var(--mute);transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+.hub-b{padding:0 14px 14px;display:grid;gap:10px}
+.blk{background:var(--soft);border-radius:12px;padding:12px}
+.blk h4{font-size:13px;color:var(--teal-d);margin-bottom:4px}
+.blk p,.blk li{font-size:13.6px}
+.blk ul{margin-left:18px}
+.blk.good{background:#e6f6f4}.blk.bad{background:#fff1f2}.blk.bad h4{color:#b91c1c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbl-wrap{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--bg);color:#fff;font-size:12.5px}
+table.cmp tr.rec td{background:#e6f6f4}
+table.cmp tr.rec td:first-child::after{content:" ← 추천";color:var(--teal-d);font-weight:800;font-size:12px}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kw button{border:1.5px dashed var(--teal);background:#fff;color:var(--teal-d);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.plat{display:grid;gap:8px}
+.pl{border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.pl b{font-size:14.5px}
+.pl p{font-size:13px;color:var(--mute)}
 .chk{list-style:none;display:grid;gap:6px}
 .chk li{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:10px 12px;border-radius:10px;background:var(--soft);cursor:pointer}
-.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal);flex:0 0 18px}
-.chk li.done span{text-decoration:line-through;color:var(--mute)}
-.chk .grp{background:none;padding:6px 2px 0;font-size:12px;font-weight:800;color:var(--teal);cursor:default}
-textarea{min-height:260px;font-size:14px;line-height:1.6;resize:vertical;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Malgun Gothic",sans-serif}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--teal);flex:0 0 18px}
+.chk .g{font-size:11px;font-weight:800;color:#fff;background:var(--teal);border-radius:5px;padding:1px 6px;margin-right:4px}
+.chk li.done span.t{text-decoration:line-through;color:var(--mute)}
+.tl{display:grid;gap:0;position:relative;margin-left:8px}
+.step{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--line)}
+.step:last-child{border-left-color:transparent}
+.step::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.step b{font-size:14.5px}
+.step .d{font-size:12px;font-weight:800;color:#c2410c;margin-left:6px}
+.step p{font-size:13.2px;color:var(--mute)}
+.total{margin-top:6px;padding:12px 14px;border-radius:12px;background:#fff7ed;font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cl{border-radius:12px;padding:10px 12px;background:var(--soft);font-size:13px}
+.cl b{display:block;font-size:14px}
+.cl.r{background:#fff1f2}.cl.g{background:#e6f6f4}.cl.a{background:#fef9e7}
+.inq{width:100%;min-height:260px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;line-height:1.6;background:var(--soft);resize:vertical;font-family:inherit}
+.help{display:grid;gap:8px}
+.hp{display:flex;gap:10px;padding:12px;border-radius:12px;background:#e6f6f4}
+.hp i{font-style:normal;font-size:20px}
+.hp b{display:block;font-size:14px}
+.hp span{font-size:12.8px;color:var(--mute)}
+.note{font-size:12.3px;color:var(--mute);margin-top:10px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.lk{display:block;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;background:#fff;color:var(--ink)}
+.lk{display:block;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;background:#fff}
 .lk b{display:block;font-size:13.5px}
 .lk span{font-size:11.8px;color:var(--mute)}
-.lk.hl{background:linear-gradient(135deg,var(--bg),var(--teal));color:#fff;border:0}
-.lk.hl span{color:#ccfbf1}
-footer{background:var(--bg);color:#b7d6d3;padding:28px 18px 40px;font-size:12.8px}
+.lk.hl{background:linear-gradient(135deg,#0b3b3c,#115e59);color:#fff;border:0}
+.lk.hl span{color:#bfe3df}
+footer{background:var(--bg);color:#bfe3df;padding:28px 18px 40px;font-size:12.8px}
 footer .wrap>*{margin-bottom:10px}
 footer b{color:#fff}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
 footer nav a{color:#fff;text-decoration:none;font-weight:700}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--bg);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:420px){.cats{grid-template-columns:repeat(2,1fr)}.links{grid-template-columns:1fr}}
-@media print{.hero,.no-print,footer{display:none}main{margin:0}}
+@media(max-width:600px){.cats{grid-template-columns:repeat(3,1fr)}.two,.sum-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.cats{grid-template-columns:repeat(2,1fr)}.links,.cal{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+@media print{.hero,.no-print,footer,#formCard{display:none}main{margin:0}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
     <div class="brandline"><img src="/china-sourcing/icon.svg" alt="">Zero to One Company · 중국 소싱 무료 진단</div>
-    <h1>🏭 어디서, 어떤 공장과?</h1>
-    <p>제품과 수량을 넣으면 추천 산지와 공장 유형, 수입 원가, 검수 항목, 공장에 보낼 중국어 문의문까지 한 번에 정리합니다.</p>
-    <div class="pills"><span class="pill">가입 없음</span><span class="pill">무료</span><span class="pill">기기 안에서만 계산</span><span class="pill">중국어 문의문 자동 생성</span></div>
+    <h1>🏭 중국 공장, 어디서 어떻게 찾을까?</h1>
+    <p>제품과 <b>원화 기준</b> 목표 단가만 알려 주시면 <b>추천 산지 · 거래처 유형 · 1688 검색 키워드 · 공장 검증 · 일정 · 계약 · 한국 수입 규제 · 중국어 문의문</b>까지 소싱 리포트로 정리해 드립니다.</p>
+    <div class="pills"><span class="pill">가입 없음</span><span class="pill">완전 무료</span><span class="pill">원화 기준</span><span class="pill">산지 11곳 비교</span><span class="pill">리포트 12개 섹션</span></div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="card">
-    <h2>1. 소싱할 제품</h2>
+  <section class="card" id="formCard">
+    <h2><span class="no">1</span>제품 정보</h2>
     <p class="sub">입력값은 이 기기에만 저장됩니다.</p>
     <label class="f" for="pname">제품명</label>
-    <input type="text" id="pname" maxlength="60" placeholder="예: 실리콘 주방 집게" autocomplete="off">
-    <label class="f" for="pnameZh">중국어·영어 제품명 (선택, 문의문에 사용)</label>
-    <input type="text" id="pnameZh" maxlength="60" placeholder="예: 硅胶厨房夹 / silicone kitchen tongs" autocomplete="off">
+    <input type="text" id="pname" maxlength="60" placeholder="예: 실리콘 주방 조리도구 5종 세트" autocomplete="off">
+    <label class="f" for="pnameZh">중국어·영어 제품명 <small>(선택 · 넣으면 문의문이 더 정확해져요)</small></label>
+    <input type="text" id="pnameZh" maxlength="60" placeholder="예: 硅胶厨具五件套 / silicone kitchen utensil set" autocomplete="off">
     <label class="f">카테고리</label>
     <div class="cats" id="cats" role="group" aria-label="카테고리"></div>
+
+    <h2 style="margin-top:28px"><span class="no">2</span>가격·수량 <small style="font-size:13px;color:var(--mute);font-weight:600">(모두 원화)</small></h2>
     <div class="grid2">
-      <div><label class="f" for="moq">목표 수량 (MOQ, 개)</label><input type="text" id="moq" inputmode="numeric" placeholder="예: 1,000"></div>
-      <div><label class="f" for="sell">국내 판매가 (원/개)</label><input type="text" id="sell" inputmode="numeric" placeholder="예: 12,900"></div>
+      <div><label class="f" for="unit">목표 매입 단가 <small>(개당, 원)</small></label><input type="text" id="unit" inputmode="numeric" placeholder="예: 3,000" autocomplete="off"></div>
+      <div><label class="f" for="sell">국내 판매 예정가 <small>(개당, 원)</small></label><input type="text" id="sell" inputmode="numeric" placeholder="예: 19,900" autocomplete="off"></div>
     </div>
+    <label class="f" for="qty">첫 발주 수량 <small>(개)</small></label>
+    <input type="text" id="qty" inputmode="numeric" placeholder="예: 1,000" autocomplete="off">
+
+    <h2 style="margin-top:28px"><span class="no">3</span>소싱 조건</h2>
+    <label class="f">커스텀 수준</label>
+    <div class="chips" id="customs"></div>
+    <label class="f">가장 중요한 것</label>
+    <div class="chips" id="prios"></div>
+    <label class="f">판매처</label>
+    <div class="chips" id="sales"></div>
     <label class="f">중국 소싱 경험</label>
-    <div class="seg" id="exp" role="group" aria-label="소싱 경험">
-      <button type="button" data-v="0">처음</button>
-      <button type="button" data-v="1">1~3회</button>
-      <button type="button" data-v="2">여러 번</button>
-    </div>
-    <button class="btn btn-main" id="runBtn">무료 소싱 진단 보기</button>
+    <div class="chips" id="exps"></div>
+    <button class="btn btn-main" id="runBtn">📑 무료 소싱 리포트 만들기</button>
   </section>
 
   <div id="result" class="hidden">
-    <section class="card">
-      <div class="sum"><span class="big" id="sumEmoji">🏭</span><div><h3 id="sumTitle"></h3><p id="sumDesc"></p></div></div>
+    <section class="card sum" id="secSum"></section>
+    <section class="card"><h2><span class="no">01</span>원화로 보는 가격 감각</h2><p class="sub">복잡한 원가 계산 대신, 목표 단가가 현실적인지 원화 기준으로 빠르게 점검합니다.</p><div id="price"></div></section>
+    <section class="card"><h2><span class="no">02</span>추천 산지 TOP 3</h2><p class="sub">카테고리에 맞는 생산 클러스터입니다. 눌러서 펼쳐 보세요.</p><div id="hubs"></div></section>
+    <section class="card"><h2><span class="no">03</span>거래처 유형 비교</h2><p class="sub">수량·커스텀 수준·경험을 기준으로 맞는 거래처를 골랐습니다.</p><div class="tbl-wrap" id="types"></div><div id="howto" style="margin-top:10px"></div></section>
+    <section class="card"><h2><span class="no">04</span>공장 찾는 법 · 검색 키워드</h2><p class="sub">키워드를 누르면 복사됩니다. 1688·알리바바 검색창에 그대로 붙여 넣으세요.</p><div id="find"></div></section>
+    <section class="card"><h2><span class="no">05</span>공장 검증 체크리스트</h2><p class="sub">발주 전에 하나씩 확인하세요. 눌러서 완료 표시하면 이 기기에 저장됩니다.</p><ul class="chk" id="verify"></ul></section>
+    <section class="card"><h2><span class="no">06</span>진행 단계와 예상 일정</h2><p class="sub">선택하신 커스텀 수준 기준의 일반적인 소요 기간입니다.</p><div class="tl" id="timeline"></div><div id="totalBox"></div></section>
+    <section class="card"><h2><span class="no">07</span>계약·결제·협상 가이드</h2><p class="sub">초보 바이어가 가장 많이 손해 보는 지점입니다.</p><div id="deal"></div></section>
+    <section class="card"><h2><span class="no">08</span>품질 검품 체크리스트</h2><p class="sub">샘플 단계와 선적 전 검품(PSI) 때 확인할 항목입니다.</p><ul class="chk" id="qc"></ul></section>
+    <section class="card"><h2><span class="no">09</span>한국 수입 시 꼭 확인할 것</h2><p class="sub">통관·판매 단계에서 막히지 않도록 미리 챙기세요.</p><div id="korea"></div></section>
+    <section class="card"><h2><span class="no">10</span>물류 방법 비교</h2><p class="sub">수량과 급한 정도에 따라 고르세요.</p><div class="tbl-wrap" id="logi"></div></section>
+    <section class="card"><h2><span class="no">11</span>중국 일정 캘린더</h2><p class="sub">발주 시기를 잘못 잡으면 한 달이 그냥 사라집니다.</p><div class="cal" id="cal"></div></section>
+    <section class="card no-print"><h2><span class="no">12</span>공장 문의문 (중국어 + 한국어 해석)</h2><p class="sub">1688 채팅(阿里旺旺)·위챗·이메일에 그대로 보내세요.</p>
+      <textarea class="inq" id="inqZh" readonly aria-label="중국어 문의문"></textarea>
+      <div class="btn-row"><button class="btn btn-line" id="copyZh">📋 중국어 복사</button><button class="btn btn-line" id="copyKo">📋 한국어 해석 복사</button></div>
     </section>
-
-    <section class="card">
-      <h2>추천 중국 산지</h2>
-      <p class="sub">카테고리별 대표 산업 클러스터입니다. 1순위부터 공장을 찾아보세요.</p>
-      <div class="hubs" id="hubs"></div>
-    </section>
-
-    <section class="card">
-      <h2>추천 공장 유형</h2>
-      <p class="sub">수량과 경험에 맞는 거래 상대입니다.</p>
-      <div id="ftype"></div>
-    </section>
-
-    <section class="card">
-      <h2>수입 원가 계산기</h2>
-      <p class="sub">공장 견적(위안)을 넣으면 한국 도착 원가와 마진을 계산합니다.</p>
-      <div class="grid2">
-        <div><label class="f" for="cUnit">공장 단가 (CNY/개)</label><input type="number" id="cUnit" step="0.01" placeholder="예: 6.5"></div>
-        <div><label class="f" for="cQty">수량 (개)</label><input type="text" id="cQty" inputmode="numeric" placeholder="예: 1,000"></div>
-        <div><label class="f" for="cRate">환율 (원/CNY)</label><input type="number" id="cRate" step="0.1" placeholder="예: 195"></div>
-        <div><label class="f" for="cShip">국제 운송비 총액 (원)</label><input type="text" id="cShip" inputmode="numeric" placeholder="예: 350,000"></div>
-        <div><label class="f" for="cDuty">관세율 (%)</label><input type="number" id="cDuty" step="0.1" placeholder="예: 8"></div>
-        <div><label class="f" for="cFee">대행·결제 수수료 (%)</label><input type="number" id="cFee" step="0.1" placeholder="예: 5"></div>
-        <div><label class="f" for="cEtc">통관·검수·국내운송 (원)</label><input type="text" id="cEtc" inputmode="numeric" placeholder="예: 200,000"></div>
-        <div><label class="f" for="cSell">국내 판매가 (원/개)</label><input type="text" id="cSell" inputmode="numeric" placeholder="예: 12,900"></div>
-      </div>
-      <div class="out">
-        <div class="kpi hl" id="kUnit"><span>개당 도착 원가</span><b>-</b></div>
-        <div class="kpi" id="kTotal"><span>총 발주 자금</span><b>-</b></div>
-        <div class="kpi" id="kProfit"><span>개당 매출총이익</span><b>-</b></div>
-        <div class="kpi" id="kRatio"><span>원가율</span><b>-</b></div>
-      </div>
-      <table class="br" id="breakdown"></table>
-      <p class="note">관세 = (물품가+운송비) × 관세율, 부가세 = (과세가격+관세) × 10%로 단순 계산했습니다. 부가세는 사업자라면 매입세액 공제 대상입니다. 실제 관세율은 HS코드·FTA 원산지 증명에 따라 달라지니 관세사 확인이 필요합니다.</p>
-    </section>
-
-    <section class="card">
-      <h2>검수 체크리스트</h2>
-      <p class="sub">샘플 단계와 선적 전 검수(PSI)에서 꼭 확인하세요. 체크 상태는 이 기기에 저장됩니다.</p>
-      <ul class="chk" id="checklist"></ul>
-    </section>
-
-    <section class="card">
-      <h2>중국어 공장 문의문</h2>
-      <p class="sub">1688·알리바바·위챗으로 공장에 그대로 보내면 됩니다. 필요하면 직접 고쳐 쓰세요.</p>
-      <textarea id="inquiry" spellcheck="false" lang="zh"></textarea>
-      <div class="btn-row">
-        <button class="btn btn-amber" id="copyInq">📋 중국어 문의문 복사</button>
-        <button class="btn btn-line" id="copyKo">🇰🇷 한국어 해석 복사</button>
-      </div>
-    </section>
-
+    <section class="card"><h2>🤝 이런 부분은 제로투원이 도와드려요</h2><p class="sub">처음 하는 소싱일수록 검증·검품 단계에서 비용을 아낄 수 있습니다.</p><div class="help" id="help"></div></section>
     <section class="card no-print">
       <h2>결과 저장·공유</h2>
       <div class="btn-row">
-        <button class="btn btn-line" id="copyResult">📋 결과 복사</button>
+        <button class="btn btn-line" id="copyResult">📋 리포트 복사</button>
         <button class="btn btn-line" id="copyAi">🤖 AI 질문 복사</button>
         <button class="btn btn-line" id="printBtn">🖨 PDF 저장</button>
         <button class="btn btn-line" id="resetBtn">↺ 다시 진단</button>
       </div>
     </section>
-
     <section class="card no-print">
       <h2>다음 단계</h2>
-      <p class="sub">공장 검증·협상·검수까지 실행이 필요하면 아래로 이어 가세요.</p>
+      <p class="sub">더 자세한 분석이나 실행이 필요하면 아래로 이어 가세요.</p>
       <div class="links" id="nextLinks"></div>
     </section>
   </div>
@@ -218,7 +229,7 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
 <script>
 (function(){
 "use strict";
-var KEY="z21-china-sourcing-v1";
+var KEY="z21-china-sourcing-v2";
 var LINKS=[
   {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
   {t:"기존 해외진출 진단",d:"상세 진단표·PDF",u:"https://karma7000.github.io/app/#export"},
@@ -229,47 +240,76 @@ var LINKS=[
   {t:"컨설팅·문의",d:"대표가 직접 상담",u:"https://karma7000.github.io/contact.html",hl:1}
 ];
 var HUB={
-  yiwu:{n:"이우",zh:"义乌 · 저장성",d:"세계 최대 소상품 도매시장(국제상무성). 잡화·주방소품·액세서리·포장재를 소량으로 바로 살 수 있습니다."},
-  gz:{n:"광저우",zh:"广州 · 광둥성",d:"의류·가방·가죽, 화장품 용기·OEM 공장이 밀집. 도매시장과 공장을 함께 볼 수 있습니다."},
-  sz:{n:"선전",zh:"深圳 · 광둥성",d:"전자제품·액세서리·스마트기기의 중심. 화창베이 전자시장과 부품 공급망이 강점입니다."},
-  hz:{n:"항저우",zh:"杭州 · 저장성",d:"의류·실크·이커머스 공급망 중심지. 라이브커머스용 빠른 소량 생산이 강합니다."},
-  nb:{n:"닝보",zh:"宁波 · 저장성",d:"소형가전·주방용품·문구 제조 기지. 세계 최대급 항만이 있어 수출 물류가 편리합니다."},
-  qd:{n:"칭다오",zh:"青岛 · 산둥성",d:"속눈썹·가발(핑두), 섬유·생활용품 생산지. 한국과 가까워 해상 운송이 짧습니다."},
-  dg:{n:"둥관",zh:"东莞 · 광둥성",d:"'세계의 공장'. 전자 조립·완구·가구·포장재 등 대량 OEM 공장이 많습니다."},
-  st:{n:"산터우(청하이)",zh:"汕头澄海 · 광둥성",d:"중국 완구 생산의 중심. 플라스틱 완구·유아용품 공장이 집중되어 있습니다."},
-  fs:{n:"포산",zh:"佛山 · 광둥성",d:"가구·조명·인테리어 자재 산지. 대형 가구 전시·판매 단지가 있습니다."}
+ yiwu:{n:"이우",zh:"义乌 · 저장성",one:"세계 최대 소상품 도매시장",cluster:"이우 국제상무성(国际商贸城): 수만 개 점포가 구역별로 품목을 나눠 운영",strong:"수십만 종 소상품을 한곳에서, 여러 품목 소량 혼합 구매, 재고품 즉시 구매",weak:"품질 편차가 크고, 진짜 공장보다 판매점(대리상)이 많음",moq:"수십~수백 개(점포마다 다름)",port:"닝보·상하이항에서 한국까지 해상 2~4일 항해",tip:"구역마다 품목이 달라 하루에 다 못 봅니다. 품목 구역을 정하고 가서 점포 번호·명함·사진을 꼭 기록하세요.",fit:"소량 테스트, 여러 품목 구색, 판촉물·잡화"},
+ gz:{n:"광저우",zh:"广州 · 광둥성",one:"의류·가방·화장품 OEM 중심지",cluster:"스싼항·사허(의류 도매), 바이윈 세계피혁도매센터(가방), 바이윈구 화장품 OEM 단지",strong:"의류·가방·화장품 공급망이 촘촘하고 트렌드가 빠름",weak:"시장 상인 상당수가 공장이 아님, 품질 편차",moq:"도매는 수십 장, OEM은 수백~수천 개",port:"광저우 난사항·선전항에서 부산까지 해상 4~6일",tip:"캔톤페어(봄 4월·가을 10월) 기간에 가면 공장 미팅을 몰아서 할 수 있습니다.",fit:"의류·가방 OEM, 화장품 용기·도구"},
+ sz:{n:"선전",zh:"深圳 · 광둥성",one:"전자제품 공급망의 수도",cluster:"화창베이 전자상가, 바오안·룽강 전자 공장 지대",strong:"부품부터 완제품까지 한 도시 안에서, 개발·시제품 속도가 매우 빠름",weak:"KC 인증 대응 서류 품질 편차, 저가 부품 리스크",moq:"수백~수천 개",port:"선전 옌톈·서커우항에서 부산까지 해상 4~6일",tip:"배터리·PCBA 공급처와 품질관리 방식을 물어보면 공장 실력이 드러납니다.",fit:"전자 액세서리, 소형 스마트기기, 판촉용 전자제품"},
+ hz:{n:"항저우",zh:"杭州 · 저장성",one:"이커머스·라이브커머스 공급망",cluster:"쓰지칭 의류시장(四季青), 실크·홈텍스타일, 1688 상위 판매자 다수 거점",strong:"소량·빠른 리오더(小单快反), 여성복·실크",weak:"대량 단가는 다른 산지보다 높을 수 있음",moq:"수십~수백 장",port:"닝보·상하이항 이용",tip:"'一件代发(1개 대리발송)'·'小单快反' 옵션을 쓰는 공장을 찾으면 재고 부담을 줄일 수 있습니다.",fit:"의류 소량 테스트, 홈텍스타일"},
+ nb:{n:"닝보",zh:"宁波 · 저장성",one:"소형가전·주방용품 제조 기지",cluster:"츠시(慈溪) 소형가전 단지, 문구·주방용품 공장",strong:"대량생산 단가, 세계 최대급 항만과 붙어 있어 물류가 편함",weak:"소량 주문 대응은 약함",moq:"500~수천 개",port:"닝보저우산항에서 부산까지 해상 2~3일 항해",tip:"전기제품은 KC 시험용 샘플을 따로 요청하고, 시험 성적서 발급 협조 여부를 계약 전에 확인하세요.",fit:"소형가전, 주방·생활용품 대량 발주"},
+ qd:{n:"칭다오",zh:"青岛 · 산둥성",one:"한국과 가장 가까운 산지",cluster:"핑두(平度) 속눈썹·가발 산업, 섬유·생활용품",strong:"한국 바이어 거래 경험이 많고 한국어 가능 업체가 많음",weak:"품목 범위가 좁음",moq:"수백 개",port:"칭다오항에서 인천·평택까지 1~2일",tip:"한국 바이어 상대 경험이 많은 공장을 고르면 소통 비용이 크게 줄어듭니다.",fit:"속눈썹·가발·뷰티 도구, 섬유 소품"},
+ dg:{n:"둥관",zh:"东莞 · 광둥성",one:"'세계의 공장' 대량 OEM",cluster:"전자 조립·완구·가구·포장재 공장 밀집, 후먼(虎门) 의류",strong:"대량 OEM 품질과 생산능력, 금형·사출 인프라",weak:"MOQ가 높고 소량 고객은 우선순위가 낮음",moq:"1,000~수천 개",port:"선전·광저우항 인접",tip:"실사 영상을 요청할 때 생산라인 → 검품 구역 → 창고 순서로 보여 달라고 하세요.",fit:"대량 OEM, 금형 제품, 포장재"},
+ st:{n:"산터우(청하이)",zh:"汕头澄海 · 광둥성",one:"중국 완구 생산의 중심",cluster:"청하이(澄海) 완구 산업 클러스터",strong:"플라스틱 완구·유아용품 금형과 생산, 신제품 다양",weak:"안전 인증 서류 수준이 공장마다 다름",moq:"수백~수천 개",port:"산터우항·선전항",tip:"어린이제품은 KC 시험을 통과할 소재인지 샘플 단계에서 먼저 확인하세요.",fit:"완구·유아용품"},
+ fs:{n:"포산",zh:"佛山 · 광둥성",one:"가구·조명 산지",cluster:"룽장(龙江)·러충(乐从) 가구 도매단지, 조명·인테리어 자재",strong:"디자인·종류 선택 폭이 매우 넓음",weak:"부피가 커서 물류비가 크고 파손 위험",moq:"수십 세트~, 컨테이너 단위가 유리",port:"광저우 난사항",tip:"20ft·40ft 컨테이너 적재량에 맞춰 수량을 정하면 개당 물류비가 크게 줄어듭니다.",fit:"가구·조명·인테리어"},
+ bg:{n:"바이거우",zh:"白沟 · 허베이성",one:"중국 최대 가방 산지 중 하나",cluster:"바이거우 가방 도매시장과 주변 가방 공장",strong:"가방·여행가방 저가~중가 대량 공급",weak:"디자인 모방 제품이 많아 상표·디자인권 주의",moq:"수십~수백 개",port:"톈진항에서 인천까지 1~2일",tip:"로고 없는 무지 제품을 고른 뒤 자체 로고 OEM으로 진행하는 게 안전합니다.",fit:"가방·파우치·여행용품"},
+ jy:{n:"제양",zh:"揭阳 · 광둥성",one:"스테인리스 주방용품 산지",cluster:"제양 스테인리스 제품 산업",strong:"스테인리스 식기·조리도구 가격 경쟁력",weak:"식품용 재질(SUS304 등) 확인 필수",moq:"수백~수천 개",port:"산터우항·선전항",tip:"식품 접촉 제품은 재질 성적서와 한국 식약처 기준 적합 여부를 같이 확인하세요.",fit:"스테인리스 식기·주방도구"}
 };
 var CATS=[
-  {id:"living",n:"생활·주방",e:"🍳",zh:"家居厨房用品",hubs:["yiwu","nb","dg"],cert:"식품접촉 재질은 식품용기 기준(식약처 기구·용기 검사) 확인"},
-  {id:"fashion",n:"패션·잡화",e:"👜",zh:"服装/箱包配饰",hubs:["gz","hz","yiwu"],cert:"섬유 혼용률·세탁 표시, 어린이 의류는 KC 안전확인"},
-  {id:"tech",n:"전자·액세서리",e:"🔌",zh:"电子产品/配件",hubs:["sz","dg","nb"],cert:"KC 전기안전·전파인증(적합성평가) 필수 여부 확인"},
-  {id:"beauty",n:"뷰티 도구·용기",e:"💅",zh:"美妆工具/包材",hubs:["gz","qd","yiwu"],cert:"화장품 내용물은 화장품법(책임판매업) 대상, 용기·도구는 재질 확인"},
-  {id:"kids",n:"완구·유아",e:"🧸",zh:"玩具/母婴用品",hubs:["st","dg","yiwu"],cert:"어린이제품 KC 인증(공급자적합성/안전확인) 필수"},
-  {id:"furniture",n:"가구·인테리어",e:"🛋",zh:"家具/家居装饰",hubs:["fs","dg","hz"],cert:"포름알데히드 방출량 등 가구·생활용품 안전기준 확인"}
+ {id:"living",n:"생활·주방",e:"🍳",zh:"家居厨房用品",hubs:["yiwu","nb","jy"],kw:["家居用品 源头工厂","厨房用品 定制logo","硅胶厨具 工厂","收纳盒 源头","不锈钢餐具 304"],kr:["식기·조리도구·보관용기 등 식품에 닿는 제품은 식약처 '기구 및 용기·포장' 기준에 맞춰 수입신고해야 합니다.","전기 주방기기는 KC 전기안전 인증 대상입니다.","생활용품 중 일부는 KC 안전기준준수·공급자적합성 대상입니다."],qc:["식품 접촉 부위 재질 성적서(SGS 등) 요청","내열 온도·변형·냄새 테스트","뚜껑·실리콘 패킹 밀폐 테스트"]},
+ {id:"fashion",n:"패션·의류",e:"👕",zh:"服装",hubs:["gz","hz","dg"],kw:["女装 源头工厂","服装加工 小单快反","T恤 定制logo","卫衣 工厂","童装 源头"],kr:["섬유제품은 혼용률·세탁 표시가 필요합니다.","어린이 의류(만 13세 이하)는 어린이제품 KC 안전확인 대상입니다.","상표·디자인 도용품은 세관에서 압수될 수 있습니다."],qc:["원단 수축률·이염·보풀 확인","봉제 마감·실밥·단추 체결 강도","사이즈 스펙 허용오차(±1cm) 측정"]},
+ {id:"bags",n:"가방·잡화",e:"👜",zh:"箱包配饰",hubs:["bg","gz","yiwu"],kw:["包包 源头工厂","箱包定制 logo","帆布包 定制","钱包 工厂","化妆包 定制"],kr:["가방은 일반적으로 인증 부담이 적지만, 어린이용은 KC 대상입니다.","가죽·금속 부자재 유해물질 기준을 확인하세요.","명품 디자인 모방품은 세관 압수·처벌 대상입니다."],qc:["지퍼·버클·손잡이 내구성(당김 테스트)","가죽·PU 냄새·벗겨짐","로고 각인·인쇄 위치와 선명도"]},
+ {id:"tech",n:"전자·액세서리",e:"🔌",zh:"数码电子配件",hubs:["sz","dg","nb"],kw:["数码配件 源头工厂","蓝牙耳机 OEM","充电器 工厂","手机壳 定制","小家电 源头"],kr:["전기용품은 KC 전기안전 인증(안전인증·안전확인·공급자적합성 중 해당) 대상입니다.","무선 기능(블루투스·와이파이)이 있으면 전파법 적합성평가(KC 전파)가 필수입니다.","리튬배터리는 안전확인 대상이고, 운송 시 위험물 서류(MSDS·UN38.3)가 필요합니다."],qc:["KC 시험용 성적서·회로도 제공 가능 여부","전원·충전·발열 기능 테스트","배터리 포함 시 MSDS·UN38.3 서류"]},
+ {id:"beauty",n:"뷰티 도구·용기",e:"💅",zh:"美妆工具/包材",hubs:["gz","qd","yiwu"],kw:["化妆刷 工厂","化妆品包材 源头","假睫毛 工厂","美妆蛋 定制","分装瓶 定制"],kr:["화장품 '내용물'을 수입·판매하려면 화장품책임판매업 등록이 필요합니다.","용기·도구는 재질 기준과 표시사항을 확인하세요.","속눈썹 접착제 등은 화장품·공산품 여부를 먼저 확인해야 합니다."],qc:["용기 누액·펌프 작동·뚜껑 체결","브러시·속눈썹 모 빠짐과 접착 상태","인쇄·도장 벗겨짐"]},
+ {id:"kids",n:"완구·유아",e:"🧸",zh:"玩具/母婴用品",hubs:["st","dg","yiwu"],kw:["玩具 源头工厂","母婴用品 OEM","毛绒玩具 定制","益智玩具 工厂","儿童餐具 源头"],kr:["만 13세 이하 어린이제품은 어린이제품안전특별법에 따라 KC 안전인증·안전확인·공급자적합성 중 해당 인증이 필수입니다.","인증 없이 판매하면 판매 중지·리콜·처벌 대상이 됩니다.","유아용 식기는 식품용 기구 기준도 함께 적용됩니다."],qc:["작은 부품(삼킴 위험)·날카로운 모서리","유해물질(프탈레이트·납 등) 시험 성적서","봉제 인형 솔기·눈 부착 강도"]},
+ {id:"furniture",n:"가구·인테리어",e:"🛋",zh:"家具/灯具/家居装饰",hubs:["fs","dg","hz"],kw:["家具 源头工厂","实木家具 出口","沙发 工厂","灯具 定制","地毯 源头"],kr:["가구는 생활용품 안전기준(포름알데히드 방출량 등)을 확인하세요.","조명기구는 전기용품 KC 대상입니다.","원목 제품은 목재 검역 대상일 수 있습니다."],qc:["조립 설명서·부품 누락 확인, 실제 조립","하중·흔들림 테스트","포장 파손 방지(낙하 테스트)"]},
+ {id:"promo",n:"판촉물·굿즈",e:"🎁",zh:"礼品/促销品/包装",hubs:["yiwu","sz","dg"],kw:["礼品定制 logo","促销品 工厂","包装盒 定制","亚克力 定制","帆布袋 印刷"],kr:["제품 종류에 따라 KC 대상 여부가 달라집니다(전기·어린이용 여부 확인).","식품을 담는 포장재는 식품용 기구 기준이 적용됩니다.","캐릭터·브랜드 로고는 권리자 허락이 필요합니다."],qc:["로고 인쇄 색상(팬톤 번호)·위치","포장 박스 강도·인쇄 품질","수량·구성품 누락"]}
 ];
-var CHECK_COMMON=[
-  ["샘플","샘플 2~3개 공장 비교 후 기준 샘플(골든 샘플) 확정·보관"],
-  ["샘플","사양서 작성: 치수·재질·색상(팬톤)·무게·포장·로고 위치"],
-  ["계약","단가 조건(EXW/FOB/CIF), 결제 조건(30% 선금/70% 선적 전 등) 명시"],
-  ["계약","불량 기준(AQL 2.5 등)과 불량 시 재작업·환불 조건 계약서에 명시"],
-  ["검수","선적 전 검수(PSI): 수량·외관·치수·기능·포장·라벨 확인"],
-  ["검수","카톤 마킹·바코드·원산지 표시(Made in China) 확인"],
-  ["통관","HS코드 확인과 한-중 FTA 원산지증명서 발급 요청(관세 절감)"]
-];
-var CHECK_CAT={
-  living:["식품 접촉 부위 재질 성적서(SGS 등) 요청","내열 온도·변형·냄새 테스트"],
-  fashion:["원단 수축률·이염·봉제 마감 확인","사이즈 스펙 허용오차(±1cm) 측정"],
-  tech:["KC 인증용 시험 성적서·회로도 확보 가능 여부 확인","배터리 포함 시 MSDS·UN38.3 (운송 제한) 확인","전원 on/off·충전·발열 기능 테스트"],
-  beauty:["용기 누액·펌프 작동·뚜껑 체결 테스트","브러시·속눈썹 등 모 빠짐·접착 상태 확인"],
-  kids:["작은 부품(삼킴 위험)·날카로운 모서리 확인","유해물질(프탈레이트·납) 시험 성적서 요청"],
-  furniture:["조립 설명서·부품 누락 확인, 실제 조립 테스트","하중·흔들림 테스트와 포장 파손 방지(낙하 테스트)"]
+var CUSTOMS=[{id:"none",n:"기성품 그대로",zh:"现货（不需要定制）"},{id:"logo",n:"로고·포장만 변경",zh:"需要定制LOGO和包装"},{id:"modify",n:"디자인 일부 변경",zh:"需要在现有款式基础上修改设计"},{id:"new",n:"신규 개발(금형)",zh:"需要开发新产品（可能需要开模）"}];
+var PRIOS=[{id:"price",n:"💰 최저 단가",zh:"价格"},{id:"quality",n:"✅ 품질 안정",zh:"品质稳定"},{id:"speed",n:"⚡ 빠른 납기",zh:"交期快"},{id:"small",n:"🧪 소량 테스트",zh:"小批量试单"}];
+var SALES=[{id:"online",n:"국내 온라인"},{id:"offline",n:"국내 오프라인·납품"},{id:"export",n:"해외 재수출"}];
+var EXPS=[{id:0,n:"처음이에요"},{id:1,n:"1~3회"},{id:2,n:"여러 번"}];
+var TL={
+ none:[["문의·견적 비교",2,5,"3~5곳에 같은 문의문을 보내 조건을 비교"],["샘플 확인",3,7,"재고품이라 샘플이 빠름. 국제 특송비는 보통 바이어 부담"],["발주·출고 준비",5,15,"재고가 있으면 수일, 없으면 추가 생산"]],
+ logo:[["문의·견적 비교",3,7,"로고 파일(AI·PDF)과 인쇄 방식(실크·레이저·자수 등)을 같이 전달"],["로고 샘플 제작",7,12,"샘플비는 본 주문 시 환급해 주는 경우가 많음"],["본 생산",15,25,"포장 인쇄물은 별도 제작 기간이 필요할 수 있음"]],
+ modify:[["문의·사양 협의",5,10,"사양서(치수·재질·색상·포장)를 먼저 확정"],["샘플·수정",10,20,"수정이 반복되면 기간이 늘어나니 수정 횟수를 미리 합의"],["본 생산",20,35,"원자재 수급에 따라 달라짐"]],
+ new:[["개발 협의·견적",7,14,"도면·3D 파일, 금형비 견적과 소유권 협의"],["금형·시제품",25,45,"금형 수정(T1→T2) 시간을 포함해 여유 있게"],["본 생산",30,45,"초도 생산품은 반드시 검품"]]
 };
-var EXP=["처음","1~3회","여러 번"];
+var VERIFY=[
+ ["기본","영업허가증(营业执照) 사진 요청 후 '국가기업신용정보공시시스템'에서 회사명·설립일 확인"],
+ ["기본","경영범위에 '생산(生产)·제조'가 있는지 확인(없으면 무역회사)"],
+ ["기본","1688·알리바바 업력(입점 연수), 실력상가(实力商家)·원천공장(源头工厂)·심도 실사(深度验厂) 표시"],
+ ["실사","영상통화로 생산라인·검품 구역·창고를 실시간으로 보여 달라고 요청"],
+ ["실사","월 생산능력과 현재 주력 거래처(국가) 질문"],
+ ["실사","ISO9001·BSCI 등 공장 인증과 제품 시험 성적서 보유 여부"],
+ ["거래","한국 수출 경험과 한국 바이어 레퍼런스 유무"],
+ ["거래","샘플비·샘플 납기, 본 주문 시 샘플비 환급 여부"],
+ ["거래","결제 조건과 계좌 명의가 회사 명의인지(개인 계좌 요구는 주의)"],
+ ["거래","같은 제품을 2~3곳에서 견적 받아 단가·MOQ·납기 비교"],
+ ["주의","시세보다 지나치게 싼 견적은 소재·두께·포장을 낮췄을 가능성 확인"],
+ ["주의","답장 속도와 질문에 대한 구체성(소통 품질)도 공장 평가 기준으로"]
+];
+var QC_COMMON=[["샘플","샘플 2~3곳 비교 후 기준 샘플(골든 샘플) 확정·양쪽 보관"],["샘플","사양서: 치수·재질·색상(팬톤)·무게·포장·로고 위치"],["생산","생산 중 검품(DUPRO): 초기 불량을 일찍 발견"],["선적 전","선적 전 검품(PSI): 수량·외관·치수·기능·포장·라벨, AQL 기준 샘플링"],["선적 전","카톤 마킹·바코드·원산지 표시(Made in China) 확인"],["선적 전","적재 사진·영상 요청(박스 수량·상태)"]];
+var LOGI=[
+ {n:"국제 특송",w:"샘플, 소량(수십 kg 이하)",t:"3~5일",c:"kg당 비용이 가장 높음",p:"문 앞까지 배송, 통관 대행 포함"},
+ {n:"항공 화물",w:"급한 중량 화물",t:"3~7일",c:"높음",p:"공항 통관 후 국내 운송 별도"},
+ {n:"해상 LCL(혼재)",w:"1 CBM~10여 CBM",t:"7~14일(통관 포함)",c:"CBM당 과금, 소량에 경제적",p:"부대비용(창고료·서류비) 확인"},
+ {n:"해상 FCL(컨테이너)",w:"컨테이너 단위 대량",t:"7~14일(통관 포함)",c:"개당 물류비 가장 낮음",p:"20ft 약 28 CBM, 40ft 약 58 CBM 기준"},
+ {n:"구매대행·배대지",w:"개인·초소량 테스트",t:"5~10일",c:"수수료 포함",p:"사업용 대량 수입에는 정식 수입신고 필요"}
+];
+var CAL=[
+ ["r","춘절(음력 1월 1일 전후)","전후 3~4주 생산 중단. 12월 중순 전에 발주·선적 완료 권장"],
+ ["a","노동절(5월 초)","약 5일 연휴, 물류 혼잡"],
+ ["a","618 쇼핑축제(6월)","내수 물류·택배 혼잡, 1688 출고 지연 가능"],
+ ["r","국경절(10월 1일~)","약 7일 연휴. 9월 중순 전에 발주"],
+ ["a","11.11 쇼핑축제(11월)","내수 물류 혼잡, 연말 성수기 선적 운임 상승"],
+ ["g","캔톤페어(4월·10월, 광저우)","공장을 한 번에 만나기 좋은 최대 무역박람회"],
+ ["g","이우 소상품 박람회(가을)","소상품·잡화 신제품 확인"],
+ ["g","비수기(3월·7~8월)","공장이 상대적으로 여유 있어 협상·샘플 진행에 유리"]
+];
 
 var $=function(id){return document.getElementById(id)};
-var state={cat:"living",exp:0,checks:{}};
-function num(v){v=String(v||"").replace(/[^0-9.]/g,"");return v?parseFloat(v):0}
-function won(n){return (n<0?"-":"")+Math.round(Math.abs(n)).toLocaleString("ko-KR")+"원"}
+var state={cat:"living",custom:"logo",prio:"price",sale:"online",exp:0,rate:195,checks:{}};
+function num(v){v=String(v||"").replace(/[^0-9]/g,"");return v?parseInt(v,10):0}
+function won(n){return Math.round(n).toLocaleString("ko-KR")+"원"}
+function cny(n){return (Math.round(n*10)/10).toLocaleString("ko-KR")+"위안"}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},1800)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
@@ -278,122 +318,141 @@ function copy(text){
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast("복사했습니다")},fb)}else fb();
   function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했습니다")}catch(e){toast("복사에 실패했습니다")}document.body.removeChild(ta)}
 }
+function ul(a){return "<ul>"+a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"}
 function fmtInput(el){el.addEventListener("input",function(){var n=el.value.replace(/[^0-9]/g,"");el.value=n?parseInt(n,10).toLocaleString("ko-KR"):""})}
 function cat(){return CATS.filter(function(c){return c.id===state.cat})[0]||CATS[0]}
+function find(list,id){return list.filter(function(x){return String(x.id)===String(id)})[0]||list[0]}
+function chips(list,cur,attr){return list.map(function(o){return '<button type="button" class="chip" data-'+attr+'="'+o.id+'" aria-pressed="'+(String(cur)===String(o.id))+'">'+o.n+'</button>'}).join("")}
+var TYPEN={w1688:"1688 도매·재고품",trade:"무역회사·소형 OEM 공장",factory:"제조공장 직거래(OEM/ODM)"};
 
 function renderForm(){
   $("cats").innerHTML=CATS.map(function(c){return '<button type="button" class="cat" data-c="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'"><span class="e">'+c.e+'</span>'+c.n+'</button>'}).join("");
-  document.querySelectorAll("#exp button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.v===state.exp))});
+  $("customs").innerHTML=chips(CUSTOMS,state.custom,"cu");$("prios").innerHTML=chips(PRIOS,state.prio,"pr");
+  $("sales").innerHTML=chips(SALES,state.sale,"sa");$("exps").innerHTML=chips(EXPS,state.exp,"ex");
   $("pname").value=state.name||"";$("pnameZh").value=state.nameZh||"";
-  $("moq").value=state.moq?Number(state.moq).toLocaleString("ko-KR"):"";$("sell").value=state.sell?Number(state.sell).toLocaleString("ko-KR"):"";
+  ["unit","sell","qty"].forEach(function(k){$(k).value=state[k]?Number(state[k]).toLocaleString("ko-KR"):""});
 }
 document.addEventListener("click",function(e){
-  var c=e.target.closest(".cat");if(c){state.cat=c.dataset.c;document.querySelectorAll(".cat").forEach(function(b){b.setAttribute("aria-pressed",String(b===c))});save();return}
-  var x=e.target.closest("#exp button");if(x){state.exp=+x.dataset.v;document.querySelectorAll("#exp button").forEach(function(b){b.setAttribute("aria-pressed",String(b===x))});save()}
+  var b=e.target.closest(".cat");if(b){state.cat=b.dataset.c;document.querySelectorAll(".cat").forEach(function(x){x.setAttribute("aria-pressed",x===b)});save();return}
+  var map={cu:"custom",pr:"prio",sa:"sale",ex:"exp"};
+  for(var k in map){b=e.target.closest("[data-"+k+"]");if(b){var v=b.getAttribute("data-"+k);state[map[k]]=k==="ex"?+v:v;document.querySelectorAll("[data-"+k+"]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});save();return}}
+  b=e.target.closest(".kw button");if(b){copy(b.textContent);return}
 });
 
-function factory(){
-  var q=state.moq||0,ex=state.exp;
-  var f;
-  if(q<300)f={e:"🛒",n:"1688 도매상 · 이우 시장 재고품",d:"소량은 공장이 잘 받지 않습니다. 1688·이우 시장에서 완제품(재고품)을 사서 테스트 판매부터 하세요. 로고는 스티커·포장으로 대응합니다.",alt:"반응이 확인되면 300~500개 단위로 소량 OEM이 가능한 무역회사로 넘어가세요."};
-  else if(q<3000)f={e:"🤝",n:"무역회사 또는 소형 OEM 공장",d:"이 수량은 무역회사(贸易公司)를 통하면 여러 공장을 비교하기 쉽고, 소형 공장은 로고·포장 OEM이 가능합니다. 1688에서 '源头工厂(원천 공장)' 표시와 공장 실사 인증을 확인하세요.",alt:"단가가 중요하면 같은 산지의 제조공장 2~3곳에 직접 견적을 받아 무역회사 견적과 비교하세요."};
-  else f={e:"🏭",n:"제조공장 직거래 (OEM/ODM)",d:"대량 발주는 제조공장과 직접 거래해야 단가·품질 관리가 유리합니다. 공장 실사(영상 또는 방문), 영업허가증·수출 실적·인증서를 확인하세요.",alt:"금형이 필요한 제품은 금형 소유권과 비용 분담을 계약서에 명시하세요."};
-  if(ex===0)f.extra="처음이라면 소싱 에이전트·구매대행을 통해 공장 검증·결제·검수를 맡기는 것이 수수료(3~10%)보다 실패 비용을 더 줄여 줍니다.";
-  else if(ex===1)f.extra="경험이 조금 있다면 직접 협상하되, 선적 전 검수(PSI)만큼은 제3자 검수업체에 맡기세요.";
-  else f.extra="경험이 많다면 공장을 2곳 이상 확보해 단가 협상력과 공급 리스크 분산을 챙기세요.";
-  return f;
+function pickType(){
+  var q=state.qty||0,c=state.custom,ex=state.exp;
+  var t=(c==="none"&&q<1000)||q<300?"w1688":c==="new"||q>=3000?"factory":"trade";
+  if(state.prio==="small"&&c!=="new")t="w1688";
+  var how=ex===0?{t:"구매대행·소싱 에이전트와 함께",d:"공장 검증·결제·검품을 에이전트에 맡기고, 직접은 사양·샘플 확인에 집중하세요. 수수료가 들지만 첫 거래의 실패 비용을 크게 줄여 줍니다."}:
+          ex===1?{t:"직접 협상 + 제3자 검품",d:"1688·알리바바에서 직접 공장과 협상하되, 선적 전 검품(PSI)은 제3자 검품업체에 맡기세요."}:
+          {t:"공장 직거래 + 현지 방문",d:"주력 공장 2곳 이상을 확보해 단가 협상력과 공급 리스크 분산을 챙기고, 캔톤페어 등에서 신규 공장을 계속 발굴하세요."};
+  return {t:t,how:how};
 }
-function buildChecklist(){
-  var L=[],g="";
-  CHECK_COMMON.slice(0,2).forEach(function(x){L.push(x)});
-  CHECK_CAT[state.cat].forEach(function(t){L.push(["제품별",t])});
-  L.push(["인증","한국 판매 인증: "+cat().cert]);
-  CHECK_COMMON.slice(2).forEach(function(x){L.push(x)});
-  return L;
+function schedule(){
+  var s=TL[state.custom]||TL.logo,mn=0,mx=0;s.forEach(function(x){mn+=x[1];mx+=x[2]});
+  var sea=state.qty>=300||state.custom!=="none";
+  return {steps:s,mn:mn+1+(sea?7:3),mx:mx+3+(sea?14:7),sea:sea};
 }
-function inquiry(){
-  var nm=state.nameZh||state.name||"产品",q=(state.moq||0).toLocaleString("en-US");
-  var zh="您好！\n\n我们是一家韩国公司，目前正在寻找【"+nm+"】（"+cat().zh+"）的长期供应商。\n\n"+
-  "▶ 采购需求\n· 产品："+nm+"\n· 首批数量：约 "+q+" 个\n· 目的地：韩国\n\n"+
-  "▶ 请提供以下信息\n1. 单价（请注明含税/不含税，EXW 或 FOB 价格）\n2. 最小起订量（MOQ）及阶梯价格\n3. 样品费、样品交期，以及大货下单后样品费是否可退\n4. 大货生产周期\n5. 包装方式及外箱尺寸、毛重\n6. 是否可以定制LOGO和包装（OEM）\n7. 是否有相关检测报告或认证（如SGS等）\n8. 付款方式\n9. 是否有出口韩国的经验\n\n"+
-  "如方便，请发送产品图片和规格书。期待与贵公司合作，谢谢！";
-  return zh;
-}
-function inquiryKo(){
-  var nm=state.name||"제품";
-  return "[한국어 해석]\n안녕하세요. 저희는 한국 회사로, 【"+nm+"】의 장기 공급업체를 찾고 있습니다.\n· 1차 수량: 약 "+(state.moq||0).toLocaleString("ko-KR")+"개 / 도착지: 한국\n\n아래 내용을 알려 주세요.\n1. 단가 (부가세 포함 여부, EXW 또는 FOB 기준)\n2. 최소 주문 수량과 수량별 단가\n3. 샘플비·샘플 납기, 본 주문 시 샘플비 환급 여부\n4. 본 생산 기간\n5. 포장 방식, 카톤 크기·총중량\n6. 로고·포장 OEM 가능 여부\n7. 시험 성적서·인증 보유 여부 (SGS 등)\n8. 결제 조건\n9. 한국 수출 경험 여부\n\n가능하면 제품 사진과 사양서를 보내 주세요. 감사합니다.";
-}
-function calc(){
-  var unit=num($("cUnit").value),qty=num($("cQty").value),rate=num($("cRate").value),ship=num($("cShip").value),duty=num($("cDuty").value),fee=num($("cFee").value),etc=num($("cEtc").value),sell=num($("cSell").value);
-  state.calc={unit:$("cUnit").value,qty:$("cQty").value,rate:$("cRate").value,ship:$("cShip").value,duty:$("cDuty").value,fee:$("cFee").value,etc:$("cEtc").value,sell:$("cSell").value};save();
-  var ids=["kUnit","kTotal","kProfit","kRatio"];
-  if(!unit||!qty||!rate){ids.forEach(function(k){$(k).querySelector("b").textContent="-";$(k).classList.remove("pos","neg")});$("breakdown").innerHTML="";return null}
-  var goods=unit*qty*rate,feeA=goods*fee/100,cif=goods+ship,dutyA=cif*duty/100,vat=(cif+dutyA)*0.1;
-  var total=goods+feeA+ship+dutyA+vat+etc,totalExVat=total-vat,per=totalExVat/qty;
-  $("kUnit").querySelector("b").textContent=won(per);
-  $("kTotal").querySelector("b").textContent=won(total);
-  if(sell){var pr=sell-per;$("kProfit").querySelector("b").textContent=won(pr);$("kProfit").className="kpi "+(pr>=0?"pos":"neg");$("kRatio").querySelector("b").textContent=(per/sell*100).toFixed(1)+"%";$("kRatio").className="kpi "+(per/sell<=0.35?"pos":per/sell<=0.6?"":"neg")}
-  else{$("kProfit").querySelector("b").textContent="-";$("kRatio").querySelector("b").textContent="-"}
-  var rows=[["물품가 ("+unit+"위안 × "+qty.toLocaleString("ko-KR")+"개 × "+rate+"원)",goods],["대행·결제 수수료",feeA],["국제 운송비",ship],["관세",dutyA],["부가세 (공제 대상)",vat],["통관·검수·국내운송",etc],["총 발주 자금",total],["개당 도착 원가 (부가세 제외)",per]];
-  $("breakdown").innerHTML=rows.map(function(r,i){return '<tr'+(i>=6?' style="font-weight:800"':'')+'><td>'+esc(r[0])+'</td><td>'+won(r[1])+'</td></tr>'}).join("");
-  return {per:per,total:total,profit:sell?sell-per:null};
-}
-["cQty","cShip","cEtc","cSell"].forEach(function(id){fmtInput($(id))});
-["cUnit","cQty","cRate","cShip","cDuty","cFee","cEtc","cSell"].forEach(function(id){$(id).addEventListener("input",calc)});
-fmtInput($("moq"));fmtInput($("sell"));
-
-function renderResult(){
-  var c=cat(),f=factory();
-  $("sumEmoji").textContent=c.e;
-  $("sumTitle").textContent=(state.name||"제품")+" · "+HUB[c.hubs[0]].n+" 산지 추천";
-  $("sumDesc").textContent=c.n+" / 목표 "+(state.moq||0).toLocaleString("ko-KR")+"개 / 소싱 경험 "+EXP[state.exp]+" → "+f.n;
-  $("hubs").innerHTML=c.hubs.map(function(h,i){var x=HUB[h];return '<div class="hub"><div class="hub-h"><b>'+x.n+'</b><span class="zh">'+x.zh+'</span><span class="rk">'+(i+1)+'순위</span></div><p>'+esc(x.d)+'</p></div>'}).join("");
-  $("ftype").innerHTML='<div class="ftype"><span class="e">'+f.e+'</span><div><b>'+f.n+'</b><p>'+esc(f.d)+'</p></div></div><p class="alt">💡 '+esc(f.alt)+'</p><p class="alt">🧭 '+esc(f.extra)+'</p>';
-  var list=buildChecklist(),g="",html="";
-  list.forEach(function(x,i){if(x[0]!==g){g=x[0];html+='<li class="grp">'+esc(g)+'</li>'}var k=state.cat+"_"+i;var d=!!state.checks[k];html+='<li class="'+(d?"done":"")+'" data-k="'+k+'"><input type="checkbox" '+(d?"checked":"")+' aria-label="완료"><span>'+esc(x[1])+'</span></li>'});
-  $("checklist").innerHTML=html;
-  $("inquiry").value=inquiry();
-  if(!$("cQty").value&&state.moq)$("cQty").value=Number(state.moq).toLocaleString("ko-KR");
-  if(!$("cSell").value&&state.sell)$("cSell").value=Number(state.sell).toLocaleString("ko-KR");
-  if(!$("cRate").value)$("cRate").value="195";
-  if(!$("cDuty").value)$("cDuty").value="8";
-  calc();
+function render(){
+  var C=cat(),T=pickType(),S=schedule(),cu=find(CUSTOMS,state.custom),h1=HUB[C.hubs[0]];
+  var rate=state.rate||195,unitY=state.unit/rate;
+  var lmn=state.unit*1.35,lmx=state.unit*1.6;
+  var ratio=state.sell?lmx/state.sell:0;
+  var typeName=TYPEN[T.t];
+  var first=["1688에서 '"+C.kw[0]+"' 검색, 후보 공장 5곳 추리기","아래 중국어 문의문을 3곳 이상에 보내 견적 비교","공장 검증 체크리스트로 2곳까지 좁힌 뒤 샘플 주문"];
+  if(state.custom==="new")first[2]="도면·3D 파일과 사양서를 준비하고 금형비 견적 2곳 비교";
+  $("secSum").innerHTML='<h2>📑 '+esc(state.name)+' 중국 소싱 리포트</h2>'+
+    '<p class="lead">'+C.e+' '+C.n+' 제품은 <b>'+h1.n+'('+h1.zh.split(" · ")[0]+')</b> 중심으로 찾고, 거래처는 <b>'+typeName+'</b> 유형을 추천합니다. 예상 소요 기간은 문의부터 한국 입고까지 <b>약 '+S.mn+'~'+S.mx+'일</b>입니다.</p>'+
+    '<div class="sum-grid"><div class="sg"><span>추천 산지 1순위</span><b>'+h1.n+' · '+h1.one+'</b></div><div class="sg"><span>추천 거래처 유형</span><b>'+typeName+'</b></div><div class="sg"><span>추천 진행 방식</span><b>'+T.how.t+'</b></div><div class="sg"><span>목표 매입 단가</span><b>'+won(state.unit)+' (약 '+cny(unitY)+')</b></div></div>'+
+    '<div class="first3"><b>⚡ 이번 주에 할 일 3가지</b><ol>'+first.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ol></div>';
+  var vd=!state.sell?null:ratio<=0.3?["g","여유 있음","도착 원가가 판매가의 30% 이하라 광고·할인 여력이 충분한 구조입니다."]:ratio<=0.45?["a","가능하지만 빠듯함","온라인 판매 수수료·광고비·배송비를 빼면 남는 폭이 크지 않습니다. 수량 구간 단가 협상이나 포장 단순화를 검토하세요."]:["r","재검토 필요","도착 원가가 판매가의 45%를 넘을 수 있습니다. 목표 단가를 낮추거나(수량 증가·사양 조정) 판매가를 다시 잡아야 합니다."];
+  $("price").innerHTML='<div class="kpis"><div class="kpi"><span>목표 매입 단가</span><b>'+won(state.unit)+'</b><small>약 '+cny(unitY)+'</small></div><div class="kpi"><span>예상 도착 원가(개당)</span><b>'+won(lmn)+'~</b><small>최대 약 '+won(lmx)+'</small></div><div class="kpi"><span>첫 발주 물품 대금</span><b>'+won(state.unit*state.qty)+'</b><small>'+(state.qty||0).toLocaleString("ko-KR")+'개 기준</small></div></div>'+
+    (vd?'<div class="verdict '+vd[0]+'"><b>판매가 '+won(state.sell)+' 대비: '+vd[1]+'</b><br>'+vd[2]+'</div>':'')+
+    '<div class="rate">환율 가정 1위안 = <input type="text" inputmode="numeric" id="rateIn" value="'+rate+'" aria-label="환율">원 <span>(바꾸면 바로 반영)</span></div>'+
+    '<p class="note">도착 원가는 공장가에 국제 운송·관세·통관·국내 운송·결제 수수료가 붙는 것을 감안해 <b>공장가의 약 1.35~1.6배</b>로 잡은 대략치입니다. 부피가 크거나 소량일수록 위쪽에 가깝습니다. 1688 검색 시 가격 필터를 <b>'+cny(unitY*0.7)+'~'+cny(unitY*1.1)+'</b> 구간으로 두면 목표 단가에 맞는 공장을 찾기 쉽습니다.</p>';
+  var ri=$("rateIn");ri.addEventListener("change",function(){var v=num(ri.value);if(v>=100&&v<=400){state.rate=v;save();render()}else toast("환율은 100~400 사이로 넣어 주세요")});
+  $("hubs").innerHTML=C.hubs.map(function(k,i){var H=HUB[k];return '<details class="hub"'+(i===0?" open":"")+'><summary><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+H.n+'</b><small>'+H.zh+'</small><p>'+H.one+'</p></div><span class="chev">▼</span></summary><div class="hub-b">'+
+    '<div class="blk"><h4>📍 대표 시장·산업 클러스터</h4><p>'+esc(H.cluster)+'</p></div>'+
+    '<div class="two"><div class="blk good"><h4>👍 강점</h4><p>'+esc(H.strong)+'</p></div><div class="blk bad"><h4>⚠️ 약점</h4><p>'+esc(H.weak)+'</p></div></div>'+
+    '<div class="two"><div class="blk"><h4>📦 일반적인 MOQ</h4><p>'+esc(H.moq)+'</p></div><div class="blk"><h4>🚢 항구·한국까지</h4><p>'+esc(H.port)+'</p></div></div>'+
+    '<div class="blk"><h4>🎯 이런 경우 추천</h4><p>'+esc(H.fit)+'</p></div><div class="blk"><h4>💡 현지 팁</h4><p>'+esc(H.tip)+'</p></div></div></details>'}).join("");
+  var TY=[["w1688","1688 도매·재고품","수십~수백 개","낮음~보통","로고 스티커·포장 정도","바로 살 수 있고 테스트에 좋음","중국어·위안 결제, 품질 편차, 해외 배송은 대행 필요"],["trade","무역회사·소형 OEM","수백~수천 개","보통","로고·포장·간단한 변경","여러 공장 비교·소통이 쉬움","중간 마진이 붙음, 실제 생산 공장 확인 필요"],["factory","제조공장 직거래","수천 개 이상","가장 낮음","디자인 변경·신규 개발","단가·품질 관리 유리","MOQ 높음, 검증·계약을 직접 챙겨야 함"],["agent","구매대행·소싱 에이전트","제한 없음","수수료 추가","에이전트 역량에 따름","검증·결제·검품·물류를 한 번에","수수료(보통 몇 %), 에이전트 신뢰도가 핵심"]];
+  var recT=state.exp===0?[T.t,"agent"]:[T.t];
+  $("types").innerHTML='<table class="cmp"><thead><tr><th>유형</th><th>적정 수량</th><th>단가 수준</th><th>커스텀</th><th>장점</th><th>주의</th></tr></thead><tbody>'+TY.map(function(r){return '<tr class="'+(recT.indexOf(r[0])>-1?"rec":"")+'"><td><b>'+r[1]+'</b></td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td></tr>'}).join("")+'</tbody></table>';
+  $("howto").innerHTML='<div class="blk good"><h4>🧭 추천 진행 방식: '+T.how.t+'</h4><p>'+esc(T.how.d)+'</p></div>';
+  $("find").innerHTML='<div class="blk"><h4>🔎 '+C.n+' 검색 키워드 (중국어)</h4><div class="kw">'+C.kw.concat([C.zh.split("/")[0]+" 源头工厂",C.zh.split("/")[0]+" 一件代发"]).map(function(k){return '<button type="button">'+esc(k)+'</button>'}).join("")+'</div><p style="font-size:12.5px;color:var(--mute)">源头工厂=원천 공장 · 定制=주문 제작 · 一件代发=1개부터 대리발송 · 小单快反=소량 빠른 리오더</p></div>'+
+    '<div class="plat" style="margin-top:10px">'+
+    '<div class="pl"><b>1688.com</b><p>중국 내수용 도매 사이트. 가격이 가장 낮지만 중국어·위안 결제이고 해외 배송은 대행이 필요합니다. 필터: 实力商家(실력상가)·源头工厂(원천공장)·深度验厂(심도 실사)·입점 3년 이상.</p></div>'+
+    '<div class="pl"><b>알리바바닷컴(Alibaba.com)</b><p>수출 전용, 영어·달러 거래. 1688보다 비싸지만 해외 거래에 익숙하고 Trade Assurance(거래 보호)를 쓸 수 있습니다. Verified·Gold Supplier 업력 확인.</p></div>'+
+    '<div class="pl"><b>메이드인차이나·글로벌소시스</b><p>공장 비중이 높은 B2B 디렉터리. 전자·기계류 공장을 찾을 때 함께 보세요.</p></div>'+
+    '<div class="pl"><b>박람회·현지 방문</b><p>캔톤페어(광저우, 4·10월), 이우 박람회, 선전 전자전 등. 공장을 한 번에 비교하고 신뢰를 쌓기 가장 좋습니다.</p></div></div>';
+  $("verify").innerHTML=VERIFY.map(function(v,i){var k="v"+i,dn=!!state.checks[k];return '<li class="'+(dn?"done":"")+'" data-k="'+k+'"><input type="checkbox" '+(dn?"checked":"")+' aria-label="완료"><span class="t"><span class="g">'+v[0]+'</span>'+esc(v[1])+'</span></li>'}).join("");
+  var steps=S.steps.map(function(x){return [x[0],x[1]+"~"+x[2]+"일",x[3]]});
+  steps.push(["선적 전 검품(PSI)","1~3일","수량·외관·기능·포장 확인 후 잔금 결제"]);
+  steps.push([S.sea?"해상 운송·통관":"특송·항공 운송",S.sea?"7~14일":"3~7일",S.sea?"LCL 혼재 기준, 부산·인천항 입항 후 관세사 통관":"소량은 특송이 빠르고 간편"]);
+  $("timeline").innerHTML=steps.map(function(s){return '<div class="step"><b>'+esc(s[0])+'</b><span class="d">'+s[1]+'</span><p>'+esc(s[2])+'</p></div>'}).join("");
+  $("totalBox").innerHTML='<div class="total">🗓 <b>총 예상 기간: 약 '+S.mn+'~'+S.mx+'일</b> ('+cu.n+' 기준). 춘절·국경절이 끼면 2~4주가 더 걸릴 수 있습니다.</div>';
+  $("deal").innerHTML='<div class="two"><div class="blk"><h4>💳 결제 조건</h4>'+ul(["일반적: 선금 30% / 선적 전 잔금 70%(T/T)","첫 거래는 알리바바 Trade Assurance 등 거래 보호 수단 활용","잔금은 선적 전 검품 합격 후 지급","회사 명의 계좌인지 확인(개인 계좌 주의)"])+'</div><div class="blk"><h4>📝 계약서 필수 항목</h4>'+ul(["사양서·기준 샘플 첨부","불량 기준(AQL 2.5 등)과 불량 시 재작업·환불","납기와 지연 시 페널티","금형·디자인·로고 권리 귀속(금형 소유권)","가격 조건(EXW/FOB/CIF)·포장 기준"])+'</div></div>'+
+    '<div class="two" style="margin-top:10px"><div class="blk good"><h4>🤝 단가 협상 포인트</h4>'+ul(["수량 구간별 단가(阶梯价格)를 먼저 받기","포장 단순화·박스 규격 조정으로 단가·물류비 절감","비수기 발주, 장기 거래 의사 표현","2~3곳 견적을 근거로 협상"])+'</div><div class="blk"><h4>🧾 샘플 관례</h4>'+ul(["샘플비는 본 주문 시 환급해 주는 경우가 많음","국제 특송비는 보통 바이어 부담","샘플은 2곳 이상 동시에 받아 비교","합격 샘플은 양쪽이 보관(골든 샘플)"])+'</div></div>';
+  var Q=QC_COMMON.slice(0,2).concat(C.qc.map(function(x){return ["제품별",x]})).concat(QC_COMMON.slice(2));
+  $("qc").innerHTML=Q.map(function(v,i){var k="q"+i+"_"+state.cat,dn=!!state.checks[k];return '<li class="'+(dn?"done":"")+'" data-k="'+k+'"><input type="checkbox" '+(dn?"checked":"")+' aria-label="완료"><span class="t"><span class="g">'+v[0]+'</span>'+esc(v[1])+'</span></li>'}).join("");
+  var kr=C.kr.slice();
+  kr.push("수입 제품에는 원산지(Made in China) 표시가 필요합니다.");
+  kr.push("한-중 FTA 원산지증명서를 받으면 관세가 줄어드는 품목이 많습니다. 공장에 발급을 요청하세요.");
+  kr.push("수입신고는 관세사를 통해 진행하고, HS코드로 관세율을 미리 확인하세요.");
+  if(state.sale==="export")kr.push("해외로 재수출할 경우 판매국 인증을 따로 확인해야 합니다(한국 KC와 별개).");
+  $("korea").innerHTML='<div class="blk bad"><h4>⚠️ '+C.n+' 수입·판매 체크</h4>'+ul(kr)+'</div><p class="note">인증 대상·종류는 제품 사양에 따라 달라집니다. 국가기술표준원 제품안전정보센터, 관세사와 반드시 확인하세요.</p>';
+  var recL=state.qty<100?0:S.sea?(state.qty>=5000?3:2):1;
+  $("logi").innerHTML='<table class="cmp"><thead><tr><th>방법</th><th>언제</th><th>기간</th><th>비용</th><th>참고</th></tr></thead><tbody>'+LOGI.map(function(l,i){return '<tr class="'+(i===recL?"rec":"")+'"><td><b>'+l.n+'</b></td><td>'+l.w+'</td><td>'+l.t+'</td><td>'+l.c+'</td><td>'+l.p+'</td></tr>'}).join("")+'</tbody></table>';
+  $("cal").innerHTML=CAL.map(function(c){return '<div class="cl '+c[0]+'"><b>'+c[1]+'</b>'+esc(c[2])+'</div>'}).join("");
+  $("inqZh").value=inquiryZh();
+  var H=[{e:"🔍",t:"공장 발굴·검증",d:h1.n+" 등 산지에서 조건에 맞는 공장을 찾아 영업허가증·실사까지 확인합니다."},{e:"🧪",t:"샘플 대행·사양서 작성",d:"샘플 비교와 중국어 사양서 작성을 대신 진행합니다."},{e:"✅",t:"생산·선적 전 검품",d:"AQL 기준 검품으로 불량 입고를 막습니다."},{e:"🚢",t:"물류·통관 연결",d:"포워더·관세사 연결과 KC 인증 일정까지 함께 챙깁니다."}];
+  if(state.sale==="export")H.push({e:"🌏",t:"재수출 시장 진출",d:"중화권·동남아 판매까지 연결하는 해외진출 컨설팅."});
+  $("help").innerHTML=H.map(function(h){return '<div class="hp"><i>'+h.e+'</i><div><b>'+h.t+'</b><span>'+esc(h.d)+'</span></div></div>'}).join("")+'<a class="btn btn-main" style="margin-top:6px" href="https://karma7000.github.io/contact.html" target="_blank" rel="noopener">💬 이 리포트로 무료 상담 받기</a>';
   $("result").classList.remove("hidden");
 }
-document.addEventListener("change",function(e){var li=e.target.closest(".chk li[data-k]");if(li){state.checks[li.dataset.k]=e.target.checked;li.classList.toggle("done",e.target.checked);save()}});
-
+function inquiryZh(){
+  var C=cat(),nm=state.nameZh||C.zh.split("/")[0],cu=find(CUSTOMS,state.custom),pr=find(PRIOS,state.prio),rate=state.rate||195;
+  var tp=state.unit?Math.round(state.unit/rate*10)/10:0,q=(state.qty||0).toLocaleString("en-US");
+  return "您好！\n\n我们是一家韩国公司，正在寻找【"+nm+"】（"+C.zh+"）的长期供应商。\n\n"+
+    "▶ 采购需求\n· 产品："+nm+"\n· 首批数量：约 "+q+" 个\n· 定制要求："+cu.zh+"\n· 目标单价：约 "+tp+" 元/个（可商量）\n· 我们最看重："+pr.zh+"\n· 目的地：韩国\n\n"+
+    "▶ 请提供以下信息\n1. 单价（含税/不含税，EXW 或 FOB）及阶梯价格\n2. 最小起订量（MOQ）\n3. 样品费、样品交期，大货下单后样品费是否可退\n4. 大货生产周期\n5. 包装方式、外箱尺寸和毛重\n6. 工厂营业执照和工厂实拍视频\n7. 相关检测报告或认证（如SGS等）\n8. 付款方式\n9. 是否有出口韩国的经验\n\n期待与贵公司合作，谢谢！";
+}
+function inquiryKo(){
+  var cu=find(CUSTOMS,state.custom),pr=find(PRIOS,state.prio),rate=state.rate||195;
+  return "[한국어 해석]\n안녕하세요. 저희는 한국 회사로, 【"+(state.name||"제품")+"】의 장기 공급업체를 찾고 있습니다.\n· 1차 수량: 약 "+(state.qty||0).toLocaleString("ko-KR")+"개\n· 커스텀: "+cu.n+"\n· 목표 단가: 약 "+(Math.round(state.unit/rate*10)/10)+"위안(약 "+won(state.unit)+", 협의 가능)\n· 가장 중요한 것: "+pr.n.replace(/^\S+\s/,"")+"\n· 도착지: 한국\n\n아래 내용을 알려 주세요.\n1. 단가(부가세 포함 여부, EXW/FOB)와 수량별 단가\n2. 최소 주문 수량\n3. 샘플비·샘플 납기, 본 주문 시 환급 여부\n4. 본 생산 기간\n5. 포장 방식, 카톤 크기·총중량\n6. 영업허가증과 공장 실사 영상\n7. 시험 성적서·인증(SGS 등)\n8. 결제 조건\n9. 한국 수출 경험 여부\n\n감사합니다.";
+}
+document.addEventListener("change",function(e){var li=e.target.closest(".chk li");if(li){state.checks[li.dataset.k]=e.target.checked;li.classList.toggle("done",e.target.checked);save()}});
+["unit","sell","qty"].forEach(function(id){fmtInput($(id))});
 function resultText(){
-  var c=cat(),f=factory(),m=calc();
-  var t="[중국 소싱 무료 진단 결과]\n제품: "+(state.name||"-")+" ("+c.n+")\n목표 수량: "+(state.moq||0).toLocaleString("ko-KR")+"개 / 경험: "+EXP[state.exp]+"\n\n[추천 산지]\n";
-  c.hubs.forEach(function(h,i){t+=(i+1)+". "+HUB[h].n+" ("+HUB[h].zh+") - "+HUB[h].d+"\n"});
-  t+="\n[추천 공장 유형] "+f.n+"\n"+f.d+"\n";
-  if(m)t+="\n[수입 원가] 개당 도착 원가 "+won(m.per)+" / 총 발주 자금 "+won(m.total)+(m.profit!=null?" / 개당 매출총이익 "+won(m.profit):"")+"\n";
-  t+="\n※ 참고용 자가진단입니다. 인증·관세·계약 등은 관할기관·전문가 확인이 필요합니다.\nZero to One Company · https://karma7000.github.io/china-sourcing/";
+  var C=cat(),T=pickType(),S=schedule(),rate=state.rate||195;
+  var t="[중국 소싱 무료 진단 리포트]\n제품: "+state.name+" ("+C.n+")\n목표 매입 단가: "+won(state.unit)+" (약 "+cny(state.unit/rate)+") / 판매 예정가: "+(state.sell?won(state.sell):"-")+" / 수량: "+(state.qty||0).toLocaleString("ko-KR")+"개\n커스텀: "+find(CUSTOMS,state.custom).n+"\n\n[추천 산지]\n";
+  C.hubs.forEach(function(k,i){var H=HUB[k];t+=(i+1)+". "+H.n+"("+H.zh+") - "+H.one+" / MOQ "+H.moq+"\n"});
+  t+="\n[추천 거래처] "+TYPEN[T.t]+"\n[진행 방식] "+T.how.t+"\n[예상 기간] 약 "+S.mn+"~"+S.mx+"일\n\n[한국 수입 체크]\n- "+C.kr.join("\n- ")+"\n\n[검색 키워드] "+C.kw.join(", ")+"\n\n※ 참고용 자가진단입니다. 인증·관세·계약 등은 관할기관·전문가 확인이 필요합니다.\nZero to One Company · https://karma7000.github.io/china-sourcing/";
   return t;
 }
 function aiText(){
-  var c=cat();
-  return "나는 한국 사업자이고 중국에서 '"+(state.name||"제품")+"'("+c.n+")을 약 "+(state.moq||0).toLocaleString("ko-KR")+"개 소싱하려고 해. 국내 판매가는 "+won(state.sell||0)+"이고 중국 소싱 경험은 '"+EXP[state.exp]+"' 수준이야.\n1) 추천 산지("+c.hubs.map(function(h){return HUB[h].n}).join(", ")+")별 장단점과 공장 찾는 키워드(중국어)\n2) 적정 공장 단가 범위와 단가 협상 포인트\n3) 한국 수입 시 필요한 인증·HS코드 후보·관세율과 확인 방법\n4) 샘플~선적 전 검수까지 일정표\n를 표로 정리해 줘. 확실하지 않은 규제·세율은 확인이 필요하다고 표시해 줘.";
+  var C=cat();
+  return "나는 한국에서 '"+state.name+"'("+C.n+")을 중국에서 소싱하려고 해. 목표 매입 단가는 개당 "+won(state.unit)+", 국내 판매가는 "+(state.sell?won(state.sell):"미정")+", 첫 발주는 "+(state.qty||0).toLocaleString("ko-KR")+"개, 커스텀 수준은 '"+find(CUSTOMS,state.custom).n+"'이야.\n1) 추천 산지와 공장 유형\n2) 1688에서 쓸 검색 키워드와 공장 검증 방법\n3) 한국 수입 시 필요한 인증(KC 등)과 관세\n4) 샘플부터 입고까지 일정과 주의점\n을 표로 정리해 줘. 금액은 모두 원화로 알려 주고, 확실하지 않은 규제 정보는 확인 필요라고 표시해 줘.";
 }
 $("runBtn").addEventListener("click",function(){
-  state.name=$("pname").value.trim();state.nameZh=$("pnameZh").value.trim();state.moq=num($("moq").value);state.sell=num($("sell").value);
+  state.name=$("pname").value.trim();state.nameZh=$("pnameZh").value.trim();
+  state.unit=num($("unit").value);state.sell=num($("sell").value);state.qty=num($("qty").value);
   if(!state.name){$("pname").focus();toast("제품명을 입력해 주세요");return}
-  if(!state.moq){$("moq").focus();toast("목표 수량을 입력해 주세요");return}
-  save();renderResult();setTimeout(function(){$("result").scrollIntoView({behavior:"smooth"})},50);
+  if(!state.unit){$("unit").focus();toast("목표 매입 단가(원)를 입력해 주세요");return}
+  if(!state.qty){$("qty").focus();toast("첫 발주 수량을 입력해 주세요");return}
+  save();render();setTimeout(function(){$("result").scrollIntoView({behavior:"smooth"})},50);
 });
-$("copyInq").addEventListener("click",function(){copy($("inquiry").value)});
+$("copyZh").addEventListener("click",function(){copy(inquiryZh())});
 $("copyKo").addEventListener("click",function(){copy(inquiryKo())});
 $("copyResult").addEventListener("click",function(){copy(resultText())});
 $("copyAi").addEventListener("click",function(){copy(aiText())});
-$("printBtn").addEventListener("click",function(){window.print()});
+$("printBtn").addEventListener("click",function(){document.querySelectorAll("details.hub").forEach(function(d){d.open=true});window.print()});
 $("resetBtn").addEventListener("click",function(){$("result").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});$("pname").focus()});
-function renderLinks(){
-  $("nextLinks").innerHTML=LINKS.map(function(l){return '<a class="lk'+(l.hl?" hl":"")+'" href="'+l.u+'" target="_blank" rel="noopener"><b>'+l.t+'</b><span>'+l.d+'</span></a>'}).join("");
-  $("footLinks").innerHTML=LINKS.map(function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+'</a>'}).join("");
-}
-load();renderForm();renderLinks();
-if(state.calc){Object.keys(state.calc).forEach(function(k){var id="c"+k.charAt(0).toUpperCase()+k.slice(1);if($(id))$(id).value=state.calc[k]||""})}
-if(state.name&&state.moq)renderResult();
+$("nextLinks").innerHTML=LINKS.map(function(l){return '<a class="lk'+(l.hl?" hl":"")+'" href="'+l.u+'" target="_blank" rel="noopener"><b>'+l.t+'</b><span>'+l.d+'</span></a>'}).join("");
+$("footLinks").innerHTML=LINKS.map(function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+'</a>'}).join("");
+load();renderForm();
+if(state.name&&state.unit&&state.qty)render();
 })();
 </script>
 </body>

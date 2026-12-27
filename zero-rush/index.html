@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>제로투원 글로벌 러시 | Zero to One Company</title>
-<meta name="description" content="수출선을 몰고 전 세계 주문은 받고, 관세폭탄·짝퉁·인증지연은 피하세요! 0→1 부스터를 먹으면 제로투원이 지켜 드립니다. 45초 무료 아케이드 게임.">
+<meta name="description" content="0→1 제트기를 몰고 관세폭탄·짝퉁 바이러스·환율 태풍을 격파하세요! 스테이지마다 짝퉁 대마왕·규제 거인·관세 장벽 보스가 기다립니다. 무료 슈팅 게임.">
 <meta name="theme-color" content="#1a1446">
 <link rel="manifest" href="/zero-rush/manifest.json">
 <link rel="icon" href="/zero-rush/icon.svg" type="image/svg+xml">
@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta property="og:title" content="제로투원 글로벌 러시 | Zero to One Company">
-<meta property="og:description" content="45초 수출 아케이드 · 주문 캐치 · 리스크 회피 · 0→1 부스터">
+<meta property="og:description" content="수출 리스크 격파 슈팅 · 보스전 3단계 · 0→1 부스터">
 <meta property="og:url" content="https://karma7000.github.io/zero-rush/">
 <style>
-:root{--night:#1a1446;--violet:#6d28d9;--pink:#f472b6;--cyan:#22d3ee;--lime:#a3e635;--gold:#f59e0b;--ink:#1e1b3a;--mute:#6b6890;--line:#e5e2f5;--soft:#f5f3ff}
+:root{--night:#1a1446;--violet:#6d28d9;--pink:#f472b6;--cyan:#22d3ee;--gold:#f59e0b;--ink:#1e1b3a;--mute:#6b6890;--line:#e5e2f5;--soft:#f5f3ff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:var(--soft);color:var(--ink);line-height:1.55;word-break:keep-all;min-height:100vh}
@@ -28,13 +28,14 @@ button{font:inherit;cursor:pointer;border:0}
 .screen{animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .card{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 10px 30px rgba(26,20,70,.10);margin-top:12px}
-.hero{background:linear-gradient(160deg,#2e1b7a,var(--night));color:#fff;text-align:center;padding:28px 18px 24px;position:relative;overflow:hidden}
-.hero h1{font-size:30px;font-weight:900;letter-spacing:-.5px;line-height:1.2}
+.hero{background:linear-gradient(160deg,#2e1b7a,var(--night));color:#fff;text-align:center;padding:26px 18px 22px}
+.hero h1{font-size:30px;font-weight:900;line-height:1.2}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:14px;color:#d9d3ff;margin-top:8px}
-.ship-demo{font-size:44px;margin:14px 0 4px;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.bosses{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.bosses span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:800}
+.bosses i{font-style:normal;font-size:20px;display:block}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .lg{border-radius:12px;padding:10px 12px;font-size:13px;background:var(--soft)}
 .lg b{display:block;font-size:14px}
 .lg.good{background:#ecfdf5}.lg.bad{background:#fff1f2}.lg.boost{background:#fef3c7;grid-column:1/-1}
@@ -42,32 +43,37 @@ button{font:inherit;cursor:pointer;border:0}
 .btn:active{transform:scale(.98)}
 .btn.sub{background:#fff;color:var(--violet);border:2px solid var(--violet);box-shadow:none;font-size:15px;padding:12px}
 .hint{font-size:12.5px;color:var(--mute);text-align:center;margin-top:10px}
-/* game */
-.stage{position:relative;margin:10px auto 0;width:100%;max-width:max(260px,calc((100vh - 170px)*0.6667));max-width:max(260px,calc((100dvh - 170px)*0.6667));border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(26,20,70,.25);touch-action:none;user-select:none;-webkit-user-select:none}
+.stage{position:relative;margin:10px auto 0;width:100%;max-width:max(260px,calc((100vh - 110px)*0.6));max-width:max(260px,calc((100dvh - 110px)*0.6));border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(26,20,70,.3);touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 canvas{display:block;width:100%;height:auto;background:var(--night)}
-.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;color:#fff;font-weight:900;pointer-events:none;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.hud .sc{font-size:20px}
-.hud small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;color:#fff;font-weight:900;pointer-events:none;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hud .sc{font-size:19px}
+.hud small{display:block;font-size:11px;font-weight:700;opacity:.9}
 .hud .r{text-align:right}
-.pausebtn{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:16px;pointer-events:auto}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(26,20,70,.72);color:#fff;text-align:center;padding:20px}
-.overlay b{font-size:26px}
-.overlay p{font-size:14px;color:#ddd6fe;margin-top:6px}
-.overlay .btn{max-width:240px}
+.pausebtn{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:15px;pointer-events:auto}
 .tip{position:absolute;left:12px;right:12px;bottom:58px;background:rgba(245,158,11,.96);color:#1e1b3a;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:800;text-align:center;transform:translateY(20px);opacity:0;transition:.3s;pointer-events:none}
 .tip.on{opacity:1;transform:none}
-.ctrl{max-width:420px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.ctrl button{padding:16px;border-radius:14px;background:#fff;font-size:22px;font-weight:900;color:var(--violet);box-shadow:0 4px 12px rgba(26,20,70,.08);touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(26,20,70,.85);color:#fff;text-align:center;padding:20px}
+.overlay .big{font-size:56px}
+.overlay h3{font-size:22px;font-weight:900;margin-top:4px}
+.overlay p{font-size:14px;color:#ddd6fe;margin-top:8px;max-width:320px}
+.overlay .sol{margin-top:12px;background:rgba(245,158,11,.95);color:#1e1b3a;border-radius:14px;padding:12px;font-size:13.5px;font-weight:700;max-width:320px;text-align:left}
+.overlay .sol b{display:block;font-size:14px;margin-bottom:2px}
+.overlay .btn{max-width:260px}
 /* result */
 .res-top{text-align:center}
 .res-top .ttl{display:inline-block;background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:800}
-.res-top .big{font-size:40px;font-weight:900;margin-top:8px;letter-spacing:-1px}
-.res-top .big small{font-size:16px;color:var(--mute);font-weight:700}
+.res-top .big{font-size:38px;font-weight:900;margin-top:8px;letter-spacing:-1px}
+.res-top .big small{font-size:15px;color:var(--mute);font-weight:700}
 .res-top p{color:var(--mute);font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .st{background:var(--soft);border-radius:12px;padding:10px 6px;text-align:center}
 .st b{display:block;font-size:20px;font-weight:900;color:var(--violet)}
 .st span{font-size:11.5px;color:var(--mute)}
+.bossrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bs{border:2px dashed var(--line);border-radius:12px;padding:8px;text-align:center;font-size:12px;font-weight:800;color:var(--mute)}
+.bs i{font-style:normal;font-size:26px;display:block;filter:grayscale(1);opacity:.4}
+.bs.on{border-color:var(--gold);background:#fffbeb;color:#b45309}
+.bs.on i{filter:none;opacity:1}
 .card h3{font-size:16px;margin-bottom:10px}
 .svc{display:grid;gap:8px}
 .sv{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
@@ -90,61 +96,57 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
 footer nav a{color:#fff;text-decoration:none;font-weight:700}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:380px){.links{grid-template-columns:1fr}.legend{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.screen,.ship-demo{animation:none!important}}
+@media(max-width:380px){.links,.legend{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><img src="/zero-rush/icon.svg" alt="">Zero to One · 글로벌 러시<span class="best" id="bestBadge">최고 $0</span></div>
 
-  <!-- START -->
   <section class="screen" id="sStart">
     <div class="card hero">
       <h1>제로투원<br><em>글로벌 러시</em></h1>
-      <p>수출선을 좌우로 몰아 전 세계 주문을 받으세요.<br>리스크는 피하고, 0→1 부스터를 먹으면 제로투원이 지켜 드립니다!</p>
-      <div class="ship-demo" aria-hidden="true">🚢</div>
-      <p style="font-size:12.5px">45초 · 하트 3개 · 시장 4단계(한국→중국→동남아→글로벌)</p>
+      <p>0→1 제트기를 몰고 수출길을 막는 리스크 몬스터를 격파하세요!<br>스테이지 끝에는 거대 보스가 기다립니다.</p>
+      <div class="bosses"><span><i>👾</i>짝퉁 대마왕</span><span><i>🗿</i>규제 거인</span><span><i>🧱</i>관세 장벽</span></div>
     </div>
     <div class="card">
-      <h3>🎯 이렇게 플레이해요</h3>
+      <h3 style="font-size:16px">🎯 이렇게 플레이해요</h3>
       <div class="legend">
-        <div class="lg good"><b>📦 주문 +100</b>연속으로 받으면 콤보 배수 UP</div>
-        <div class="lg good"><b>💎 대박 바이어 +500</b>드물게 등장, 놓치지 마세요</div>
-        <div class="lg bad"><b>💣 관세폭탄 · 🚫 짝퉁</b>부딪히면 하트 −1</div>
-        <div class="lg bad"><b>⏳ 인증지연 · 🌀 환율쇼크</b>배가 느려지고 콤보 초기화</div>
-        <div class="lg boost"><b>⭐ 0→1 부스터</b>5초 무적 실드 + 점수 2배 + 제로투원 실전 팁 공개! 팁을 모두 모아 보세요.</div>
+        <div class="lg bad"><b>💣 관세폭탄 · 📉 매출 하락</b>한 방이면 격파</div>
+        <div class="lg bad"><b>🦠 짝퉁 · 🌀 환율 태풍</b>튼튼하고 총알도 쏴요</div>
+        <div class="lg good"><b>💰 수출 대금</b>격파하면 떨어져요</div>
+        <div class="lg good"><b>🛡 실드 · ❤️ 하트</b>피격을 막아 줘요</div>
+        <div class="lg boost"><b>⭐ 0→1 부스터</b>무기 레벨 UP(최대 4단계) + 점수 2배 + 제로투원 실전 팁 공개! 피격되면 무기가 1단계 내려가요.</div>
       </div>
-      <button class="btn" id="btnStart">🚀 출항하기</button>
-      <p class="hint">PC: ← → 키 또는 마우스 · 모바일: 화면을 좌우로 드래그</p>
+      <button class="btn" id="btnStart">🚀 이륙하기</button>
+      <p class="hint">모바일: 화면을 누른 채 움직이기 · PC: 마우스 또는 방향키(자동 발사)</p>
     </div>
   </section>
 
-  <!-- GAME -->
   <section class="screen hidden" id="sGame">
     <div class="stage" id="stage">
-      <canvas id="cv" width="360" height="540" aria-label="게임 화면"></canvas>
+      <canvas id="cv" width="360" height="600" aria-label="슈팅 게임 화면"></canvas>
       <div class="hud">
-        <div><span class="sc" id="hScore">$0</span><small id="hCombo">콤보 x1</small></div>
-        <div class="r"><span id="hLives">❤️❤️❤️</span><small id="hTime">45초 · 한국</small></div>
+        <div><span class="sc" id="hScore">$0</span><small id="hWeap">무기 Lv.1</small></div>
+        <div class="r"><span id="hLives">❤️❤️❤️</span><small id="hStage">STAGE 1 · 중국</small></div>
       </div>
       <button class="pausebtn" id="btnPause" aria-label="일시정지">⏸</button>
       <div class="tip" id="tip"></div>
-      <div class="overlay hidden" id="ovl"><b id="ovlT">일시정지</b><p id="ovlP">준비되면 계속하세요</p><button class="btn" id="btnResume">계속하기</button></div>
+      <div class="overlay hidden" id="ovl"></div>
     </div>
-    <div class="ctrl"><button id="bL" aria-label="왼쪽">◀</button><button id="bR" aria-label="오른쪽">▶</button></div>
   </section>
 
-  <!-- RESULT -->
   <section class="screen hidden" id="sResult">
     <div class="card res-top">
       <span class="ttl" id="rTitle">-</span>
       <div class="big" id="rScore">$0<small> 수출액</small></div>
       <p id="rMsg">-</p>
+      <div class="bossrow" id="rBoss"></div>
       <div class="stats">
-        <div class="st"><b id="rOrders">0</b><span>받은 주문</span></div>
-        <div class="st"><b id="rCombo">0</b><span>최대 콤보</span></div>
-        <div class="st"><b id="rStage">-</b><span>도달 시장</span></div>
+        <div class="st"><b id="rKills">0</b><span>격파한 리스크</span></div>
+        <div class="st"><b id="rWeap">1</b><span>최고 무기 Lv</span></div>
+        <div class="st"><b id="rTips">0/6</b><span>모은 팁</span></div>
       </div>
       <p class="hint" id="rBest"></p>
       <div class="row2">
@@ -176,213 +178,268 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
 <script>
 (function(){
 "use strict";
-var KEY="z21-zero-rush-v1";
+var KEY="z21-zero-rush-v2";
 var LINKS=[
   {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
-  {t:"해외진출 무료 진단",d:"내 제품 준비도·추천국",u:"https://karma7000.github.io/export-diagnosis/",hl:1},
-  {t:"중국 소싱 무료 진단",d:"산지·원가·검수·문의문",u:"https://karma7000.github.io/china-sourcing/"},
-  {t:"해외진출 탐험 게임",d:"5개 미션 퀘스트",u:"https://karma7000.github.io/export-game/"},
+  {t:"해외진출 무료 진단",d:"내 제품 추천국·인증·로드맵",u:"https://karma7000.github.io/export-diagnosis/",hl:1},
+  {t:"중국 소싱 무료 진단",d:"산지·공장·문의문",u:"https://karma7000.github.io/china-sourcing/"},
+  {t:"해외진출 탐험 레이싱",d:"5개국 로드 레이싱",u:"https://karma7000.github.io/export-game/"},
   {t:"AI 해외진출 심층 리포트",d:"AI가 쓰는 맞춤 리포트",u:"https://zero-to-one-ai-report.vercel.app"},
   {t:"AI 중국 소싱 리포트",d:"AI 소싱 전략 리포트",u:"https://ai-china-sourcing-diagnosis.vercel.app"},
   {t:"컨설팅·문의",d:"대표가 직접 상담",u:"https://karma7000.github.io/contact.html",hl:1}
 ];
-// 0→1 부스터 팁 = 제로투원 서비스 홍보
 var TIPS=[
   {e:"🗺️",t:"9개국 시장조사",d:"중화권·동남아 9개국 중 내 제품이 팔릴 시장부터 골라 드려요.",k:"시장 선택"},
   {e:"🛒",t:"쇼피·라자다 입점·운영",d:"스토어 구축, 상품 등록, 광고·프로모션까지 대행합니다.",k:"판로"},
   {e:"🛡️",t:"인증·상표 리스크 점검",d:"짝퉁·상표 선점, 인증 지연을 출항 전에 체크해요.",k:"짝퉁·인증 대비"},
   {e:"🏭",t:"중국 소싱·공장 검증",d:"산지 추천, 공장 실사·검품으로 불량 리스크를 줄여요.",k:"소싱"},
-  {e:"🤝",t:"바이어·유통채널 발굴",d:"현지 바이어와 유통 파트너를 연결해 드립니다.",k:"대박 바이어"},
+  {e:"🤝",t:"바이어·유통채널 발굴",d:"현지 바이어와 유통 파트너를 연결해 드립니다.",k:"바이어"},
   {e:"💱",t:"가격·마진 설계",d:"관세·수수료·환율까지 넣은 수출 가격표를 만들어요.",k:"관세·환율 대비"}
 ];
 var STAGES=[
-  {n:"한국",s:0,bg1:"#1a1446",bg2:"#3b2a8f",sea:"#2b3f9e"},
-  {n:"중국",s:2500,bg1:"#3b0d1f",bg2:"#8f1d3a",sea:"#7a2335"},
-  {n:"동남아",s:6000,bg1:"#053b3a",bg2:"#0e7f6e",sea:"#0b6b74"},
-  {n:"글로벌",s:11000,bg1:"#0b1d3a",bg2:"#1e4f8f",sea:"#174a8a"}
+ {n:"중국",c1:"#2a0f3d",c2:"#5b1133",dur:32,boss:{e:"👾",n:"짝퉁 대마왕",hp:70,sol:"실전에선: 진출 전에 중국 상표를 먼저 출원하고, 플랫폼 지재권 신고로 짝퉁을 막습니다.",svc:"인증·상표 리스크 점검"}},
+ {n:"동남아",c1:"#06302f",c2:"#0f5f4a",dur:34,boss:{e:"🗿",n:"규제 거인",hp:105,sol:"실전에선: 나라별 화장품·식품 신고, 할랄 인증, 현지 수입자 구조를 미리 설계합니다.",svc:"9개국 시장조사"}},
+ {n:"글로벌",c1:"#0b1d3a",c2:"#1b3f7a",dur:36,boss:{e:"🧱",n:"관세 장벽",hp:145,sol:"실전에선: HS코드 확인과 FTA 원산지증명으로 관세를 줄이고, 관세까지 넣은 가격표를 만듭니다.",svc:"가격·마진 설계"}}
 ];
-var TYPES={
-  order:{e:"📦",w:46,v:100},
-  vip:{e:"💎",w:5,v:500},
-  bomb:{e:"💣",w:13,hurt:1,lbl:"관세폭탄!"},
-  fake:{e:"🚫",w:9,hurt:1,lbl:"짝퉁 적발!"},
-  delay:{e:"⏳",w:10,slow:1,lbl:"인증지연…"},
-  fx:{e:"🌀",w:8,slow:1,lbl:"환율쇼크!"},
-  boost:{e:"⭐",w:4,boost:1}
+var EN={
+ bomb:{e:"💣",hp:1,sc:100,r:16},
+ drop:{e:"📉",hp:1,sc:120,r:16},
+ fake:{e:"🦠",hp:3,sc:180,r:18},
+ fx:{e:"🌀",hp:4,sc:250,r:19}
 };
-var W=360,H=540,DUR=45;
+var W=360,H=600;
 var $=function(id){return document.getElementById(id)};
 var cv=$("cv"),ctx=cv.getContext("2d");
-var st={},keys={l:0,r:0},raf=0,last=0,paused=false,running=false;
-var saved=load();
-
+var g=null,raf=0,last=0,keys={},saved=load();
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{best:0,tips:[]}}catch(e){return {best:0,tips:[]}}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
 function fmt(n){return "$"+Math.round(n).toLocaleString("en-US")}
 function show(id){["sStart","sGame","sResult"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo(0,0)}
-function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("on")},1800)}
-function stageOf(score){var i=0;for(var k=0;k<STAGES.length;k++)if(score>=STAGES[k].s)i=k;return i}
-
-function setupCanvas(){
-  var dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-function reset(){
-  st={score:0,lives:3,combo:1,maxCombo:1,orders:0,t:DUR,x:W/2,vx:0,items:[],spawn:0.6,shield:0,slow:0,pops:[],stage:0,stageFlash:0,tipsGot:[],stars:[],hit:0};
-  for(var i=0;i<40;i++)st.stars.push({x:Math.random()*W,y:Math.random()*H*0.7,r:Math.random()*1.6+.3,s:Math.random()*20+8});
-}
-function pickType(){
-  var tot=0,k;for(k in TYPES)tot+=TYPES[k].w;
-  var r=Math.random()*tot;for(k in TYPES){r-=TYPES[k].w;if(r<=0)return k}return "order";
-}
-function spawn(){
-  var k=pickType(),lvl=st.stage;
-  var sp=110+lvl*35+(DUR-st.t)*1.6+Math.random()*40;
-  if(k==="vip"||k==="boost")sp*=0.85;
-  st.items.push({k:k,x:24+Math.random()*(W-48),y:-24,vy:sp,wob:Math.random()*6.28,r:18});
-}
-function pop(x,y,txt,col){st.pops.push({x:x,y:y,txt:txt,col:col,life:1})}
-function showTip(tp){
-  var el=$("tip");el.innerHTML=tp.e+" 제로투원 · "+tp.t+"<br><span style='font-weight:600'>"+tp.d+"</span>";
-  el.classList.add("on");clearTimeout(showTip._t);showTip._t=setTimeout(function(){el.classList.remove("on")},2600);
-}
-function collide(it){
-  var T=TYPES[it.k],shipY=H-70;
-  if(T.v){
-    var mul=st.shield>0?2:1;
-    var gain=T.v*st.combo*mul;st.score+=gain;st.orders++;
-    st.combo=Math.min(st.combo+(it.k==="vip"?2:1),10);st.maxCombo=Math.max(st.maxCombo,st.combo);
-    pop(it.x,shipY-20,"+"+fmt(gain),it.k==="vip"?"#67e8f9":"#a3e635");
-    if(it.k==="vip")buzz(30);
-  }else if(T.boost){
-    st.shield=5;var pool=TIPS.filter(function(t){return st.tipsGot.indexOf(t.t)<0});
-    var tp=(pool.length?pool:TIPS)[Math.floor(Math.random()*(pool.length||TIPS.length))];
-    if(st.tipsGot.indexOf(tp.t)<0)st.tipsGot.push(tp.t);
-    pop(it.x,shipY-20,"0→1 부스터!","#fde68a");showTip(tp);buzz(40);
-  }else{
-    if(st.shield>0){pop(it.x,shipY-20,"제로투원 방어!","#fde68a");return}
-    st.combo=1;st.hit=0.4;buzz(80);
-    if(T.hurt){st.lives--;pop(it.x,shipY-20,T.lbl+" ♥−1","#fb7185")}
-    else{st.slow=2.2;pop(it.x,shipY-20,T.lbl,"#fda4af")}
-  }
-}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},1800)}
 function buzz(ms){try{if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+function setup(){var d=Math.min(window.devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+function rnd(a,b){return a+Math.random()*(b-a)}
 
-function update(dt){
-  st.t-=dt;
-  var ns=stageOf(st.score);if(ns>st.stage){st.stage=ns;st.stageFlash=1.8;toast("🌏 "+STAGES[ns].n+" 시장 진출!")}
-  var speed=(st.slow>0?170:330);
-  var dir=keys.r-keys.l;
-  if(st.target!=null&&!dir){var d=st.target-st.x;st.x+=Math.max(-speed*dt*1.6,Math.min(speed*dt*1.6,d))}
-  else st.x+=dir*speed*dt;
-  st.x=Math.max(30,Math.min(W-30,st.x));
-  st.spawn-=dt;
-  if(st.spawn<=0){spawn();st.spawn=Math.max(0.28,0.75-st.stage*0.1-(DUR-st.t)*0.004)}
-  var shipY=H-70;
-  for(var i=st.items.length-1;i>=0;i--){
-    var it=st.items[i];it.y+=it.vy*dt;it.wob+=dt*3;
-    var hb=TYPES[it.k].hurt||TYPES[it.k].slow?28:40;if(Math.abs(it.y-shipY)<24&&Math.abs(it.x-st.x)<hb){collide(it);st.items.splice(i,1);continue}
-    if(it.y>H+30){if(TYPES[it.k].v&&it.k==="order"&&st.combo>1){st.combo=Math.max(1,st.combo-1)}st.items.splice(i,1)}
+function newGame(){
+  g={stage:0,t:0,x:W/2,y:H-90,tx:null,ty:null,lives:3,inv:0,shield:0,boost:0,weap:1,maxWeap:1,fire:0,score:0,kills:0,
+     bul:[],eb:[],en:[],items:[],parts:[],pops:[],stars:[],spawn:1,boss:null,bossDown:[],tipsGot:[],state:"run",paused:false,shake:0};
+  for(var i=0;i<60;i++)g.stars.push({x:Math.random()*W,y:Math.random()*H,z:rnd(.3,1)});
+}
+function spawnEnemy(){
+  var s=g.stage,r=Math.random(),k=r<0.34?"bomb":r<0.56?"drop":r<0.8+(s*0.04)?"fake":"fx";
+  var T=EN[k],e={k:k,x:rnd(28,W-28),y:-24,hp:T.hp+(k==="fake"||k==="fx"?s:0),t:rnd(0,6),cd:rnd(1,2.2)};
+  if(k==="bomb"){e.vx=0;e.vy=rnd(110,150)+s*20}
+  if(k==="drop"){e.vx=0;e.vy=rnd(220,280)+s*25}
+  if(k==="fake"){e.vy=rnd(90,120)+s*12;e.amp=rnd(50,90);e.x0=e.x}
+  if(k==="fx"){e.vy=rnd(60,80);e.amp=rnd(40,70);e.x0=e.x}
+  g.en.push(e);
+}
+function spawnWave(){
+  var n=Math.random()<0.3+g.stage*0.1?3:1;
+  if(n===3&&Math.random()<0.5){var k=Math.random()<.5?"bomb":"drop",bx=rnd(70,W-70);for(var i=-1;i<=1;i++){var T=EN[k];g.en.push({k:k,x:bx+i*44,y:-24-Math.abs(i)*30,hp:T.hp,vx:0,vy:k==="bomb"?140+g.stage*20:230+g.stage*20,t:0,cd:9})}}
+  else for(var j=0;j<n;j++)spawnEnemy();
+}
+function shoot(){
+  var L=g.weap,sp=-640;
+  var pat=L===1?[0]:L===2?[-8,8]:L===3?[-12,0,12]:[-18,-8,0,8,18];
+  pat.forEach(function(o){var ang=L>=3?o*0.012:0;g.bul.push({x:g.x+o,y:g.y-24,vx:Math.sin(ang)*640,vy:sp,d:1})});
+}
+function enemyShoot(x,y,aim,speed){
+  if(aim){var dx=g.x-x,dy=g.y-y,l=Math.hypot(dx,dy)||1;g.eb.push({x:x,y:y,vx:dx/l*speed,vy:dy/l*speed})}
+  else g.eb.push({x:x,y:y,vx:0,vy:speed});
+}
+function burst(x,y,col,n){for(var i=0;i<n;i++){var a=rnd(0,6.28),v=rnd(60,220);g.parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(.4,.8),c:col})}}
+function pop(x,y,t,c){g.pops.push({x:x,y:y,t:t,c:c,l:1})}
+function drop(x,y){
+  var r=Math.random();
+  if(r<0.09)g.items.push({k:"star",x:x,y:y});
+  else if(r<0.14)g.items.push({k:"shield",x:x,y:y});
+  else if(r<0.17&&g.lives<3)g.items.push({k:"heart",x:x,y:y});
+  else if(r<0.6)g.items.push({k:"coin",x:x,y:y});
+}
+function getItem(it){
+  if(it.k==="coin"){var v=50*(g.boost>0?2:1);g.score+=v;pop(it.x,it.y,"+"+fmt(v),"#a3e635")}
+  else if(it.k==="shield"){g.shield=6;pop(it.x,it.y,"🛡 실드!","#67e8f9")}
+  else if(it.k==="heart"){g.lives=Math.min(3,g.lives+1);pop(it.x,it.y,"❤️ +1","#fda4af")}
+  else if(it.k==="star"){
+    g.weap=Math.min(4,g.weap+1);g.maxWeap=Math.max(g.maxWeap,g.weap);g.boost=6;
+    var pool=TIPS.filter(function(t){return g.tipsGot.indexOf(t.t)<0}),tp=pool.length?pool[Math.floor(Math.random()*pool.length)]:TIPS[Math.floor(Math.random()*TIPS.length)];
+    if(g.tipsGot.indexOf(tp.t)<0)g.tipsGot.push(tp.t);
+    showTip(tp);pop(it.x,it.y,"0→1 부스터! Lv."+g.weap,"#fde68a");buzz(40);
   }
-  st.pops.forEach(function(p){p.y-=40*dt;p.life-=dt*1.1});st.pops=st.pops.filter(function(p){return p.life>0});
-  if(st.shield>0)st.shield-=dt;if(st.slow>0)st.slow-=dt;if(st.stageFlash>0)st.stageFlash-=dt;if(st.hit>0)st.hit-=dt;
-  st.stars.forEach(function(s){s.y+=s.s*dt;if(s.y>H*0.7){s.y=0;s.x=Math.random()*W}});
-  if(st.lives<=0||st.t<=0)end();
+}
+function showTip(tp){var el=$("tip");el.innerHTML=tp.e+" 제로투원 · "+tp.t+"<br><span style='font-weight:600'>"+tp.d+"</span>";el.classList.add("on");clearTimeout(showTip.t);showTip.t=setTimeout(function(){el.classList.remove("on")},2800)}
+function hurt(){
+  if(g.inv>0)return;
+  if(g.shield>0){g.shield=0;g.inv=1;pop(g.x,g.y-30,"실드가 막았다!","#67e8f9");return}
+  g.lives--;g.inv=2;g.weap=Math.max(1,g.weap-1);g.shake=0.4;buzz(100);burst(g.x,g.y,"#fb7185",18);
+  pop(g.x,g.y-30,"피격! 무기 Lv."+g.weap,"#fb7185");
+  if(g.lives<=0)end(false);
+}
+function startBoss(){
+  var B=STAGES[g.stage].boss;
+  g.boss={e:B.e,n:B.n,hp:B.hp,max:B.hp,x:W/2,y:-70,ty:110,t:0,cd:1.6,cd2:1};
+  toast("⚠️ 보스 등장: "+B.n);buzz(60);
+}
+function bossDown(){
+  var B=STAGES[g.stage].boss,bx=g.boss.x,by=g.boss.y;
+  burst(bx,by,"#fde047",60);burst(bx,by,"#f472b6",40);
+  g.score+=3000*(g.stage+1);g.bossDown[g.stage]=true;g.boss=null;g.eb=[];g.state="clear";
+  var tp=TIPS.filter(function(t){return t.t===B.svc})[0];if(tp&&g.tipsGot.indexOf(tp.t)<0)g.tipsGot.push(tp.t);
+  setTimeout(function(){
+    if(!g||g.state!=="clear")return;
+    var lastStage=g.stage===STAGES.length-1;
+    ovl('<div class="big">'+B.e+'💥</div><h3>'+B.n+' 격파!</h3><p>+'+fmt(3000*(g.stage+1))+' 보너스</p><div class="sol"><b>⭐ 제로투원 솔루션</b>'+B.sol+'</div><button class="btn" id="btnNext">'+(lastStage?"🏆 결과 보기":"✈️ 다음 스테이지: "+STAGES[g.stage+1].n)+'</button>');
+  },700);
+}
+function update(dt){
+  var S=STAGES[g.stage];g.t+=dt;
+  // move
+  var sp=300;
+  if(keys.l)g.x-=sp*dt;if(keys.r)g.x+=sp*dt;if(keys.u)g.y-=sp*dt;if(keys.d)g.y+=sp*dt;
+  if(g.tx!==null){g.x+=(g.tx-g.x)*Math.min(1,dt*14);g.y+=(g.ty-g.y)*Math.min(1,dt*14)}
+  g.x=Math.max(20,Math.min(W-20,g.x));g.y=Math.max(140,Math.min(H-30,g.y));
+  g.fire-=dt;if(g.fire<=0){shoot();g.fire=g.weap>=4?0.13:0.16}
+  ["inv","shield","boost","shake"].forEach(function(k){if(g[k]>0)g[k]-=dt});
+  // spawn
+  if(!g.boss&&g.state==="run"){
+    if(g.t<S.dur){g.spawn-=dt;if(g.spawn<=0){spawnWave();g.spawn=Math.max(0.45,1.05-g.stage*0.15-g.t*0.008)}}
+    else if(!g.en.length)startBoss();
+  }
+  // bullets
+  g.bul.forEach(function(b){b.x+=b.vx*dt;b.y+=b.vy*dt});g.bul=g.bul.filter(function(b){return b.y>-20&&b.x>-20&&b.x<W+20&&!b.dead});
+  g.eb.forEach(function(b){b.x+=b.vx*dt;b.y+=b.vy*dt;if(Math.hypot(b.x-g.x,b.y-g.y)<12){b.dead=true;hurt()}});
+  g.eb=g.eb.filter(function(b){return !b.dead&&b.y<H+20&&b.y>-30&&b.x>-20&&b.x<W+20});
+  // enemies
+  for(var i=g.en.length-1;i>=0;i--){
+    var e=g.en[i],T=EN[e.k];e.t+=dt;
+    e.y+=e.vy*dt;
+    if(e.k==="fake")e.x=e.x0+Math.sin(e.t*2.4)*e.amp;
+    if(e.k==="fx"){e.x=e.x0+Math.sin(e.t*1.4)*e.amp;e.cd-=dt;if(e.cd<=0&&e.y>20&&e.y<H*0.6){enemyShoot(e.x,e.y+12,true,190+g.stage*25);e.cd=rnd(1.4,2.2)}}
+    if(e.k==="fake"&&g.stage>0){e.cd-=dt;if(e.cd<=0&&e.y>20&&e.y<H*0.5){enemyShoot(e.x,e.y+12,false,200);e.cd=rnd(1.8,2.6)}}
+    e.x=Math.max(16,Math.min(W-16,e.x));
+    for(var j=0;j<g.bul.length;j++){var b=g.bul[j];if(!b.dead&&Math.abs(b.x-e.x)<T.r&&Math.abs(b.y-e.y)<T.r+4){b.dead=true;e.hp-=b.d;e.flash=0.08;if(e.hp<=0)break}}
+    if(e.hp<=0){var v=T.sc*(g.boost>0?2:1);g.score+=v;g.kills++;burst(e.x,e.y,e.k==="fx"?"#22d3ee":e.k==="fake"?"#a3e635":"#fb923c",14);pop(e.x,e.y,"+"+fmt(v),"#fde68a");drop(e.x,e.y);g.en.splice(i,1);continue}
+    if(Math.hypot(e.x-g.x,e.y-g.y)<T.r+12){burst(e.x,e.y,"#fb923c",10);g.en.splice(i,1);hurt();continue}
+    if(e.y>H+30)g.en.splice(i,1);
+    if(e.flash>0)e.flash-=dt;
+  }
+  // boss
+  var B=g.boss;
+  if(B){
+    B.t+=dt;if(B.y<B.ty)B.y+=60*dt;
+    B.x=W/2+Math.sin(B.t*(0.7+g.stage*0.15))*(110);
+    if(B.y>=B.ty-1){
+      B.cd-=dt;B.cd2-=dt;
+      if(B.cd<=0){var n=10+g.stage*4;for(var a=0;a<n;a++){var ang=a/n*6.283+B.t;g.eb.push({x:B.x,y:B.y,vx:Math.cos(ang)*150,vy:Math.sin(ang)*150+40})}B.cd=Math.max(1.1,1.9-g.stage*0.25)}
+      if(B.cd2<=0){for(var q=-1;q<=1;q++){var dx=g.x-B.x,dy=g.y-B.y,l=Math.hypot(dx,dy)||1,an=Math.atan2(dy,dx)+q*0.18;g.eb.push({x:B.x,y:B.y+20,vx:Math.cos(an)*230,vy:Math.sin(an)*230})}B.cd2=Math.max(0.7,1.2-g.stage*0.15)}
+    }
+    for(var k=0;k<g.bul.length;k++){var bb=g.bul[k];if(!bb.dead&&Math.abs(bb.x-B.x)<46&&Math.abs(bb.y-B.y)<40){bb.dead=true;B.hp-=bb.d;B.flash=0.06;g.score+=10;if(Math.random()<0.15)burst(bb.x,bb.y,"#fde68a",3)}}
+    if(B.flash>0)B.flash-=dt;
+    if(Math.hypot(B.x-g.x,B.y-g.y)<50)hurt();
+    if(B.hp<=0&&g.state==="run")bossDown();
+  }
+  // items
+  g.items.forEach(function(it){it.y+=110*dt;var dx=g.x-it.x,dy=g.y-it.y,dd=Math.hypot(dx,dy);if(dd<90){it.x+=dx/dd*200*dt;it.y+=dy/dd*200*dt}if(dd<24){it.dead=true;getItem(it)}});
+  g.items=g.items.filter(function(it){return !it.dead&&it.y<H+20});
+  g.parts.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt});g.parts=g.parts.filter(function(p){return p.l>0});
+  g.pops.forEach(function(p){p.y-=40*dt;p.l-=dt*1.1});g.pops=g.pops.filter(function(p){return p.l>0});
+  g.stars.forEach(function(s){s.y+=(40+s.z*120)*dt;if(s.y>H){s.y=0;s.x=Math.random()*W}});
+}
+function drawJet(x,y){
+  if(g.inv>0&&Math.floor(g.inv*14)%2===0)ctx.globalAlpha=0.4;
+  ctx.fillStyle="rgba(251,146,60,.9)";ctx.beginPath();ctx.moveTo(x-6,y+18);ctx.lineTo(x+6,y+18);ctx.lineTo(x,y+30+Math.random()*12);ctx.fill();
+  ctx.fillStyle="#e0e7ff";ctx.beginPath();ctx.moveTo(x,y-26);ctx.lineTo(x+9,y-4);ctx.lineTo(x+26,y+8);ctx.lineTo(x+26,y+14);ctx.lineTo(x+8,y+10);ctx.lineTo(x+7,y+20);ctx.lineTo(x-7,y+20);ctx.lineTo(x-8,y+10);ctx.lineTo(x-26,y+14);ctx.lineTo(x-26,y+8);ctx.lineTo(x-9,y-4);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#6d28d9";ctx.beginPath();ctx.moveTo(x,y-18);ctx.lineTo(x+5,y-4);ctx.lineTo(x-5,y-4);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#f472b6";ctx.fillRect(x-24,y+8,8,4);ctx.fillRect(x+16,y+8,8,4);
+  ctx.fillStyle="#1e1b3a";ctx.font="900 8px sans-serif";ctx.textAlign="center";ctx.fillText("0→1",x,y+8);
+  ctx.globalAlpha=1;
+  if(g.shield>0){ctx.strokeStyle="rgba(103,232,249,"+(0.5+Math.sin(performance.now()/90)*0.3)+")";ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,34,0,6.28);ctx.stroke()}
 }
 function draw(){
-  var S=STAGES[st.stage];
-  var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,S.bg1);g.addColorStop(1,S.bg2);
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="rgba(255,255,255,.7)";st.stars.forEach(function(s){ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill()});
-  // sea
-  var sy=H-48;ctx.fillStyle=S.sea;ctx.fillRect(0,sy,W,48);
-  ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=2;ctx.beginPath();
-  var ph=performance.now()/400;for(var x=0;x<=W;x+=8){ctx.lineTo(x,sy+Math.sin(x/22+ph)*3)}ctx.stroke();
-  // stage label
-  if(st.stageFlash>0){ctx.globalAlpha=Math.min(1,st.stageFlash);ctx.fillStyle="#fff";ctx.font="900 26px sans-serif";ctx.textAlign="center";ctx.fillText(S.n+" 시장 진출!",W/2,H/2-40);ctx.globalAlpha=1}
-  // items
+  var S=STAGES[g.stage];
+  ctx.save();if(g.shake>0)ctx.translate((Math.random()-.5)*8,(Math.random()-.5)*8);
+  var gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,S.c1);gr.addColorStop(1,S.c2);ctx.fillStyle=gr;ctx.fillRect(-10,-10,W+20,H+20);
+  g.stars.forEach(function(s){ctx.fillStyle="rgba(255,255,255,"+(0.3+s.z*0.6)+")";ctx.fillRect(s.x,s.y,s.z*2,s.z*2+(s.z>0.8?4:0))});
   ctx.textAlign="center";ctx.textBaseline="middle";
-  st.items.forEach(function(it){
-    var T=TYPES[it.k];
-    if(T.boost){ctx.fillStyle="rgba(253,230,138,.25)";ctx.beginPath();ctx.arc(it.x,it.y,24+Math.sin(it.wob*2)*3,0,6.28);ctx.fill()}
-    ctx.font="30px sans-serif";ctx.fillText(T.e,it.x+Math.sin(it.wob)*3,it.y);
-    if(T.boost){ctx.font="900 10px sans-serif";ctx.fillStyle="#fde68a";ctx.fillText("0→1",it.x,it.y+22)}
-  });
-  // ship
-  var shipY=H-70,x=st.x;
-  if(st.shield>0){ctx.strokeStyle="rgba(253,230,138,"+(0.5+Math.sin(performance.now()/90)*0.3)+")";ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,shipY,44,0,6.28);ctx.stroke()}
-  ctx.save();if(st.hit>0)ctx.translate(Math.sin(st.hit*60)*4,0);
-  ctx.fillStyle="#f59e0b";ctx.beginPath();ctx.moveTo(x-40,shipY+4);ctx.lineTo(x+40,shipY+4);ctx.lineTo(x+30,shipY+22);ctx.lineTo(x-30,shipY+22);ctx.closePath();ctx.fill();
-  var cols=["#22d3ee","#f472b6","#a3e635"];for(var c=0;c<3;c++){ctx.fillStyle=cols[c];ctx.fillRect(x-33+c*23,shipY-14,20,17)}
-  ctx.fillStyle="#fff";ctx.font="900 11px sans-serif";ctx.fillText("0→1",x,shipY+13);
+  g.items.forEach(function(it){var e=it.k==="coin"?"💰":it.k==="star"?"⭐":it.k==="shield"?"🛡":"❤️";if(it.k==="star"){ctx.fillStyle="rgba(253,230,138,.3)";ctx.beginPath();ctx.arc(it.x,it.y,20+Math.sin(g.t*8)*3,0,6.28);ctx.fill()}ctx.font="24px sans-serif";ctx.fillText(e,it.x,it.y)});
+  g.en.forEach(function(e){var T=EN[e.k];ctx.font=(T.r*2)+"px sans-serif";if(e.flash>0){ctx.fillStyle="rgba(255,255,255,.8)";ctx.beginPath();ctx.arc(e.x,e.y,T.r,0,6.28);ctx.fill()}ctx.fillText(T.e,e.x,e.y)});
+  var B=g.boss;
+  if(B){
+    ctx.fillStyle="rgba(244,114,182,.18)";ctx.beginPath();ctx.arc(B.x,B.y,58+Math.sin(B.t*4)*4,0,6.28);ctx.fill();
+    ctx.font="84px sans-serif";if(B.flash>0)ctx.globalAlpha=0.6;ctx.fillText(B.e,B.x,B.y);ctx.globalAlpha=1;
+    ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(30,80,W-60,12);ctx.fillStyle="#f43f5e";ctx.fillRect(30,80,(W-60)*Math.max(0,B.hp/B.max),12);
+    ctx.fillStyle="#fff";ctx.font="900 12px sans-serif";ctx.fillText("BOSS · "+B.n,W/2,71);
+  }
+  g.bul.forEach(function(b){ctx.fillStyle=g.boost>0?"#fde047":"#67e8f9";ctx.fillRect(b.x-2,b.y-8,4,14)});
+  g.eb.forEach(function(b){ctx.fillStyle="#fb7185";ctx.beginPath();ctx.arc(b.x,b.y,5,0,6.28);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(b.x,b.y,2,0,6.28);ctx.fill()});
+  g.parts.forEach(function(p){ctx.globalAlpha=Math.max(0,p.l*1.5);ctx.fillStyle=p.c;ctx.fillRect(p.x-2,p.y-2,4,4)});ctx.globalAlpha=1;
+  drawJet(g.x,g.y);
+  g.pops.forEach(function(p){ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.font="900 14px sans-serif";ctx.fillText(p.t,p.x,p.y)});ctx.globalAlpha=1;
+  if(g.t<2.2&&!B){ctx.fillStyle="rgba(255,255,255,"+Math.min(1,2.2-g.t)+")";ctx.font="900 26px sans-serif";ctx.fillText("STAGE "+(g.stage+1)+" · "+S.n,W/2,H/2-30)}
+  if(!B&&g.state==="run"){ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(30,80,W-60,6);ctx.fillStyle="#a78bfa";ctx.fillRect(30,80,(W-60)*Math.min(1,g.t/S.dur),6)}
   ctx.restore();
-  // pops
-  st.pops.forEach(function(p){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.col;ctx.font="900 15px sans-serif";ctx.fillText(p.txt,p.x,p.y);ctx.globalAlpha=1});
-  if(st.slow>0){ctx.fillStyle="rgba(253,164,175,.18)";ctx.fillRect(0,0,W,H)}
-  // HUD
-  $("hScore").textContent=fmt(st.score);
-  $("hCombo").textContent="콤보 x"+st.combo+(st.shield>0?" · ⭐2배":"");
-  var lv="";for(var i=0;i<3;i++)lv+=i<st.lives?"❤️":"🤍";$("hLives").textContent=lv;
-  $("hTime").textContent=Math.max(0,Math.ceil(st.t))+"초 · "+S.n;
+  $("hScore").textContent=fmt(g.score);
+  $("hWeap").textContent="무기 Lv."+g.weap+(g.boost>0?" · ⭐2배":"")+(g.shield>0?" · 🛡":"");
+  var lv="";for(var i=0;i<3;i++)lv+=i<g.lives?"❤️":"🤍";$("hLives").textContent=lv;
+  $("hStage").textContent="STAGE "+(g.stage+1)+" · "+S.n;
 }
 function loop(ts){
-  if(!running)return;
+  if(!g||(g.state!=="run"&&g.state!=="clear"))return;
   var dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
-  if(!paused){update(dt);if(running)draw()}
+  if(!g.paused){update(dt);if(g&&(g.state==="run"||g.state==="clear"))draw()}
   raf=requestAnimationFrame(loop);
 }
-function start(){
-  setupCanvas();reset();show("sGame");paused=false;running=true;$("ovl").classList.add("hidden");
-  $("tip").classList.remove("on");last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+function ovl(h){var o=$("ovl");o.innerHTML=h;o.classList.remove("hidden")}
+function hideOvl(){$("ovl").classList.add("hidden")}
+$("ovl").addEventListener("click",function(e){
+  if(e.target.id==="btnNext"){
+    if(g.stage===STAGES.length-1){end(true);return}
+    g.stage++;g.t=0;g.en=[];g.eb=[];g.spawn=1.2;g.state="run";hideOvl();last=performance.now();
+  }else if(e.target.id==="btnResume")pause(false);
+});
+function pause(p){if(!g||g.state!=="run")return;g.paused=p;if(p)ovl('<h3>⏸ 일시정지</h3><p>준비되면 다시 이륙하세요</p><button class="btn" id="btnResume">계속하기</button>');else{hideOvl();last=performance.now()}}
+function title(win,s){
+  if(win&&s>=40000)return ["🏆 글로벌 수출 레전드","보스 3마리를 모두 격파! 이제 진짜 제품으로 도전할 차례예요."];
+  if(win)return ["🌏 글로벌 진출 에이스","모든 장벽을 넘었습니다. 점수 2배 부스터를 노리면 레전드!"];
+  var b=g.bossDown.filter(Boolean).length;
+  if(b>=2)return ["🌴 동남아 개척 파일럿","규제 거인까지 격파! 관세 장벽만 넘으면 됩니다."];
+  if(b>=1)return ["🐉 짝퉁 퇴치 파일럿","첫 보스 격파! 무기 레벨을 지키며 다음 스테이지로."];
+  return ["🚀 수습 파일럿","⭐ 부스터로 무기를 키우고 다시 도전해 보세요!"];
 }
-function pause(p){if(!running)return;paused=p;$("ovl").classList.toggle("hidden",!p);if(!p)last=performance.now()}
-function title(s){
-  if(s>=20000)return ["🏆 글로벌 수출 레전드","전 세계가 당신의 시장! 이제 진짜 제품으로 도전할 차례예요."];
-  if(s>=11000)return ["🌏 글로벌 진출 캡틴","4단계 글로벌 시장까지 도달! 실전 감각이 훌륭합니다."];
-  if(s>=6000)return ["🌴 동남아 마켓 개척자","동남아까지 진출 성공. 콤보를 이어 가면 글로벌이 보여요."];
-  if(s>=2500)return ["🐉 중화권 루키","첫 해외 시장 진출! 리스크만 조금 더 피하면 됩니다."];
-  return ["🚢 출항 준비생","0에서 1로 가는 첫걸음. 0→1 부스터를 노려 보세요!"];
+function end(win){
+  var s=Math.round(g.score),tt=title(win,s),best=s>saved.best;if(best)saved.best=s;
+  g.tipsGot.forEach(function(t){if(saved.tips.indexOf(t)<0)saved.tips.push(t)});save();
+  g.state="end";cancelAnimationFrame(raf);hideOvl();$("tip").classList.remove("on");
+  $("rTitle").textContent=tt[0];$("rScore").innerHTML=fmt(s)+"<small> 수출액</small>";
+  $("rMsg").textContent=(win?"3개 스테이지 완전 정복! ":"하트를 모두 잃었어요. ")+tt[1];
+  $("rBoss").innerHTML=STAGES.map(function(S,i){var on=!!g.bossDown[i];return '<div class="bs'+(on?" on":"")+'"><i>'+S.boss.e+'</i>'+S.boss.n+'<br><small>'+(on?"격파!":"미격파")+'</small></div>'}).join("");
+  $("rKills").textContent=g.kills;$("rWeap").textContent=g.maxWeap;$("rTips").textContent=saved.tips.length+"/"+TIPS.length;
+  $("rBest").textContent=(best?"🎉 최고 기록 갱신! ":"최고 기록 ")+fmt(saved.best);
+  $("svcList").innerHTML=TIPS.map(function(t){var got=saved.tips.indexOf(t.t)>=0;return '<div class="sv'+(got?" got":"")+'"><i>'+t.e+'</i><div><span class="tag">'+(got?"⭐ 획득한 팁 · ":"🔒 미획득 · ")+t.k+'</span><b>'+t.t+'</b>'+t.d+'</div></div>'}).join("")+'<a class="btn" style="margin-top:6px;text-align:center;text-decoration:none" href="https://karma7000.github.io/contact.html" target="_blank" rel="noopener">💬 제로투원에 무료 상담 받기</a>';
+  updBest();show("sResult");g.result={s:s,t:tt[0],win:win};
 }
-function end(){
-  running=false;cancelAnimationFrame(raf);
-  var s=Math.round(st.score),tt=title(s),isBest=s>saved.best;
-  if(isBest)saved.best=s;
-  st.tipsGot.forEach(function(t){if(saved.tips.indexOf(t)<0)saved.tips.push(t)});save();
-  $("rTitle").textContent=tt[0];$("rScore").innerHTML=fmt(s)+"<small> 수출액</small>";$("rMsg").textContent=(st.lives<=0?"하트를 모두 잃었어요. ":"45초 항해 완료! ")+tt[1];
-  $("rOrders").textContent=st.orders;$("rCombo").textContent="x"+st.maxCombo;$("rStage").textContent=STAGES[st.stage].n;
-  $("rBest").textContent=(isBest?"🎉 최고 기록 갱신! ":"최고 기록 ")+fmt(saved.best)+" · 모은 제로투원 팁 "+saved.tips.length+"/"+TIPS.length;
-  $("svcList").innerHTML=TIPS.map(function(t){var got=saved.tips.indexOf(t.t)>=0;
-    return '<div class="sv'+(got?" got":"")+'"><i>'+t.e+'</i><div><span class="tag">'+(got?"⭐ 획득한 팁 · ":"🔒 미획득 · ")+t.k+'</span><b>'+t.t+'</b>'+t.d+'</div></div>'}).join("");
-  updBest();show("sResult");st.result={s:s,t:tt[0]};
-}
-function updBest(){$("bestBadge").textContent="최고 "+fmt(saved.best)}
+function updBest(){$("bestBadge").textContent="최고 "+fmt(saved.best||0)}
+function start(){setup();newGame();hideOvl();show("sGame");last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function share(){
-  var r=st.result||{s:saved.best,t:""};
-  var txt="🚢 제로투원 글로벌 러시\n"+r.t+" · 수출액 "+fmt(r.s)+"\n관세폭탄 피하고 주문 받기, 당신도 도전해 보세요!\nhttps://karma7000.github.io/zero-rush/";
+  var r=g&&g.result||{s:saved.best,t:""};
+  var txt="✈️ 제로투원 글로벌 러시\n"+r.t+" · 수출액 "+fmt(r.s)+"\n짝퉁 대마왕·규제 거인·관세 장벽, 당신은 몇 마리 잡을 수 있나요?\nhttps://karma7000.github.io/zero-rush/";
   function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했습니다")}catch(e){toast("복사에 실패했습니다")}document.body.removeChild(ta)}
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){toast("복사했습니다")},fb);else fb();
 }
-
-// input
-document.addEventListener("keydown",function(e){
-  if(!running)return;
-  if(e.key==="ArrowLeft"||e.key==="a"){keys.l=1;st.target=null;e.preventDefault()}
-  if(e.key==="ArrowRight"||e.key==="d"){keys.r=1;st.target=null;e.preventDefault()}
-  if(e.key==="Escape"||e.key==="p")pause(!paused);
-});
-document.addEventListener("keyup",function(e){if(e.key==="ArrowLeft"||e.key==="a")keys.l=0;if(e.key==="ArrowRight"||e.key==="d")keys.r=0});
-function toX(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)/r.width*W}
-cv.addEventListener("pointerdown",function(e){if(!running||paused)return;st.target=toX(e);cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
-cv.addEventListener("pointermove",function(e){if(!running||paused)return;if(e.buttons||e.pointerType==="mouse")st.target=toX(e)});
-function hold(btn,k){
-  btn.addEventListener("pointerdown",function(e){e.preventDefault();keys[k]=1;st.target=null});
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){btn.addEventListener(ev,function(){keys[k]=0})});
-}
-hold($("bL"),"l");hold($("bR"),"r");
-document.addEventListener("visibilitychange",function(){if(document.hidden&&running&&!paused)pause(true)});
-$("btnStart").onclick=start;$("btnAgain").onclick=start;
-$("btnPause").onclick=function(){pause(!paused)};$("btnResume").onclick=function(){pause(false)};
-$("btnShare").onclick=share;
+var KM={ArrowLeft:"l",a:"l",ArrowRight:"r",d:"r",ArrowUp:"u",w:"u",ArrowDown:"d",s:"d"};
+document.addEventListener("keydown",function(e){if(!g||g.state!=="run")return;if(KM[e.key]){keys[KM[e.key]]=1;g.tx=null;e.preventDefault()}if(e.key==="Escape"||e.key==="p")pause(!g.paused)});
+document.addEventListener("keyup",function(e){if(KM[e.key])keys[KM[e.key]]=0});
+function pt(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+var drag=null;
+cv.addEventListener("pointerdown",function(e){if(!g||g.paused)return;var p=pt(e);drag={ox:g.x-p.x,oy:g.y-p.y};cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",function(e){if(!g||g.paused)return;var p=pt(e);
+  if(drag){g.tx=p.x+drag.ox;g.ty=p.y+drag.oy}
+  else if(e.pointerType==="mouse"){g.tx=p.x;g.ty=p.y+30}});
+["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){drag=null})});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&g&&g.state==="run"&&!g.paused)pause(true)});
+$("btnPause").onclick=function(){if(g)pause(!g.paused)};
+$("btnStart").onclick=start;$("btnAgain").onclick=start;$("btnShare").onclick=share;
 $("nextLinks").innerHTML=LINKS.map(function(l){return '<a class="lk'+(l.hl?" hl":"")+'" href="'+l.u+'" target="_blank" rel="noopener"><b>'+l.t+'</b><span>'+l.d+'</span></a>'}).join("");
 $("footLinks").innerHTML=LINKS.map(function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+'</a>'}).join("");
 updBest();

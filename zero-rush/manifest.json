@@ -1,7 +1,7 @@
 {
   "name": "제로투원 글로벌 러시 | Zero to One",
   "short_name": "글로벌 러시",
-  "description": "주문은 받고 리스크는 피하는 45초 수출 아케이드 게임",
+  "description": "수출 리스크를 격파하는 3스테이지 보스전 슈팅 게임",
   "start_url": "/zero-rush/",
   "scope": "/zero-rush/",
   "display": "standalone",
@@ -10,7 +10,17 @@
   "theme_color": "#1a1446",
   "lang": "ko",
   "icons": [
-    { "src": "/zero-rush/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/zero-rush/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    {
+      "src": "/zero-rush/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/zero-rush/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
   ]
 }
