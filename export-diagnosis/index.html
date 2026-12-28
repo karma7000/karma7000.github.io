@@ -222,13 +222,13 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
 </footer>
 <div class="toast" id="toast"></div>
 
-<script src="/js/products.js?v=20261228"></script>
+<script src="/js/products.js?v=20261228b"></script>
 <script>
 (function(){
 "use strict";
 var KEY="z21-export-diagnosis-v3";
 var LINKS=[
-  {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
+  {t:"무료 진단·게임 모음",d:"진단 2종과 게임 2종",u:"https://karma7000.github.io/#free-apps"},
   {t:"기존 해외진출 진단",d:"상세 진단표·PDF",u:"https://karma7000.github.io/app/#export"},
   {t:"기존 중국 소싱 진단",d:"산지·검수·문의문",u:"https://karma7000.github.io/app/#sourcing"},
   {t:"마진 계산기",d:"수수료·광고비·발주 자금",u:"https://karma7000.github.io/app/#margin"},
@@ -692,6 +692,7 @@ $("runBtn").addEventListener("click",function(){
   state.name=$("pname").value.trim();state.price=num($("price").value);
   if(!state.name){$("pname").focus();toast("제품명을 입력해 주세요");return}
   if(!state.price){$("price").focus();toast("국내 판매가를 입력해 주세요");return}
+  if(!state.catManual&&!Z21P.detect(state.name)){$("cats").scrollIntoView({behavior:"smooth",block:"center"});toast("어떤 제품인지 카테고리를 골라 주세요");return}
   save();render();setTimeout(function(){$("result").scrollIntoView({behavior:"smooth"})},50);
 });
 $("copyResult").addEventListener("click",function(){copy(resultText())});
@@ -700,8 +701,16 @@ $("printBtn").addEventListener("click",function(){document.querySelectorAll("det
 $("resetBtn").addEventListener("click",function(){$("result").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});$("pname").focus()});
 $("nextLinks").innerHTML=LINKS.map(function(l){return '<a class="lk'+(l.hl?" hl":"")+'" href="'+l.u+'" target="_blank" rel="noopener"><b>'+l.t+'</b><span>'+l.d+'</span></a>'}).join("");
 $("footLinks").innerHTML=LINKS.map(function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+'</a>'}).join("");
-load();renderForm();
-if(state.name&&state.price)render();
+load();
+/* 홈페이지 빠른 진단에서 넘어온 제품명·가격 (# 뒤 값이라 서버로 전송되지 않음) */
+var quick=location.hash.indexOf("#quick?")===0?new URLSearchParams(location.hash.slice(7)):null;
+if(quick){
+  history.replaceState(null,"",location.pathname);
+  state.name=(quick.get("name")||"").trim().slice(0,60);state.price=num(quick.get("price")||"");state.catManual=false;state.reg={};
+  var qt=Z21P.detect(state.name);if(qt)state.cat=qt.x;
+}
+renderForm();
+if(quick){$("runBtn").click();setTimeout(function(){if(!$("result").classList.contains("hidden"))$("result").scrollIntoView({behavior:"instant"})},150)}else if(state.name&&state.price)render();
 })();
 </script>
 </body>

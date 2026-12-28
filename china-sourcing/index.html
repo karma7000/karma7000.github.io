@@ -229,13 +229,13 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
 </footer>
 <div class="toast" id="toast"></div>
 
-<script src="/js/products.js?v=20261228"></script>
+<script src="/js/products.js?v=20261228b"></script>
 <script>
 (function(){
 "use strict";
 var KEY="z21-china-sourcing-v3";
 var LINKS=[
-  {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
+  {t:"무료 진단·게임 모음",d:"진단 2종과 게임 2종",u:"https://karma7000.github.io/#free-apps"},
   {t:"기존 해외진출 진단",d:"상세 진단표·PDF",u:"https://karma7000.github.io/app/#export"},
   {t:"기존 중국 소싱 진단",d:"산지·검수·문의문",u:"https://karma7000.github.io/app/#sourcing"},
   {t:"마진 계산기",d:"수수료·광고비·발주 자금",u:"https://karma7000.github.io/app/#margin"},
@@ -502,6 +502,7 @@ $("runBtn").addEventListener("click",function(){
   if(!state.name){$("pname").focus();toast("제품명을 입력해 주세요");return}
   if(!state.unit){$("unit").focus();toast("목표 매입 단가(원)를 입력해 주세요");return}
   if(!state.qty){$("qty").focus();toast("첫 발주 수량을 입력해 주세요");return}
+  if(!state.catManual&&!Z21P.detect(state.name)){$("cats").scrollIntoView({behavior:"smooth",block:"center"});toast("어떤 제품인지 카테고리를 골라 주세요");return}
   save();render();setTimeout(function(){$("result").scrollIntoView({behavior:"smooth"})},50);
 });
 $("copyZh").addEventListener("click",function(){copy(inquiryZh())});

@@ -30,7 +30,7 @@ Zero to One Company의 기존 홈페이지([zero-to-one-landing](https://karma70
 
 - `app/`: 설치 없이 쓰는 무료 진단. 첫 화면과 홈페이지(`data-quick` 폼)는 제품명·가격만 받아 `app/#quick?name=…&price=…`로 결과를 연다. 서버와 유료 API 없이 브라우저에서만 계산합니다. 점수 없이 항목별 상태를 보여 주며, 국가·기본 자료는 `app/data.js`, 제품군별 문구와 추가 국가는 `app/guide.js`에서 수정합니다.
 - `tourism.html`: 관광통역 × 글로벌 비즈니스 소개. 대표가 관광통역안내사(중국어) 자격을 보유합니다. 여행업 등록 전에는 등록 여행사 제휴 문구를 유지합니다.
-- `ai-diagnosis.html`: 무료 앱 중심으로 변경. 기존 유료 리포트는 FAQ 링크로 유지합니다.
+- `ai-diagnosis.html`: 2026-12-28 메뉴에서 제거. 이미 공유된 링크를 위해 `export-diagnosis/`로 자동 이동만 합니다. 홈페이지 `data-quick` 폼도 `export-diagnosis/`로 연결합니다.
 
 ### AI 해외진출 진단 서비스 연동
 
@@ -52,7 +52,7 @@ zero-to-one-premium/
 ├── index.html            # 홈
 ├── about.html             # 회사소개 (Philosophy·Vision·Value, CEO 프로필, GRS)
 ├── services.html          # 서비스 3대 축 + 3단계 프로세스 + 5단계 로드맵
-├── ai-diagnosis.html      # AI 해외진출 진단 서비스 소개 + 외부 앱 연결
+├── ai-diagnosis.html      # export-diagnosis/ 로 자동 이동(옛 링크용)
 ├── contact.html           # 문의 채널 + 상담 플로우 + FAQ
 ├── 404.html                # GitHub Pages 커스텀 404
 ├── robots.txt
