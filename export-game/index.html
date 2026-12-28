@@ -77,7 +77,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offs
 .t .n{font-size:clamp(9.5px,2.6vw,13px);white-space:nowrap}
 .t .lv{font-size:clamp(8.5px,2.2vw,11.5px);line-height:1.15;font-weight:800;color:#fff;background:var(--o);position:absolute;left:0;right:0;bottom:0;text-align:center;border-radius:0 0 7px 7px;min-height:1.5em;padding:1px 0;white-space:nowrap}
 .t.sp{background:#e0f2fe}
-.t.cur{box-shadow:0 0 0 3px #fde047 inset}
 .t.pickable{box-shadow:0 0 0 3px var(--coral) inset;cursor:pointer}
 .t .n.lg{font-size:clamp(8.5px,2.25vw,12px);letter-spacing:-.6px}
 .tok{position:absolute;display:flex;align-items:center;top:10%;left:50%;transform:translateX(-50%);z-index:2}
@@ -88,7 +87,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offs
 .tok .my{position:relative;font-size:clamp(16px,4.4vw,25px);border-width:3px;z-index:3;animation:hop 1.1s ease-in-out infinite}
 .tok .my b{position:absolute;bottom:calc(100% - 1px);left:50%;transform:translateX(-50%);background:var(--p0);color:#fff;font-size:12px;line-height:1;border-radius:6px;padding:3px 7px;white-space:nowrap;border:1.5px solid #fff}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.t.dest{outline:3px dashed var(--coral);outline-offset:-3px;z-index:4}
 @media (prefers-reduced-motion:reduce){.tok .my{animation:none}}
 .here{font-size:13.5px;font-weight:800;color:#9a3412;background:#ffedd5;border-radius:99px;padding:3px 12px;margin-top:6px}
 .t .lv.b{background:color-mix(in srgb,var(--o) 22%,#fff);border-top:3px solid var(--o);letter-spacing:.5px}
@@ -137,6 +135,41 @@ footer .in{max-width:560px;margin:0 auto}footer .in>*{margin-bottom:10px}footer 
 footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}footer nav a{color:#fff;font-weight:700;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
 .toast.on{opacity:1}
+/* 이동 표시: 지나갈 칸 번호 · 도착 칸 · 움직이는 말 */
+.board{position:relative}
+.board.going .t:not(.path):not(.trail):not(.dest):not(.now){opacity:.42}
+.board.going .t.me:not(.now):not(.path):not(.dest){box-shadow:none;background:#fff}
+.t.path{background:color-mix(in srgb,var(--mv) 16%,#fff)}
+.t.trail{background:color-mix(in srgb,var(--mv) 38%,#fff)}
+.t.now{z-index:6;box-shadow:0 0 0 4px var(--mv),0 0 18px 6px color-mix(in srgb,var(--mv) 70%,transparent)}
+.t.path::after,.t.dest::after{content:attr(data-s);position:absolute;top:2px;right:2px;min-width:1.5em;height:1.5em;padding:0 3px;border-radius:99px;background:var(--mv);color:#fff;font-size:clamp(9.5px,2.4vw,12px);line-height:1.5em;text-align:center;font-weight:900;z-index:3}
+.t.dest{outline:3px dashed var(--mv);outline-offset:-3px;z-index:4;background:#fef9c3;animation:dst .7s ease-in-out infinite}
+.t.dest::after{content:"도착";right:50%;transform:translateX(50%);top:-7px;border:1.5px solid #fff;height:auto;white-space:nowrap}
+@keyframes dst{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--mv) 45%,transparent)}}
+.t.cur{box-shadow:0 0 0 3px var(--mv) inset}
+.mover{position:absolute;left:0;top:0;width:0;height:0;z-index:12;pointer-events:none}
+.mover>div{position:absolute;transform:translate(-50%,-58%);display:flex;flex-direction:column;align-items:center}
+.mover b{background:var(--mv);color:#fff;font-size:12.5px;line-height:1;border-radius:7px;padding:4px 7px;white-space:nowrap;border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);margin-bottom:-3px;z-index:1}
+.mover i{font-style:normal;font-size:clamp(26px,7.4vw,40px);width:1.5em;height:1.5em;border-radius:50%;background:var(--mv);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--mv),0 6px 14px rgba(0,0,0,.5)}
+/* 황금열쇠 */
+.t.gk{background:linear-gradient(160deg,#fef3c7,#fbbf24);--g:#b45309}
+.t.gk .n{color:#78350f}
+.deck{width:clamp(38px,10vw,54px);height:clamp(38px,10vw,54px);border-radius:9px;border:2px solid #92400e;background:linear-gradient(150deg,#fde68a,#f59e0b);display:grid;place-items:center;font-size:clamp(19px,5vw,27px);box-shadow:3px 3px 0 #d97706,3px 3px 0 1.5px #92400e;margin-left:4px;padding:0}
+.deck.hot{animation:deck .5s ease-in-out 3}
+@keyframes deck{50%{transform:translateY(-6px) rotate(-7deg)}}
+.kc{perspective:900px;width:min(230px,70vw);height:300px;margin:12px auto 0}
+.kc>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s}
+.kc.open>div{transform:rotateY(180deg)}
+.kf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:4px solid #b45309;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+.kf.bk{background:repeating-linear-gradient(45deg,#fbbf24 0 12px,#fcd34d 12px 24px);font-size:84px;color:#78350f}
+.kf.bk span{font-size:22px;font-weight:900;background:#fffbeb;border-radius:99px;padding:2px 16px}
+.kf.fr{background:#fffbeb;transform:rotateY(180deg)}
+.kf.fr i{font-style:normal;font-size:60px;line-height:1.15}
+.kf.fr h4{font-size:18.5px;font-weight:900;margin-top:6px}
+.kf.fr p{font-size:14px;color:#57534e;margin-top:6px}
+.kf.fr strong{font-size:20px;margin-top:8px}
+.pl .kp{color:#92400e;font-weight:800}
+@media (prefers-reduced-motion:reduce){.t.dest,.deck.hot{animation:none}.kc>div{transition:none}}
 @media(max-width:360px){.links{grid-template-columns:1fr}}
 </style>
 </head>
@@ -156,11 +189,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}footer nav a{color:#fff;font
         <li><i>🎲</i><span>주사위를 굴려 도착한 나라에서 <b>해외진출 퀴즈</b>를 풉니다. 맞히면 땅값 30% 할인!</span></li>
         <li><i>🏨</i><span>땅을 사면 <b>별장·빌딩·호텔</b> 중 하나를 바로 지을 수 있어요. 비쌀수록 통행료가 커지고, 셋을 모두 지으면 랜드마크가 되어 통행료 1.5배!</span></li>
         <li><i>🚩</i><span>내 땅에 다시 오거나 <b>인천을 지날 때마다</b> 건물을 한 채 더 지을 수 있어요.</span></li>
+        <li><i>🔑</i><span><b>황금열쇠</b> 칸에 멈추면 카드를 뒤집어요. 통행료 면제권·무료 건설·세계여행 같은 행운도, 뜻밖의 지출도 있어요!</span></li>
         <li><i>🤖</i><span>라이벌 <b>판다무역</b>과 <b>타이거상사</b>는 자동으로 진행합니다. 라이벌 땅에서 퀴즈를 맞히면 통행료가 절반!</span></li>
         <li><i>🏆</i><span>12라운드 뒤 자산(현금+땅+건물)이 가장 많은 회사가 이깁니다. 같은 지역을 모두 차지하면 통행료 1.5배.</span></li>
       </ul>
       <button class="btn" id="btnStart">🎲 세계일주 시작</button>
-      <p class="hint">한 판에 약 7~10분 · 가입 없이 무료</p>
+      <p class="hint">한 판에 약 10분 · 가입 없이 무료<br>🎵 음악과 🔊 효과음은 오른쪽 위 버튼으로 켜고 끌 수 있어요</p>
     </div>
   </section>
 
@@ -200,9 +234,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}footer nav a{color:#fff;font
 <div id="modal"></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="/js/z21-sound.js?v=1"></script>
 <script>
 (function(){
 "use strict";
+var nop=function(){},SND=window.Z21Sound||{music:nop,sfx:nop,hold:nop,mount:nop};
 var KEY="z21-world-board-v2",ROUNDS=12,START=350,SALARY=50;
 var LINKS=[
   {t:"해외진출 무료 진단",d:"내 제품으로 실제 진단",u:"/export-diagnosis/",hl:1},
@@ -290,19 +326,27 @@ var GQ=[
  ["수출 대금의 환율 변동 위험을 줄이는 방법은?","환변동보험","화재보험","여행자보험","한국무역보험공사의 환변동보험 등을 활용할 수 있습니다."]
 ];
 var TILES=["START","VN","PH","CARD","TH","ID","CUSTOMS","MY","SG","CARD","TW","HK","EXPO","CN","JP","TAX","SA","AE","AIR","FR","DE","CARD","GB","US"];
-var SPT={START:["인천","🚩"],CARD:["찬스","🎁"],CUSTOMS:["세관","🛃"],EXPO:["상담회","🤝"],TAX:["관세","🧾"],AIR:["공항","✈️"]};
+var SPT={START:["인천","🚩"],CARD:["황금열쇠","🔑"],CUSTOMS:["세관","🛃"],EXPO:["상담회","🤝"],TAX:["관세","🧾"],AIR:["공항","✈️"]};
+/* 황금열쇠: e 그림, t 제목, d 설명, m 돈, mv 칸 이동, go 특정 칸으로, keep 보관 카드, each 다른 회사에게 받는 돈, free 무료 건설, fix 건물 한 채당 비용 */
 var CARDS=[
- ["📺","K-드라마에 우리 제품이 등장!","해외 주문이 몰렸습니다.",50],
- ["🎟️","수출바우처 선정","인증·번역 비용을 지원받았습니다.",40],
- ["📱","틱톡 영상 100만 조회","현지 크리에이터 덕분에 완판!",45],
- ["🏅","우수 수출기업 표창","바이어 신뢰도가 올라갔습니다.",30],
- ["💱","환율이 유리하게 움직임","환차익이 생겼습니다.",25],
- ["🦠","짝퉁 발견","지재권 신고 비용이 들었습니다.",-30],
- ["🚢","항만 혼잡으로 선적 지연","창고 보관료가 나왔습니다.",-25],
- ["📦","라벨 표기 오류","현지어 라벨을 다시 붙였습니다.",-30],
- ["⛴️","직항편 확보","앞으로 3칸 이동합니다.",0,3],
- ["🌪️","태풍으로 회항","뒤로 2칸 이동합니다.",0,-2]
+ {e:"📺",t:"K-드라마에 우리 제품이 등장!",d:"해외 주문이 몰렸습니다.",m:50},
+ {e:"🎟️",t:"수출바우처 선정",d:"인증·번역 비용을 지원받았습니다.",m:40},
+ {e:"📱",t:"틱톡 영상 100만 조회",d:"현지 크리에이터 덕분에 완판!",m:45},
+ {e:"💱",t:"환율이 유리하게 움직임",d:"환차익이 생겼습니다.",m:25},
+ {e:"🎂",t:"창립기념일 축하",d:"다른 회사들이 축하금을 15만씩 보냅니다.",each:15},
+ {e:"🎫",t:"통행료 면제권",d:"보관해 두었다가 라이벌 땅에서 통행료를 한 번 면제받습니다.",keep:"toll"},
+ {e:"🛂",t:"통관 프리패스",d:"보관해 두었다가 세관 심사를 한 번 바로 통과합니다.",keep:"pass"},
+ {e:"🏗️",t:"무료 건설권",d:"내 땅 한 곳에 건물 한 채를 공짜로 짓습니다. 지을 땅이 없으면 30만을 받습니다.",free:1},
+ {e:"🌍",t:"세계여행 초대권",d:"공항으로 이동해 원하는 나라로 떠납니다.",go:"AIR"},
+ {e:"🏠",t:"본사 복귀",d:"인천으로 이동해 국내 매출을 받습니다.",go:"START"},
+ {e:"⛴️",t:"직항편 확보",d:"앞으로 3칸 이동합니다.",mv:3},
+ {e:"🌪️",t:"태풍으로 회항",d:"뒤로 2칸 이동합니다.",mv:-2},
+ {e:"🦠",t:"짝퉁 발견",d:"지재권 신고 비용이 들었습니다.",m:-30},
+ {e:"🚢",t:"항만 혼잡으로 선적 지연",d:"창고 보관료가 나왔습니다.",m:-25},
+ {e:"📦",t:"라벨 표기 오류",d:"현지어 라벨을 다시 붙였습니다.",m:-30},
+ {e:"🔧",t:"건물 정기 점검",d:"가진 건물 한 채당 8만씩 수리비를 냅니다.",fix:8}
 ];
+var KP={toll:"🎫",pass:"🛂"};
 /* 건물: c 건설비, f 통행료 (둘 다 땅값 대비) */
 var BD=[{n:"별장",e:"🏡",c:.3,f:.3},{n:"빌딩",e:"🏢",c:.5,f:.55},{n:"호텔",e:"🏨",c:.8,f:.95}],LAND=.25;
 var $=function(id){return document.getElementById(id)};
@@ -325,14 +369,14 @@ function newGame(){
   run++;fast=false;$("btnSpeed").textContent="⏩ CPU 빠르게";
   G={round:1,turn:0,own:{},learn:[],visited:[],qs:{},gq:[],cards:[],right:0,total:0,view:0,
     p:[{n:"제로투원(나)",e:"🧑‍✈️",c:"var(--p0)",m:START,at:0,skip:0},{n:"판다무역",e:"🐼",c:"var(--p1)",m:START,at:0,skip:0,cpu:.62},{n:"타이거상사",e:"🐯",c:"var(--p2)",m:START,at:0,skip:0,cpu:.72}]};
-  G.p.forEach(function(p){p.sm=p.m;p.d=0;p.st={fin:0,fout:0,sal:0,save:0,etc:0,bld:0}});
-  $("log").innerHTML="";$("modal").innerHTML="";build();draw();show("sGame");log("인천에서 세 회사가 출발합니다!");loop();
+  G.p.forEach(function(p){p.keep=[];p.sm=p.m;p.d=0;p.st={fin:0,fout:0,sal:0,save:0,etc:0,bld:0}});
+  $("log").innerHTML="";$("modal").innerHTML="";build();draw();show("sGame");SND.hold(false);SND.music(null);SND.music("board");SND.sfx("fly");log("인천에서 세 회사가 출발합니다!");loop();
 }
 function pos(i){return i<=6?[7,7-i]:i<=12?[7-(i-6),1]:i<=18?[1,1+(i-12)]:[1+(i-18),7]}
 function build(){
   $("board").innerHTML=TILES.map(function(k,i){var c=CT[k],s=SPT[k],rc=pos(i);
-    return '<div class="t'+(c?"":" sp")+'" id="t'+i+'" style="grid-row:'+rc[0]+';grid-column:'+rc[1]+(c?';--g:'+GC[c.g]:'')+'"><span class="e">'+(c?c.e:s[1])+'</span><span class="n'+(c&&c.n.length>4?" lg":"")+'">'+(c?c.n:s[0])+'</span><span class="own"></span><span class="tok"></span></div>'}).join("")+
-    '<div class="mid"><div class="rd" id="rd"></div><div class="dice"><div class="die" id="d1"></div><div class="die" id="d2"></div></div><div class="here" id="here"></div><div class="msg" id="msg"></div><button class="btn" id="btnRoll">🎲 주사위 굴리기</button></div>';
+    return '<div class="t'+(c?"":k==="CARD"?" gk":" sp")+'" id="t'+i+'" style="grid-row:'+rc[0]+';grid-column:'+rc[1]+(c?';--g:'+GC[c.g]:'')+'"><span class="e">'+(c?c.e:s[1])+'</span><span class="n'+(c&&c.n.length>4?" lg":"")+'">'+(c?c.n:s[0])+'</span><span class="own"></span><span class="tok"></span></div>'}).join("")+
+    '<div class="mid"><div class="rd" id="rd"></div><div class="dice"><div class="die" id="d1"></div><div class="die" id="d2"></div><button type="button" class="deck" id="deck" aria-label="황금열쇠 카드 더미">🔑</button></div><div class="here" id="here"></div><div class="msg" id="msg"></div><button class="btn" id="btnRoll">🎲 주사위 굴리기</button></div><div class="mover hidden" id="mover"><div><b></b><i></i></div></div>';
   die("d1",1);die("d2",1);
 }
 var PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
@@ -350,11 +394,11 @@ function rankOf(i){return 1+G.p.filter(function(p,j){return j!==i&&!p.out&&worth
 function icons(o){return o.b.slice().sort().map(function(b){return BD[b].e}).join("")}
 function place(k){return CT[k]?CT[k].n:SPT[k][0]}
 function draw(){
-  G.p.forEach(function(p){if(p.m!==p.sm){p.d=p.m-p.sm;p.sm=p.m}});
-  $("players").innerHTML=G.p.map(function(p,i){return '<button type="button" data-p="'+i+'" class="pl'+(G.turn===i?" on":"")+(p.out?" out":"")+'" style="--c:'+p.c+'" aria-label="'+p.n+' 자세히 보기"><b>'+p.e+" "+p.n+'</b><span class="m">'+mon(p.m)+'</span>'+(p.d?'<span class="dl '+(p.d>0?"up":"dn")+'">'+(p.d>0?"▲":"▼")+Math.abs(Math.round(p.d))+'</span>':"")+'<small>'+(p.out?"파산":rankOf(i)+"위 · 자산 "+mon(worth(i)))+'</small></button>'}).join("");
-  TILES.forEach(function(k,i){var el=$("t"+i),o=G.own[k],me=G.p[0].at===i&&!G.p[0].out;
+  G.p.forEach(function(p){if(p.m!==p.sm){p.d=p.m-p.sm;p.sm=p.m;if(p.d>0)SND.sfx("coin")}});$("board").style.setProperty("--mv",G.p[G.turn].c);
+  $("players").innerHTML=G.p.map(function(p,i){return '<button type="button" data-p="'+i+'" class="pl'+(G.turn===i?" on":"")+(p.out?" out":"")+'" style="--c:'+p.c+'" aria-label="'+p.n+' 자세히 보기"><b>'+p.e+" "+p.n+'</b><span class="m">'+mon(p.m)+'</span>'+(p.d?'<span class="dl '+(p.d>0?"up":"dn")+'">'+(p.d>0?"▲":"▼")+Math.abs(Math.round(p.d))+'</span>':"")+'<small>'+(p.out?"파산":rankOf(i)+"위 · 자산 "+mon(worth(i)))+(p.keep.length?' <span class="kp">'+p.keep.map(function(k){return KP[k]}).join("")+'</span>':"")+'</small></button>'}).join("");
+  TILES.forEach(function(k,i){var el=$("t"+i),o=G.own[k],me=G.p[0].at===i&&!G.p[0].out&&!G.p[0].mv;
     el.querySelector(".own").innerHTML=o?'<span class="lv'+(o.b.length?" b":"")+'" style="--o:'+G.p[o.by].c+'">'+(icons(o)||"땅")+'</span>':"";
-    el.querySelector(".tok").innerHTML=G.p.map(function(p,n){return !p.out&&p.at===i?'<span class="'+(n?"":"my")+'" style="--c:'+p.c+'">'+p.e+(n?"":"<b>나</b>")+'</span>':""}).join("");
+    el.querySelector(".tok").innerHTML=G.p.map(function(p,n){return !p.out&&!p.mv&&p.at===i?'<span class="'+(n?"":"my")+'" style="--c:'+p.c+'">'+p.e+(n?"":"<b>나</b>")+'</span>':""}).join("");
     el.classList.toggle("me",me);el.classList.toggle("cur",!me&&G.p[G.turn].at===i)});
   $("rd").textContent="라운드 "+Math.min(G.round,ROUNDS)+" / "+ROUNDS;
   $("here").textContent="📍 내 위치: "+place(TILES[G.p[0].at]);
@@ -366,7 +410,7 @@ function panel(){
   function row(n,v,c){return '<div><span>'+n+'</span><b class="'+(v?c:"")+'">'+(v?(c==="dn"?"−":"+"):"")+mon(v)+'</b></div>'}
   $("panel").innerHTML='<h4 style="--c:'+p.c+'">'+p.e+" "+p.n+'<em>'+(p.out?"파산":"현재 "+rankOf(i)+"위")+'</em></h4>'+
     '<div class="sum"><div class="tot"><span>총자산</span>'+mon(worth(i))+'</div><div><span>현금</span>'+mon(p.m)+'</div><div><span>땅 '+ks.length+'곳</span>'+mon(landV(i))+'</div><div><span>건물 '+ks.reduce(function(a,k){return a+G.own[k].b.length},0)+'채</span>'+mon(buildV(i))+'</div></div>'+
-    '<h5>돈이 들어오고 나간 내역</h5><div class="led">'+row("받은 통행료",s.fin,"up")+row("낸 통행료",s.fout,"dn")+row("인천 통과",s.sal,"up")+row("퀴즈로 아낀 돈",s.save,"up")+'<div><span>찬스·관세 등</span><b class="'+(s.etc<0?"dn":s.etc>0?"up":"")+'">'+(s.etc>0?"+":s.etc<0?"−":"")+mon(Math.abs(s.etc))+'</b></div>'+(i?"":'<div><span>퀴즈 정답</span><b>'+G.right+" / "+G.total+'</b></div>')+'</div>'+
+    '<h5>돈이 들어오고 나간 내역</h5><div class="led">'+row("받은 통행료",s.fin,"up")+row("낸 통행료",s.fout,"dn")+row("인천 통과",s.sal,"up")+row("퀴즈로 아낀 돈",s.save,"up")+'<div><span>황금열쇠·관세 등</span><b class="'+(s.etc<0?"dn":s.etc>0?"up":"")+'">'+(s.etc>0?"+":s.etc<0?"−":"")+mon(Math.abs(s.etc))+'</b></div>'+(i?"":'<div><span>퀴즈 정답</span><b>'+G.right+" / "+G.total+'</b></div>')+'</div>'+
     '<h5>가진 땅과 건물 <small>(통행료 높은 순)</small></h5><div class="hold">'+(ks.map(function(k){var o=G.own[k];return '<div class="hd"><span><b>'+CT[k].e+" "+CT[k].n+'</b></span><span>'+(icons(o)||"<small>땅만</small>")+(o.b.length===3?"👑":"")+'</span><span><small>통행료</small> '+mon(toll(k))+'</span></div>'}).join("")||'<div class="hd" style="display:block"><small>아직 가진 땅이 없어요.</small></div>')+'</div>'+
     '<h5>지역 독점까지 <small>(모두 모으면 통행료 1.5배)</small></h5><div class="reg">'+Object.keys(GN).map(function(g){var a=Object.keys(CT).filter(function(k){return CT[k].g===g}),n=a.filter(function(k){return G.own[k]&&G.own[k].by===i}).length;return '<div style="--g:'+GC[g]+'"><i></i>'+GN[g]+'<b>'+(n===a.length?"👑 독점":n+" / "+a.length)+'</b></div>'}).join("")+'</div>';
 }
@@ -389,7 +433,7 @@ function quiz(k,title,sub){
     $("modal").onclick=function(e){
       if(r!==run)return;
       var b=e.target.closest(".opt");
-      if(b&&!done){done=true;var win=b.textContent===q[1];G.total++;if(win)G.right++;
+      if(b&&!done){done=true;var win=b.textContent===q[1];G.total++;if(win)G.right++;SND.sfx(win?"ok":"no");
         G.learn.push({t:(c?c.e+" "+c.n:"📦 무역 상식"),q:q[0],a:q[1],x:q[4],ok:win});
         document.querySelectorAll(".opt").forEach(function(o){o.disabled=true;if(o.textContent===q[1])o.classList.add("ok");else if(o===b)o.classList.add("no")});
         $("ex").innerHTML='<div class="ex '+(win?"ok":"no")+'"><b>'+(win?"⭕ 정답입니다!":"❌ 아쉬워요. 정답: "+esc(q[1]))+'</b>'+esc(q[4])+'</div><button class="btn" data-go>계속하기</button>';
@@ -402,7 +446,7 @@ function quiz(k,title,sub){
 function cpuQuiz(p){return Math.random()<p.cpu}
 /* 돈이 모자라면 싼 땅의 건물부터 팔고(건설비의 60%), 그다음 땅을 팝니다(땅값의 70%). 그래도 모자라면 파산합니다 */
 function pay(i,amt,to){
-  var p=G.p[i];p.m-=amt;
+  var p=G.p[i];p.m-=amt;SND.sfx("pay");
   while(p.m<0){
     var ks=mine(i).sort(function(a,b){return CT[a].p-CT[b].p}),w=ks.filter(function(k){return G.own[k].b.length})[0],v;
     if(!ks.length)break;
@@ -412,7 +456,7 @@ function pay(i,amt,to){
   }
   var got=Math.max(0,amt+Math.min(0,p.m));
   if(to!==undefined){G.p[to].m+=got;G.p[to].st.fin+=got;p.st.fout+=got}else p.st.etc-=got;
-  if(p.m<0){p.m=0;p.out=true;log("🏳️ "+p.n+" 파산! 게임에서 물러납니다.")}
+  if(p.m<0){p.m=0;p.out=true;SND.sfx("out");log("🏳️ "+p.n+" 파산! 게임에서 물러납니다.")}
 }
 /* 건물 한 채 짓기. rate: 건설비 비율(퀴즈 정답이면 0.5) */
 async function construct(p,i,k,rate,head){
@@ -422,41 +466,105 @@ async function construct(p,i,k,rate,head){
   if(p.cpu){b=left.filter(function(x){return p.m-cost(x)>=(G.round>ROUNDS-2?15:55)}).pop();if(b===undefined)return}
   else{
     if(!left.some(function(x){return cost(x)<=p.m})){toast(c.n+": 건물을 지을 현금이 부족해요");return}
-    var v=await ask('<div class="big">'+c.e+'</div><h3>'+head+'</h3><p class="s">보유 현금 '+mon(p.m)+' · 지금 통행료 '+mon(toll(k))+(rate<1?'<br><b>퀴즈 정답! 건설비 절반</b>':'')+'</p><div style="margin-top:14px">'+left.map(function(x){return '<button class="opt bopt" data-v="'+x+'"'+(cost(x)>p.m?" disabled":"")+'><i>'+BD[x].e+'</i><span>'+BD[x].n+'<small>통행료 → '+mon(toll(k,x))+(o.b.length===2?" 👑":"")+'</small></span><b>'+mon(cost(x))+'</b></button>'}).join("")+'</div><button class="btn sub" data-v="no" style="margin-top:4px">짓지 않기</button>');
+    var v=await ask('<div class="big">'+c.e+'</div><h3>'+head+'</h3><p class="s">보유 현금 '+mon(p.m)+' · 지금 통행료 '+mon(toll(k))+(rate===0?'<br><b>🏗️ 무료 건설권 사용!</b>':rate<1?'<br><b>퀴즈 정답! 건설비 절반</b>':'')+'</p><div style="margin-top:14px">'+left.map(function(x){return '<button class="opt bopt" data-v="'+x+'"'+(cost(x)>p.m?" disabled":"")+'><i>'+BD[x].e+'</i><span>'+BD[x].n+'<small>통행료 → '+mon(toll(k,x))+(o.b.length===2?" 👑":"")+'</small></span><b>'+mon(cost(x))+'</b></button>'}).join("")+'</div><button class="btn sub" data-v="no" style="margin-top:4px">짓지 않기</button>');
     if(v==="no")return;b=+v;
   }
-  p.m-=cost(b);p.st.save+=bcost(k,b)-cost(b);o.b.push(b);
+  p.m-=cost(b);p.st.save+=bcost(k,b)-cost(b);o.b.push(b);SND.sfx("build");
   log(BD[b].e+" "+p.n+", "+c.n+"에 "+BD[b].n+" 건설! (통행료 "+mon(toll(k))+")");msg(BD[b].e+" "+c.n+" "+BD[b].n+" 건설!");
-  if(o.b.length===3){log("👑 "+p.n+", "+c.n+" 랜드마크 완성! 통행료 1.5배");toast("👑 "+c.n+" 랜드마크 완성!")}
+  if(o.b.length===3){log("👑 "+p.n+", "+c.n+" 랜드마크 완성! 통행료 1.5배");toast("👑 "+c.n+" 랜드마크 완성!");SND.sfx("crown")}
   draw();await pace(900);
 }
 /* 인천을 지나면 가진 땅 한 곳에 건물을 지을 수 있습니다 */
-async function homeBuild(p,i){
-  p.bonus=false;
-  var ks=mine(i).filter(function(k){return G.own[k].b.length<3&&[0,1,2].some(function(b){return G.own[k].b.indexOf(b)<0&&bcost(k,b)<=p.m})}).sort(function(a,b){return CT[b].p-CT[a].p}),k;
+async function homeBuild(p,i,free){
+  var rate=free===0?0:1;if(rate)p.bonus=false;
+  var ks=mine(i).filter(function(k){return G.own[k].b.length<3&&[0,1,2].some(function(b){return G.own[k].b.indexOf(b)<0&&bcost(k,b)*rate<=p.m})}).sort(function(a,b){return CT[b].p-CT[a].p}),k;
   if(!ks.length)return;
   if(p.cpu)k=ks[0];
-  else{k=await ask('<div class="big">🚩🏗️</div><h3>인천 통과! 건설 기회</h3><p class="s">건물을 지을 나라를 고르세요 · 보유 현금 '+mon(p.m)+'</p><div style="margin-top:14px">'+ks.map(function(x){return '<button class="opt bopt" data-v="'+x+'"><i>'+CT[x].e+'</i><span>'+CT[x].n+' '+icons(G.own[x])+'<small>지금 통행료 '+mon(toll(x))+'</small></span></button>'}).join("")+'</div><button class="btn sub" data-v="no" style="margin-top:4px">이번엔 넘어가기</button>');if(k==="no")return}
-  await construct(p,i,k,1,CT[k].n+"에 무엇을 지을까요?");
+  else{k=await ask('<div class="big">'+(rate?"🚩🏗️":"🔑🏗️")+'</div><h3>'+(rate?"인천 통과! 건설 기회":"무료 건설권!")+'</h3><p class="s">건물을 지을 나라를 고르세요 · 보유 현금 '+mon(p.m)+'</p><div style="margin-top:14px">'+ks.map(function(x){return '<button class="opt bopt" data-v="'+x+'"><i>'+CT[x].e+'</i><span>'+CT[x].n+' '+icons(G.own[x])+'<small>지금 통행료 '+mon(toll(x))+'</small></span></button>'}).join("")+'</div><button class="btn sub" data-v="no" style="margin-top:4px">이번엔 넘어가기</button>');if(k==="no")return}
+  await construct(p,i,k,rate,CT[k].n+"에 무엇을 지을까요?");
 }
+/* 움직이는 말: 보드 위에 크게 띄워 칸에서 칸으로 뛰어갑니다 */
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function xy(i){var e=$("t"+i);return [e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2]}
+function tf(a){return "translate("+a[0]+"px,"+a[1]+"px)"}
+function mover(p,face,tag){var m=$("mover");m.classList.remove("hidden");m.querySelector("i").textContent=face;m.querySelector("b").textContent=tag;m.style.transform=tf(xy(p.at))}
+function glide(from,to,ms,up){
+  var m=$("mover"),a=xy(from),b=xy(to);m.style.transform=tf(b);
+  if(calm||!m.animate)return;
+  m.animate([{transform:tf(a)},{transform:tf([(a[0]+b[0])/2,(a[1]+b[1])/2-up])+" scale(1.22)",offset:.5},{transform:tf(b)}],{duration:ms,easing:"ease-in-out"});
+}
+function unmark(){$("board").classList.remove("going");TILES.forEach(function(k,j){$("t"+j).classList.remove("path","trail","dest","now")})}
+function short(p){return p.cpu?p.n.slice(0,3).replace("무",""):"나"}
 async function move(p,n){
-  var step=n>0?1:-1;
-  for(var i=0;i<Math.abs(n);i++){p.at=(p.at+step+TILES.length)%TILES.length;
+  var step=n>0?1:-1,cnt=Math.abs(n),L=TILES.length,to=((p.at+n)%L+L)%L,ms=cnt>12?170:330,i,j,el,from,last;
+  if(p.cpu&&fast)ms*=.4;
+  unmark();
+  for(j=1;j<=cnt;j++){el=$("t"+((p.at+step*j)%L+L)%L);el.classList.add(j===cnt?"dest":"path");el.dataset.s=j}
+  $("board").classList.add("going");$("t"+p.at).classList.add("now");
+  p.mv=true;draw();mover(p,p.e,short(p)+" "+cnt+"칸");
+  if(!p.cpu)$("board").scrollIntoView({block:"nearest"});
+  msg(p.e+" "+p.n+" → "+place(TILES[to])+" ("+cnt+"칸)");await wait(ms*2);
+  for(i=0;i<cnt;i++){
+    from=p.at;p.at=(p.at+step+L)%L;last=i===cnt-1;
+    $("t"+from).classList.remove("now");$("t"+from).classList.add("trail");
+    glide(from,p.at,ms*.85,16);SND.sfx("step",i);
+    $("mover").querySelector("b").textContent=last?"도착!":short(p)+" "+(cnt-1-i)+"칸";
+    await wait(ms*.85);
+    el=$("t"+p.at);el.classList.remove("path");el.classList.add("now");
     if(step>0&&p.at===0){p.m+=SALARY;p.st.sal+=SALARY;p.bonus=true;log("🚩 "+p.n+" 인천 통과, 국내 매출 "+mon(SALARY)+" 입금")}
-    draw();await pace(190)}
+    draw();await wait(ms*.15);
+  }
+  SND.sfx("land");msg(p.e+" "+p.n+", "+place(TILES[p.at])+" 도착!");await wait(p.cpu&&fast?250:800);
+  arrive(p);
 }
+function arrive(p){p.mv=false;$("mover").classList.add("hidden");unmark();draw()}
+/* 공항에서 목적지까지 비행 */
+async function fly(p,to){
+  var from=p.at,ms=p.cpu&&fast?500:1300;unmark();
+  $("board").classList.add("going");$("t"+from).classList.add("trail");$("t"+to).classList.add("dest");
+  p.mv=true;draw();mover(p,"✈️",short(p)+" → "+place(TILES[to]));SND.sfx("plane");
+  glide(from,to,ms,50);await wait(ms);
+  p.at=to;$("t"+to).classList.add("now");SND.sfx("land");await wait(p.cpu&&fast?200:600);arrive(p);
+}
+/* 황금열쇠 카드 뽑기: 내 차례에는 직접 뒤집고, 라이벌 카드도 화면에 보여 줍니다 */
+async function goldenKey(p,i,depth){
+  if(!G.cards.length)G.cards=shuffle(CARDS);
+  var d=G.cards.pop(),nb=mine(i).reduce(function(a,k){return a+G.own[k].b.length},0),m=d.fix?-d.fix*nb:d.m||0,t=m?(m>0?"+":"−")+mon(Math.abs(m)):"";
+  $("deck").classList.add("hot");SND.sfx("key");msg("🔑 "+p.n+", 황금열쇠!");await pace(900);$("deck").classList.remove("hot");
+  modal('<h3>🔑 '+(p.cpu?p.e+" "+p.n+"의 황금열쇠":"황금열쇠")+'</h3><div class="kc" id="kc"><div><div class="kf bk">🔑<span>황금열쇠</span></div><div class="kf fr" aria-hidden="true"><i>'+d.e+'</i><h4>'+d.t+'</h4><p>'+d.d+'</p>'+(t?'<strong class="'+(m>0?"up":"dn")+'">'+t+'</strong>':"")+'</div></div></div>'+(p.cpu?"":'<button class="btn" id="kb">카드 뒤집기</button>'));
+  function flip(){$("kc").classList.add("open");$("kc").querySelector(".fr").removeAttribute("aria-hidden");SND.sfx("flip")}
+  if(p.cpu){await wait(fast?250:600);flip();await wait(fast?1100:2600);$("modal").innerHTML=""}
+  else{var r0=run;await new Promise(function(ok){var up=false;$("modal").onclick=function(e){
+    if(r0!==run||!e.target.closest("#kb,#kc"))return;
+    if(!up){up=true;flip();$("kb").textContent="확인";return}
+    if(e.target.closest("#kb")){$("modal").onclick=null;$("modal").innerHTML="";ok()}}})}
+  log(d.e+" "+p.n+" 황금열쇠: "+d.t+(t?" ("+t+")":""));msg(d.e+" "+d.t);
+  if(m>0){p.m+=m;p.st.etc+=m}else if(m<0)pay(i,-m);
+  if(d.each)G.p.forEach(function(q,j){if(j===i||q.out)return;var v=Math.min(q.m,d.each);q.m-=v;q.st.etc-=v;p.m+=v;p.st.etc+=v});
+  if(d.keep)p.keep.push(d.keep);
+  draw();
+  if(p.out)return;
+  if(d.free){
+    var ks=mine(i).filter(function(k){return G.own[k].b.length<3}).sort(function(a,b){return CT[b].p-CT[a].p});
+    if(!ks.length){p.m+=30;p.st.etc+=30;log("🏗️ "+p.n+", 지을 땅이 없어 "+mon(30)+"을 받았습니다.");if(!p.cpu)toast("지을 땅이 없어 30만을 받았어요");draw();await pace(600)}
+    else await homeBuild(p,i,0);
+  }
+  if(depth)return;
+  if(d.mv)await move(p,d.mv);
+  else if(d.go)await move(p,(TILES.indexOf(d.go)-p.at+TILES.length)%TILES.length);
+  else return;
+  await land(p,i,1);
+}
+function useKeep(p,k){var n=p.keep.indexOf(k);if(n<0)return false;p.keep.splice(n,1);SND.sfx("shield");return true}
 async function land(p,i,depth){
   var k=TILES[p.at],c=CT[k];
   if(c)return country(p,i,k,c);
   if(k==="CARD"){
-    if(!G.cards.length)G.cards=shuffle(CARDS);var d=G.cards.pop(),t=d[3]?(d[3]>0?"+":"−")+mon(Math.abs(d[3])):"";
-    log(d[0]+" "+p.n+": "+d[1]+(t?" ("+t+")":""));
-    if(p.cpu){msg(d[0]+" "+d[1]);await pace(900)}else await ask('<div class="big">'+d[0]+'</div><h3>'+d[1]+'</h3><p class="s">'+d[2]+(t?" <b>"+t+"</b>":"")+'</p><button class="btn" data-v="1">확인</button>');
-    if(d[3]>0){p.m+=d[3];p.st.etc+=d[3]}else if(d[3]<0)pay(i,-d[3]);
-    draw();if(d[4]&&!depth){await move(p,d[4]);await land(p,i,1)}
+    await goldenKey(p,i,depth);
   }else if(k==="CUSTOMS"){
+    if(useKeep(p,"pass")){log("🛂 "+p.n+" 통관 프리패스로 바로 통과!");msg("🛂 통관 프리패스 사용!");draw();await pace(1100);return}
     var ok=p.cpu?cpuQuiz(p):await quiz(null,"세관 심사","맞히면 바로 통과, 틀리면 다음 차례를 쉽니다");
-    if(ok)log("🛃 "+p.n+" 통관 완료!");else{p.skip=1;log("🛃 "+p.n+" 서류 보완으로 다음 차례를 쉽니다.")}
+    if(ok){log("🛃 "+p.n+" 통관 완료!");if(p.cpu)SND.sfx("ok")}else{SND.sfx("stop");p.skip=1;log("🛃 "+p.n+" 서류 보완으로 다음 차례를 쉽니다.")}
     if(p.cpu){msg(ok?"통관 완료!":"서류 보완 중…");await pace(800)}
   }else if(k==="TAX"){
     var full=Math.max(20,Math.round(p.m*.1)),ok2=p.cpu?cpuQuiz(p):await quiz(null,"관세 납부","맞히면 관세 "+mon(full)+"을 절반만 냅니다"),v=ok2?Math.round(full/2):full;p.st.save+=full-v;
@@ -467,7 +575,7 @@ async function land(p,i,depth){
     var to;
     if(p.cpu){to=bestDest(p,i);msg("✈️ "+CT[to].n+"(으)로 비행!");await pace(800)}
     else to=await pickDest();
-    p.at=TILES.indexOf(to);log("✈️ "+p.n+", 공항에서 "+CT[to].n+"행 비행기를 탔습니다.");draw();await pace(500);await country(p,i,to,CT[to]);
+    log("✈️ "+p.n+", 공항에서 "+CT[to].n+"행 비행기를 탔습니다.");await fly(p,TILES.indexOf(to));await country(p,i,to,CT[to]);
   }
 }
 function bestDest(p,i){
@@ -497,8 +605,8 @@ async function country(p,i,k,c){
     if(p.m<cost){log(p.e+" "+p.n+", "+c.n+" 땅을 살 돈이 부족합니다.");if(p.cpu){msg("자금 부족");await pace(700)}else await ask('<div class="big">'+c.e+'</div><h3>자금이 부족해요</h3><p class="s">땅값 '+mon(cost)+' · 보유 현금 '+mon(p.m)+'</p><button class="btn" data-v="0">다음에 도전</button>');return}
     var buy=p.cpu?p.m-cost>=25||G.round>ROUNDS-3:(await ask('<div class="big">'+c.e+'</div><h3>'+c.n+' 땅을 살까요?</h3><p class="s">땅값 <b>'+mon(cost)+'</b>'+(win?' (퀴즈 30% 할인)':'')+' · 보유 현금 '+mon(p.m)+'<br>'+GN[c.g]+' · 통행료 땅만 '+mon(fee(k,[]))+', 호텔 지으면 '+mon(fee(k,[2]))+'</p><button class="btn" data-v="1">🚩 땅 사기</button><button class="btn sub" data-v="0">이번엔 지나가기</button>'))==="1";
     if(!buy){log(p.e+" "+p.n+", "+josa(c.n,"을","를")+" 둘러보고 지나갑니다.");if(p.cpu){msg(c.n+" 관망");await pace(900)}return}
-    p.m-=cost;p.st.save+=c.p-cost;G.own[k]={by:i,b:[]};log("🚩 "+p.n+", "+c.n+" 땅을 샀습니다. (−"+mon(cost)+")");
-    if(mono(c.g,i)){log("👑 "+p.n+", "+GN[c.g]+" 지역 독점! 통행료 1.5배");toast("👑 "+GN[c.g]+" 지역 독점!")}
+    p.m-=cost;p.st.save+=c.p-cost;G.own[k]={by:i,b:[]};SND.sfx("buy");log("🚩 "+p.n+", "+c.n+" 땅을 샀습니다. (−"+mon(cost)+")");
+    if(mono(c.g,i)){log("👑 "+p.n+", "+GN[c.g]+" 지역 독점! 통행료 1.5배");toast("👑 "+GN[c.g]+" 지역 독점!");SND.sfx("crown")}
     msg(c.e+" "+c.n+" 땅 구입!");draw();await pace(p.cpu?900:300);
     await construct(p,i,k,1,c.n+"에 건물도 지을까요?");
   }else if(o.by===i){
@@ -506,21 +614,23 @@ async function country(p,i,k,c){
     var w2=p.cpu?cpuQuiz(p):await quiz(k,"내 땅 "+c.n+" 방문","맞히면 건설비가 절반!");
     await construct(p,i,k,w2?.5:1,c.n+"에 무엇을 지을까요?");
   }else{
-    var f=toll(k),w=p.cpu?Math.random()<p.cpu*.6:await quiz(k,G.p[o.by].n+"의 땅, "+c.n,(icons(o)||"땅")+" · 맞히면 통행료 "+mon(f)+" → "+mon(Math.round(f/2))),v=w?Math.round(f/2):f;
+    var f=toll(k);
+    if(p.keep.indexOf("toll")>=0&&(p.cpu?f>=25||f>p.m:(await ask('<div class="big">🎫</div><h3>통행료 면제권을 쓸까요?</h3><p class="s">'+G.p[o.by].n+"의 땅, "+c.n+" · 통행료 <b>"+mon(f)+'</b></p><button class="btn" data-v="1">🎫 면제권 쓰기</button><button class="btn sub" data-v="0">아끼고 퀴즈 풀기</button>'))==="1")){
+      useKeep(p,"toll");p.st.save+=f;log("🎫 "+p.n+", 면제권으로 "+c.n+" 통행료 "+mon(f)+" 면제!");msg("🎫 통행료 면제!");draw();return pace(1100)}
+    var w=p.cpu?Math.random()<p.cpu*.6:await quiz(k,G.p[o.by].n+"의 땅, "+c.n,(icons(o)||"땅")+" · 맞히면 통행료 "+mon(f)+" → "+mon(Math.round(f/2))),v=w?Math.round(f/2):f;
     p.st.save+=f-v;pay(i,v,o.by);log("💳 "+p.n+" → "+G.p[o.by].n+" 통행료 "+mon(v)+" ("+c.n+(o.b.length?" "+icons(o):"")+")");msg("통행료 "+mon(v)+" 지불");draw();await pace(900);
   }
   draw();
 }
 function rollBtn(){var b=$("btnRoll");b.classList.remove("hidden");b.disabled=false;b.focus({preventScroll:true});return new Promise(function(ok){var r=run;G.roll=function(){if(r!==run)return;G.roll=null;b.classList.add("hidden");ok()}})}
 async function turn(p,i,again){
-  G.turn=i;draw();
-  if(p.skip){p.skip=0;msg(p.n+" 서류 보완으로 한 번 쉬어요");log("⏸ "+p.n+" 이번 차례는 쉽니다.");return pace(1200)}
+  G.turn=i;draw();if(!p.cpu&&!p.skip)SND.sfx("turn");
+  if(p.skip){p.skip=0;SND.sfx("stop");msg(p.n+" 서류 보완으로 한 번 쉬어요");log("⏸ "+p.n+" 이번 차례는 쉽니다.");return pace(1200)}
   if(p.cpu){$("btnRoll").classList.add("hidden");msg(p.e+" "+p.n+" 차례");await pace(700)}
   else{msg(again?"더블! 한 번 더 굴리세요":"내 차례예요!");if(G.view)G.view=0,panel();if(G.round===1&&!again)toast("나라 칸을 누르면 통행료를 볼 수 있어요");await rollBtn()}
-  var a,b;for(var n=0;n<7;n++){a=1+Math.floor(Math.random()*6);b=1+Math.floor(Math.random()*6);die("d1",a);die("d2",b);await pace(70)}
-  msg((a+b)+"칸 이동!"+(a===b?" 더블!":""));await pace(350);
-  var dt=$("t"+(p.at+a+b)%TILES.length);dt.classList.add("dest");
-  await move(p,a+b);dt.classList.remove("dest");await land(p,i);draw();
+  var a,b;SND.sfx("roll");for(var n=0;n<7;n++){a=1+Math.floor(Math.random()*6);b=1+Math.floor(Math.random()*6);die("d1",a);die("d2",b);await pace(70)}
+  SND.sfx("dice");msg((a+b)+"칸 이동!"+(a===b?" 더블!":""));await pace(350);
+  await move(p,a+b);await land(p,i);draw();
   if(p.bonus&&!p.out){await homeBuild(p,i);draw()}
   if(a===b&&!again&&!p.out&&!p.skip)await turn(p,i,true);
 }
@@ -528,7 +638,7 @@ function alive(){return G.p.filter(function(p){return !p.out}).length}
 async function loop(){
   for(;G.round<=ROUNDS;G.round++){
     for(var i=0;i<3;i++){if(G.p[i].out)continue;await turn(G.p[i],i);if(G.p[0].out||alive()<2)return finish();await pace(250)}
-    if(G.round===ROUNDS-3)toast("⏰ 3라운드 남았어요!");
+    if(G.round===ROUNDS-3){toast("⏰ 3라운드 남았어요!");SND.music("board",1.18)}
   }
   finish();
 }
@@ -536,6 +646,7 @@ function finish(){
   run++;$("modal").innerHTML="";
   var r=G.p.map(function(p,i){return {p:p,i:i,w:p.out?0:worth(i)}}).sort(function(a,b){return b.w-a.w||a.i-b.i}),me=r.findIndex(function(x){return x.i===0}),mw=r[me].w;
   var win=me===0,best=mw>saved.best;if(best)saved.best=mw;if(win)saved.wins++;save();
+  SND.music(null);SND.sfx(win?"win":"lose");
   $("rEmo").textContent=win?"🏆":me===1?"🥈":"🧳";
   $("rTitle").textContent=win?"세계일주 1위! 글로벌 브랜드 등극":me===1?"아깝다! 2위로 여행 마무리":G.p[0].out?"자금이 바닥났어요. 다시 도전!":"3위, 다음 여행을 준비해요";
   $("rMsg").textContent="퀴즈 "+G.right+"/"+G.total+" 정답 · 방문 "+G.visited.length+"개국"+(best?" · 🎉 최고 기록!":"");
@@ -549,10 +660,11 @@ function badge(){$("bestBadge").textContent="최고 "+mon(saved.best)}
 function boardClick(e){
   if(!G||!G.roll)return;
   if(e.target.closest("#btnRoll"))return G.roll();
+  if(e.target.closest("#deck")){SND.sfx("click");ask('<div class="big">🔑</div><h3>황금열쇠 카드 '+CARDS.length+'종</h3><div class="hold" style="margin-top:12px">'+CARDS.map(function(d){return '<div class="hd" style="display:block"><b>'+d.e+" "+d.t+'</b><br><small>'+d.d+(d.m?" ("+(d.m>0?"+":"−")+mon(Math.abs(d.m))+")":"")+'</small></div>'}).join("")+'</div><button class="btn" data-v="1">닫기</button>');return}
   var t=e.target.closest(".t"),k=t&&TILES[+t.id.slice(1)];if(CT[k])info(k);
 }
 $("players").onclick=function(e){var b=e.target.closest("[data-p]");if(b&&G){G.view=+b.dataset.p;panel();if(innerWidth<940)$("panel").scrollIntoView({behavior:"smooth",block:"nearest"})}};
-$("board").onclick=boardClick;
+$("board").onclick=boardClick;SND.mount(document.querySelector(".top"));
 $("btnStart").onclick=newGame;$("btnAgain").onclick=newGame;
 $("btnSpeed").onclick=function(){fast=!fast;this.textContent=fast?"▶ CPU 보통 속도":"⏩ CPU 빠르게"};
 var qt=0;$("btnQuit").onclick=function(){if(Date.now()-qt<3000)newGame();else{qt=Date.now();toast("한 번 더 누르면 새 게임을 시작합니다")}};
