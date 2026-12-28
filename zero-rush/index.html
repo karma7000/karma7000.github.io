@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>제로투원 글로벌 러시 | Zero to One Company</title>
-<meta name="description" content="0→1 제트기를 몰고 관세폭탄·짝퉁 바이러스·환율 태풍을 격파하세요! 스테이지마다 짝퉁 대마왕·규제 거인·관세 장벽 보스가 기다립니다. 무료 슈팅 게임.">
+<meta name="description" content="첫 수출 샘플을 싣고 세계로 떠나는 스토리 비행 슈팅 게임. 중국·동남아·중동·유럽과 미국을 날며 퀴즈 게이트를 통과하고 보스 4마리를 격파하세요.">
 <meta name="theme-color" content="#1a1446">
 <link rel="manifest" href="/zero-rush/manifest.json">
 <link rel="icon" href="/zero-rush/icon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta property="og:title" content="제로투원 글로벌 러시 | Zero to One Company">
-<meta property="og:description" content="수출 리스크 격파 슈팅 · 보스전 3단계 · 0→1 부스터">
+<meta property="og:description" content="스토리 비행 슈팅 · 4개 챕터 · 퀴즈 게이트 · 보스전">
 <meta property="og:url" content="https://karma7000.github.io/zero-rush/">
 <style>
 :root{--night:#1a1446;--violet:#6d28d9;--pink:#f472b6;--cyan:#22d3ee;--gold:#f59e0b;--ink:#1e1b3a;--mute:#6b6890;--line:#e5e2f5;--soft:#f5f3ff}
@@ -59,6 +59,16 @@ canvas{display:block;width:100%;height:auto;background:var(--night)}
 .overlay .sol{margin-top:12px;background:rgba(245,158,11,.95);color:#1e1b3a;border-radius:14px;padding:12px;font-size:13.5px;font-weight:700;max-width:320px;text-align:left}
 .overlay .sol b{display:block;font-size:14px;margin-bottom:2px}
 .overlay .btn{max-width:260px}
+.qbar{position:absolute;left:10px;right:10px;top:62px;background:rgba(255,255,255,.96);color:#1e1b3a;border-radius:14px;padding:10px 12px;font-size:14.5px;font-weight:800;text-align:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.qbar small{display:block;color:#6d28d9;font-size:12px}
+.talk{width:100%;max-width:330px;display:grid;gap:8px;text-align:left}
+.tk{display:flex;gap:10px;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5}
+.tk i{font-style:normal;font-size:28px;line-height:1.1}
+.tk b{display:block;font-size:12.5px;color:#fde68a}
+.tk.boss{background:rgba(244,63,94,.28)}
+.overlay .ch{font-size:13px;font-weight:900;color:#fde68a;letter-spacing:.5px}
+.overlay h3{margin-bottom:12px}
+.overlay .skip{background:none;color:#ddd6fe;font-size:13px;font-weight:700;margin-top:12px;text-decoration:underline;padding:6px}
 /* result */
 .res-top{text-align:center}
 .res-top .ttl{display:inline-block;background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:800}
@@ -69,7 +79,7 @@ canvas{display:block;width:100%;height:auto;background:var(--night)}
 .st{background:var(--soft);border-radius:12px;padding:10px 6px;text-align:center}
 .st b{display:block;font-size:20px;font-weight:900;color:var(--violet)}
 .st span{font-size:11.5px;color:var(--mute)}
-.bossrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bossrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .bs{border:2px dashed var(--line);border-radius:12px;padding:8px;text-align:center;font-size:12px;font-weight:800;color:var(--mute)}
 .bs i{font-style:normal;font-size:26px;display:block;filter:grayscale(1);opacity:.4}
 .bs.on{border-color:var(--gold);background:#fffbeb;color:#b45309}
@@ -107,8 +117,8 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
   <section class="screen" id="sStart">
     <div class="card hero">
       <h1>제로투원<br><em>글로벌 러시</em></h1>
-      <p>0→1 제트기를 몰고 수출길을 막는 리스크 몬스터를 격파하세요!<br>스테이지 끝에는 거대 보스가 기다립니다.</p>
-      <div class="bosses"><span><i>👾</i>짝퉁 대마왕</span><span><i>🗿</i>규제 거인</span><span><i>🧱</i>관세 장벽</span></div>
+      <p>작은 회사의 첫 수출 샘플을 싣고 인천을 떠납니다.<br>수출길을 막는 보스 4마리를 넘어 계약서를 받아 오세요!</p>
+      <div class="bosses"><span><i>👾</i>짝퉁 대마왕</span><span><i>🗿</i>규제 거인</span><span><i>🐉</i>환율 드래곤</span><span><i>🧱</i>관세 장벽</span></div>
     </div>
     <div class="card">
       <h3 style="font-size:16px">🎯 이렇게 플레이해요</h3>
@@ -117,6 +127,7 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
         <div class="lg bad"><b>🦠 짝퉁 · 🌀 환율 태풍</b>튼튼하고 총알도 쏴요</div>
         <div class="lg good"><b>💰 수출 대금</b>격파하면 떨어져요</div>
         <div class="lg good"><b>🛡 실드 · ❤️ 하트</b>피격을 막아 줘요</div>
+        <div class="lg boost" style="background:#ede9fe"><b>🚪 퀴즈 게이트</b>비행 중 문제가 나오면 정답 쪽 문으로 날아가세요. 맞히면 무기·실드 강화에 보스 체력 감소! 틀려도 피해는 없어요.</div>
         <div class="lg boost"><b>⭐ 0→1 부스터</b>무기 레벨 UP(최대 4단계) + 점수 2배 + 제로투원 실전 팁 공개! 피격되면 무기가 1단계 내려가요.</div>
       </div>
       <button class="btn" id="btnStart">🚀 이륙하기</button>
@@ -132,6 +143,7 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
         <div class="r"><span id="hLives">❤️❤️❤️</span><small id="hStage">STAGE 1 · 중국</small></div>
       </div>
       <button class="pausebtn" id="btnPause" aria-label="일시정지">⏸</button>
+      <div class="qbar hidden" id="qbar" aria-live="polite"></div>
       <div class="tip" id="tip"></div>
       <div class="overlay hidden" id="ovl"></div>
     </div>
@@ -145,7 +157,7 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
       <div class="bossrow" id="rBoss"></div>
       <div class="stats">
         <div class="st"><b id="rKills">0</b><span>격파한 리스크</span></div>
-        <div class="st"><b id="rWeap">1</b><span>최고 무기 Lv</span></div>
+        <div class="st"><b id="rQuiz">0/0</b><span>퀴즈 정답</span></div>
         <div class="st"><b id="rTips">0/6</b><span>모은 팁</span></div>
       </div>
       <p class="hint" id="rBest"></p>
@@ -153,6 +165,10 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
         <button class="btn" id="btnAgain">🔁 다시 도전</button>
         <button class="btn sub" id="btnShare" style="margin-top:16px">📋 기록 공유</button>
       </div>
+    </div>
+    <div class="card">
+      <h3>📚 비행 중에 만난 해외진출 지식</h3>
+      <div class="svc" id="learn"></div>
     </div>
     <div class="card">
       <h3>⭐ 게임 속 리스크, 실제로는 제로투원이 막아 드려요</h3>
@@ -178,12 +194,12 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
 <script>
 (function(){
 "use strict";
-var KEY="z21-zero-rush-v2";
+var KEY="z21-zero-rush-v3";
 var LINKS=[
   {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
   {t:"해외진출 무료 진단",d:"내 제품 추천국·인증·로드맵",u:"https://karma7000.github.io/export-diagnosis/",hl:1},
   {t:"중국 소싱 무료 진단",d:"산지·공장·문의문",u:"https://karma7000.github.io/china-sourcing/"},
-  {t:"해외진출 탐험 레이싱",d:"5개국 로드 레이싱",u:"https://karma7000.github.io/export-game/"},
+  {t:"해외진출 세계일주 보드게임",d:"16개국 퀴즈 보드게임",u:"https://karma7000.github.io/export-game/"},
   {t:"AI 해외진출 심층 리포트",d:"AI가 쓰는 맞춤 리포트",u:"https://zero-to-one-ai-report.vercel.app"},
   {t:"AI 중국 소싱 리포트",d:"AI 소싱 전략 리포트",u:"https://ai-china-sourcing-diagnosis.vercel.app"},
   {t:"컨설팅·문의",d:"대표가 직접 상담",u:"https://karma7000.github.io/contact.html",hl:1}
@@ -196,10 +212,28 @@ var TIPS=[
   {e:"🤝",t:"바이어·유통채널 발굴",d:"현지 바이어와 유통 파트너를 연결해 드립니다.",k:"바이어"},
   {e:"💱",t:"가격·마진 설계",d:"관세·수수료·환율까지 넣은 수출 가격표를 만들어요.",k:"관세·환율 대비"}
 ];
+/* talk: [얼굴, 이름, 대사, 보스여부] · info: 비행 중 무전 · quiz: [문제, 정답, 오답, 해설] */
 var STAGES=[
- {n:"중국",c1:"#2a0f3d",c2:"#5b1133",dur:32,boss:{e:"👾",n:"짝퉁 대마왕",hp:70,sol:"실전에선: 진출 전에 중국 상표를 먼저 출원하고, 플랫폼 지재권 신고로 짝퉁을 막습니다.",svc:"인증·상표 리스크 점검"}},
- {n:"동남아",c1:"#06302f",c2:"#0f5f4a",dur:34,boss:{e:"🗿",n:"규제 거인",hp:105,sol:"실전에선: 나라별 화장품·식품 신고, 할랄 인증, 현지 수입자 구조를 미리 설계합니다.",svc:"9개국 시장조사"}},
- {n:"글로벌",c1:"#0b1d3a",c2:"#1b3f7a",dur:36,boss:{e:"🧱",n:"관세 장벽",hp:145,sol:"실전에선: HS코드 확인과 FTA 원산지증명으로 관세를 줄이고, 관세까지 넣은 가격표를 만듭니다.",svc:"가격·마진 설계"}}
+ {n:"중국",c1:"#2a0f3d",c2:"#5b1133",ch:"CHAPTER 1 · 인천 → 상하이",tt:"사라진 이름",dur:30,
+  talk:[["👩‍💻","관제사 하나","조종사 제로, 화물칸에 작은 회사의 첫 수출 샘플이 실렸어요. 이름은 '원'. 꼭 계약서를 받아 와요!"],["🧑‍✈️","조종사 제로","0에서 1을 만드는 비행, 출발합니다!"],["👾","짝퉁 대마왕","크크, 그 이름 내가 먼저 등록해 버릴까?",1]],
+  info:["중국은 상표를 먼저 출원한 사람이 권리를 갖는 게 원칙이에요.","춘절 전후에는 공장이 길게 쉬어요. 발주는 미리!","중국 본토는 간체, 대만·홍콩은 번체를 써요."],
+  quiz:[["중국 상표권, 원칙적으로 누구 것?","먼저 출원한 사람","먼저 사용한 사람","중국은 선출원주의라 진출 전에 상표부터 출원해야 안전합니다."],["중국 '쌍십일' 쇼핑 축제는?","11월 11일","10월 10일","11.11(광군제)은 중국의 대표 온라인 쇼핑 축제입니다."],["중국 본토 상세페이지 글자는?","간체","번체","본토는 간체, 대만·홍콩은 번체를 씁니다."]],
+  boss:{e:"👾",n:"짝퉁 대마왕",hp:70,sol:"실전에선: 진출 전에 중국 상표를 먼저 출원하고, 플랫폼 지재권 신고로 짝퉁을 막습니다.",svc:"인증·상표 리스크 점검",after:"'원'의 이름을 되찾았어요. 상하이 바이어가 동남아에도 소개해 주겠대요!"}},
+ {n:"동남아",c1:"#06302f",c2:"#0f5f4a",ch:"CHAPTER 2 · 상하이 → 자카르타",tt:"도장 백 개의 숲",dur:30,
+  talk:[["👩‍💻","관제사 하나","동남아 바이어들이 기다려요. 그런데 나라마다 필요한 서류가 전부 달라요."],["🧑‍✈️","조종사 제로","한 장씩 챙기면 됩니다. 할랄 서류부터 확인!"],["🗿","규제 거인","도장… 하나 더… 받아 와라…",1]],
+  info:["인도네시아는 인구 2억 7천만 명이 넘는 동남아 최대 시장이에요.","베트남·필리핀은 착불(COD) 주문이 많아 미수령 비용도 계산해야 해요.","싱가포르는 영어로 테스트하기 좋은 동남아 거점이에요."],
+  quiz:[["말레이시아·인도네시아 식품의 핵심 인증은?","할랄","코셔","무슬림 인구가 많은 두 나라에서는 할랄 인증이 유통을 크게 좌우합니다."],["동남아 인구 1위 나라는?","인도네시아","태국","인도네시아는 2억 7천만 명이 넘는 동남아 최대 인구 국가입니다."],["태국 화장품 신고는 보통 누구 명의?","현지 수입자","한국 소비자","현지 수입자 명의로 신고해 파트너 선택과 계약 조건이 중요합니다."]],
+  boss:{e:"🗿",n:"규제 거인",hp:95,sol:"실전에선: 나라별 화장품·식품 신고, 할랄 인증, 현지 수입자 구조를 미리 설계합니다.",svc:"9개국 시장조사",after:"서류를 모두 통과! 샘플을 써 본 두바이 바이어에게서 연락이 왔어요."}},
+ {n:"중동",c1:"#3b1d06",c2:"#8a4b12",ch:"CHAPTER 3 · 자카르타 → 두바이",tt:"황금빛 환율 폭풍",dur:30,
+  talk:[["👩‍💻","관제사 하나","계약 금액은 그대로인데 받을 돈이 줄고 있어요. 환율이 요동쳐요!"],["🧑‍✈️","조종사 제로","가격표에 안전벨트를 매야겠네요. 꽉 잡으세요!"],["🐉","환율 드래곤","네 마진은 내가 삼켜 주마!",1]],
+  info:["두바이 제벨알리 자유구역은 중동·아프리카 재수출 거점이에요.","라마단·이드 기간에는 선물과 식품 소비가 늘어요.","견적서에는 통화와 유효기간을 꼭 적어 두세요."],
+  quiz:[["두바이가 있는 나라는?","UAE","사우디","두바이는 아랍에미리트(UAE)의 도시로, 중동 재수출 거점입니다."],["환율 위험을 줄이는 방법은?","환변동보험","가격표 없애기","한국무역보험공사의 환변동보험 등으로 환율 변동에 대비할 수 있습니다."],["FOB 가격에 국제 해상운임은?","포함되지 않는다","포함된다","FOB는 본선에 실을 때까지의 조건이라 이후 운임은 구매자가 부담합니다."]],
+  boss:{e:"🐉",n:"환율 드래곤",hp:120,sol:"실전에선: 환율 변동 구간별 가격표를 만들고, 견적 유효기간과 환변동보험으로 마진을 지킵니다.",svc:"가격·마진 설계",after:"마진을 지켜 냈어요! 이제 마지막 목적지, 유럽과 미국이에요."}},
+ {n:"유럽·미국",c1:"#0b1d3a",c2:"#1b3f7a",ch:"CHAPTER 4 · 두바이 → 파리 → 뉴욕",tt:"마지막 장벽",dur:32,
+  talk:[["👩‍💻","관제사 하나","뉴욕 바이어가 계약서를 들고 기다려요. 하지만 하늘 끝까지 솟은 장벽이 보여요!"],["🧑‍✈️","조종사 제로","원산지증명서와 HS코드, 준비 완료. 돌파합니다!"],["🧱","관세 장벽","통행세를 내지 않으면 지나갈 수 없다.",1]],
+  info:["관세율과 인증은 HS코드에서 갈려요. 가장 먼저 확정하세요.","EU 화장품은 책임자 지정과 CPNP 신고가 필요해요.","무선 제품을 미국에 팔려면 FCC 인증을 확인하세요."],
+  quiz:[["FTA 특혜관세를 받으려면?","원산지증명서","사업자등록증","협정별 원산지 기준을 충족하고 원산지증명을 갖춰야 합니다."],["EU 화장품 신고 포털은?","CPNP","FDA","EU는 책임자(RP)를 지정하고 CPNP에 신고합니다."],["관세율을 정하는 번호는?","HS코드","바코드","HS코드가 달라지면 관세율과 필요한 인증도 달라집니다."]],
+  boss:{e:"🧱",n:"관세 장벽",hp:145,sol:"실전에선: HS코드 확인과 FTA 원산지증명으로 관세를 줄이고, 관세까지 넣은 가격표를 만듭니다.",svc:"가격·마진 설계",after:"장벽 너머로 뉴욕의 불빛이 보여요. 바이어가 손을 흔들고 있어요!"}}
 ];
 var EN={
  bomb:{e:"💣",hp:1,sc:100,r:16},
@@ -221,10 +255,29 @@ function setup(){var d=Math.min(window.devicePixelRatio||1,2);cv.width=W*d;cv.he
 function rnd(a,b){return a+Math.random()*(b-a)}
 
 function newGame(){
-  g={stage:0,t:0,x:W/2,y:H-90,tx:null,ty:null,lives:3,inv:0,shield:0,boost:0,weap:1,maxWeap:1,fire:0,score:0,kills:0,
-     bul:[],eb:[],en:[],items:[],parts:[],pops:[],stars:[],spawn:1,boss:null,bossDown:[],tipsGot:[],state:"run",paused:false,shake:0};
+  g={stage:0,t:0,qset:[],x:W/2,y:H-90,tx:null,ty:null,lives:3,inv:0,shield:0,boost:0,weap:1,maxWeap:1,fire:0,score:0,kills:0,
+     bul:[],eb:[],en:[],items:[],parts:[],pops:[],stars:[],spawn:1,boss:null,bossDown:[],tipsGot:[],gate:null,qN:0,qOk:0,qTot:0,weak:0,infoN:0,learn:[],state:"run",paused:false,shake:0};
   for(var i=0;i<60;i++)g.stars.push({x:Math.random()*W,y:Math.random()*H,z:rnd(.3,1)});
 }
+function brief(){
+  var S=STAGES[g.stage];g.state="brief";
+  g.qset=S.quiz.slice().sort(function(){return Math.random()-.5}).slice(0,2);g.qN=0;g.weak=0;g.infoN=0;draw();
+  ovl('<div class="ch">'+S.ch+'</div><h3>'+S.tt+'</h3><div class="talk">'+S.talk.map(function(t){return '<div class="tk'+(t[3]?" boss":"")+'"><i>'+t[0]+'</i><div><b>'+t[1]+'</b>'+t[2]+'</div></div>'}).join("")+'</div><button class="btn" id="btnFly">✈️ 비행 시작</button>');
+}
+function startGate(){
+  var q=g.qset[g.qN++],left=Math.random()<.5;
+  g.gate={q:q,l:left?q[1]:q[2],r:left?q[2]:q[1],ok:left?0:1,y:150,t:0};
+  $("tip").classList.remove("on");
+  $("qbar").innerHTML="<small>🚪 퀴즈 게이트 · 정답 쪽으로 이동!</small>"+q[0];$("qbar").classList.remove("hidden");buzz(40);
+}
+function endGate(){
+  var G=g.gate,ok=(g.x<W/2?0:1)===G.ok;g.gate=null;$("qbar").classList.add("hidden");g.qTot++;
+  g.learn.push({q:G.q[0],a:G.q[1],x:G.q[3],ok:ok});
+  if(ok){g.qOk++;g.weak++;g.score+=1000;g.shield=6;g.weap=Math.min(4,g.weap+1);g.maxWeap=Math.max(g.maxWeap,g.weap);burst(g.x,g.y-20,"#a3e635",30);pop(g.x,g.y-40,"정답! +$1,000","#a3e635");buzz(40)}
+  else pop(g.x,g.y-40,"아쉬워요!","#fda4af");
+  say((ok?"⭕ 정답! ":"❌ 정답은 '"+G.q[1]+"' ")+"<br><span style='font-weight:600'>"+G.q[3]+"</span>",4200);
+}
+function say(h,ms){var el=$("tip");el.innerHTML=h;el.classList.add("on");clearTimeout(showTip.t);showTip.t=setTimeout(function(){el.classList.remove("on")},ms)}
 function spawnEnemy(){
   var s=g.stage,r=Math.random(),k=r<0.34?"bomb":r<0.56?"drop":r<0.8+(s*0.04)?"fake":"fx";
   var T=EN[k],e={k:k,x:rnd(28,W-28),y:-24,hp:T.hp+(k==="fake"||k==="fx"?s:0),t:rnd(0,6),cd:rnd(1,2.2)};
@@ -278,8 +331,9 @@ function hurt(){
 }
 function startBoss(){
   var B=STAGES[g.stage].boss;
-  g.boss={e:B.e,n:B.n,hp:B.hp,max:B.hp,x:W/2,y:-70,ty:110,t:0,cd:1.6,cd2:1};
-  toast("⚠️ 보스 등장: "+B.n);buzz(60);
+  var hp=Math.round(B.hp*(1-g.weak*0.15));
+  g.boss={e:B.e,n:B.n,hp:hp,max:B.hp,x:W/2,y:-70,ty:110,t:0,cd:1.6,cd2:1};
+  toast("⚠️ 보스 등장: "+B.n+(g.weak?" · 퀴즈로 약점 발견! 체력 −"+g.weak*15+"%":""));buzz(60);
 }
 function bossDown(){
   var B=STAGES[g.stage].boss,bx=g.boss.x,by=g.boss.y;
@@ -289,21 +343,27 @@ function bossDown(){
   setTimeout(function(){
     if(!g||g.state!=="clear")return;
     var lastStage=g.stage===STAGES.length-1;
-    ovl('<div class="big">'+B.e+'💥</div><h3>'+B.n+' 격파!</h3><p>+'+fmt(3000*(g.stage+1))+' 보너스</p><div class="sol"><b>⭐ 제로투원 솔루션</b>'+B.sol+'</div><button class="btn" id="btnNext">'+(lastStage?"🏆 결과 보기":"✈️ 다음 스테이지: "+STAGES[g.stage+1].n)+'</button>');
+    ovl('<div class="big">'+B.e+'💥</div><h3>'+B.n+' 격파!</h3><p>+'+fmt(3000*(g.stage+1))+' 보너스</p><div class="talk" style="margin-top:10px"><div class="tk"><i>👩‍💻</i><div><b>관제사 하나</b>'+B.after+'</div></div></div><div class="sol"><b>⭐ 제로투원 솔루션</b>'+B.sol+'</div><button class="btn" id="btnNext">'+(lastStage?"🗽 뉴욕에 착륙하기":"✈️ 다음 목적지: "+STAGES[g.stage+1].n)+'</button>');
   },700);
 }
 function update(dt){
-  var S=STAGES[g.stage];g.t+=dt;
+  var S=STAGES[g.stage];if(!g.gate)g.t+=dt;
   // move
   var sp=300;
   if(keys.l)g.x-=sp*dt;if(keys.r)g.x+=sp*dt;if(keys.u)g.y-=sp*dt;if(keys.d)g.y+=sp*dt;
   if(g.tx!==null){g.x+=(g.tx-g.x)*Math.min(1,dt*14);g.y+=(g.ty-g.y)*Math.min(1,dt*14)}
-  g.x=Math.max(20,Math.min(W-20,g.x));g.y=Math.max(140,Math.min(H-30,g.y));
+  g.x=Math.max(20,Math.min(W-20,g.x));g.y=Math.max(g.gate?400:140,Math.min(H-30,g.y));
   g.fire-=dt;if(g.fire<=0){shoot();g.fire=g.weap>=4?0.13:0.16}
   ["inv","shield","boost","shake"].forEach(function(k){if(g[k]>0)g[k]-=dt});
   // spawn
   if(!g.boss&&g.state==="run"){
-    if(g.t<S.dur){g.spawn-=dt;if(g.spawn<=0){spawnWave();g.spawn=Math.max(0.45,1.05-g.stage*0.15-g.t*0.008)}}
+    if(g.gate){
+      var Q=g.gate;Q.t+=dt;if(Q.t>1.6)Q.y+=88*dt;
+      if(Q.y>=g.y-6)endGate();
+    }else if(g.qN<g.qset.length&&g.t>(g.qN?S.dur*0.72:S.dur*0.3)){if(!g.en.length&&!g.eb.length)startGate();}
+    else if(g.t<S.dur){
+      if(g.infoN<S.info.length&&g.t>3+g.infoN*S.dur*0.36){say("📡 하나의 무전<br><span style='font-weight:600'>"+S.info[g.infoN++]+"</span>",3800)}
+      g.spawn-=dt;if(g.spawn<=0){spawnWave();g.spawn=Math.max(0.45,1.05-g.stage*0.15-g.t*0.008)}}
     else if(!g.en.length)startBoss();
   }
   // bullets
@@ -364,6 +424,15 @@ function draw(){
   ctx.textAlign="center";ctx.textBaseline="middle";
   g.items.forEach(function(it){var e=it.k==="coin"?"💰":it.k==="star"?"⭐":it.k==="shield"?"🛡":"❤️";if(it.k==="star"){ctx.fillStyle="rgba(253,230,138,.3)";ctx.beginPath();ctx.arc(it.x,it.y,20+Math.sin(g.t*8)*3,0,6.28);ctx.fill()}ctx.font="24px sans-serif";ctx.fillText(e,it.x,it.y)});
   g.en.forEach(function(e){var T=EN[e.k];ctx.font=(T.r*2)+"px sans-serif";if(e.flash>0){ctx.fillStyle="rgba(255,255,255,.8)";ctx.beginPath();ctx.arc(e.x,e.y,T.r,0,6.28);ctx.fill()}ctx.fillText(T.e,e.x,e.y)});
+  if(g.gate){
+    var Q=g.gate,gy=Q.y;ctx.textAlign="center";
+    [[Q.l,0,"#22d3ee"],[Q.r,1,"#f472b6"]].forEach(function(o){
+      var x0=o[1]?W/2+4:8,w=W/2-12,here=(g.x<W/2?0:1)===o[1];
+      ctx.globalAlpha=here?0.95:0.6;ctx.fillStyle=o[2];ctx.fillRect(x0,gy-24,w,48);
+      ctx.globalAlpha=here?0.22:0.1;ctx.fillRect(x0,gy+24,w,H);ctx.globalAlpha=1;
+      ctx.fillStyle="#1a1446";var fs=17;do{ctx.font="900 "+fs+"px sans-serif";fs--}while(ctx.measureText(o[0]).width>w-12&&fs>9);ctx.fillText(o[0],x0+w/2,gy);
+    });
+  }
   var B=g.boss;
   if(B){
     ctx.fillStyle="rgba(244,114,182,.18)";ctx.beginPath();ctx.arc(B.x,B.y,58+Math.sin(B.t*4)*4,0,6.28);ctx.fill();
@@ -376,8 +445,8 @@ function draw(){
   g.parts.forEach(function(p){ctx.globalAlpha=Math.max(0,p.l*1.5);ctx.fillStyle=p.c;ctx.fillRect(p.x-2,p.y-2,4,4)});ctx.globalAlpha=1;
   drawJet(g.x,g.y);
   g.pops.forEach(function(p){ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.font="900 14px sans-serif";ctx.fillText(p.t,p.x,p.y)});ctx.globalAlpha=1;
-  if(g.t<2.2&&!B){ctx.fillStyle="rgba(255,255,255,"+Math.min(1,2.2-g.t)+")";ctx.font="900 26px sans-serif";ctx.fillText("STAGE "+(g.stage+1)+" · "+S.n,W/2,H/2-30)}
-  if(!B&&g.state==="run"){ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(30,80,W-60,6);ctx.fillStyle="#a78bfa";ctx.fillRect(30,80,(W-60)*Math.min(1,g.t/S.dur),6)}
+  if(g.t<2.2&&!B&&g.state==="run"){ctx.fillStyle="rgba(255,255,255,"+Math.min(1,2.2-g.t)+")";ctx.font="900 26px sans-serif";ctx.fillText("STAGE "+(g.stage+1)+" · "+S.n,W/2,H/2-30)}
+  if(!B&&!g.gate&&g.state==="run"){ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(30,80,W-60,6);ctx.fillStyle="#a78bfa";ctx.fillRect(30,80,(W-60)*Math.min(1,g.t/S.dur),6)}
   ctx.restore();
   $("hScore").textContent=fmt(g.score);
   $("hWeap").textContent="무기 Lv."+g.weap+(g.boost>0?" · ⭐2배":"")+(g.shield>0?" · 🛡":"");
@@ -394,16 +463,23 @@ function ovl(h){var o=$("ovl");o.innerHTML=h;o.classList.remove("hidden")}
 function hideOvl(){$("ovl").classList.add("hidden")}
 $("ovl").addEventListener("click",function(e){
   if(e.target.id==="btnNext"){
-    if(g.stage===STAGES.length-1){end(true);return}
-    g.stage++;g.t=0;g.en=[];g.eb=[];g.spawn=1.2;g.state="run";hideOvl();last=performance.now();
+    if(g.stage===STAGES.length-1){ending();return}
+    g.stage++;g.t=0;g.en=[];g.eb=[];g.items=[];g.spawn=1.2;g.lives=Math.min(3,g.lives+1);cancelAnimationFrame(raf);brief();
+  }else if(e.target.id==="btnFly"){g.state="run";hideOvl();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  }else if(e.target.id==="btnEnd"){end(true);
   }else if(e.target.id==="btnResume")pause(false);
 });
+function ending(){
+  g.state="ending";cancelAnimationFrame(raf);
+  ovl('<div class="big">📜🗽</div><div class="ch">EPILOGUE</div><h3>첫 번째 계약서</h3><div class="talk"><div class="tk"><i>🧑‍💼</i><div><b>뉴욕 바이어</b>샘플 정말 좋네요. 첫 주문, 여기 서명할게요!</div></div><div class="tk"><i>👩‍💻</i><div><b>관제사 하나</b>들었어요? 0이 드디어 1이 됐어요!</div></div><div class="tk"><i>🧑‍✈️</i><div><b>조종사 제로</b>다음 화물은… 당신의 제품인가요?</div></div></div><button class="btn" id="btnEnd">🏆 비행 기록 보기</button>');
+}
 function pause(p){if(!g||g.state!=="run")return;g.paused=p;if(p)ovl('<h3>⏸ 일시정지</h3><p>준비되면 다시 이륙하세요</p><button class="btn" id="btnResume">계속하기</button>');else{hideOvl();last=performance.now()}}
 function title(win,s){
-  if(win&&s>=40000)return ["🏆 글로벌 수출 레전드","보스 3마리를 모두 격파! 이제 진짜 제품으로 도전할 차례예요."];
+  if(win&&s>=90000)return ["🏆 글로벌 수출 레전드","보스 4마리를 모두 격파! 이제 진짜 제품으로 도전할 차례예요."];
   if(win)return ["🌏 글로벌 진출 에이스","모든 장벽을 넘었습니다. 점수 2배 부스터를 노리면 레전드!"];
   var b=g.bossDown.filter(Boolean).length;
-  if(b>=2)return ["🌴 동남아 개척 파일럿","규제 거인까지 격파! 관세 장벽만 넘으면 됩니다."];
+  if(b>=3)return ["🐉 환율 드래곤 헌터","이제 관세 장벽만 넘으면 뉴욕입니다!"];
+  if(b>=2)return ["🌴 동남아 개척 파일럿","규제 거인까지 격파! 다음은 두바이의 환율 드래곤입니다."];
   if(b>=1)return ["🐉 짝퉁 퇴치 파일럿","첫 보스 격파! 무기 레벨을 지키며 다음 스테이지로."];
   return ["🚀 수습 파일럿","⭐ 부스터로 무기를 키우고 다시 도전해 보세요!"];
 }
@@ -412,18 +488,19 @@ function end(win){
   g.tipsGot.forEach(function(t){if(saved.tips.indexOf(t)<0)saved.tips.push(t)});save();
   g.state="end";cancelAnimationFrame(raf);hideOvl();$("tip").classList.remove("on");
   $("rTitle").textContent=tt[0];$("rScore").innerHTML=fmt(s)+"<small> 수출액</small>";
-  $("rMsg").textContent=(win?"3개 스테이지 완전 정복! ":"하트를 모두 잃었어요. ")+tt[1];
+  $("rMsg").textContent=(win?"4개 챕터 완주! ":"하트를 모두 잃었어요. ")+tt[1];
   $("rBoss").innerHTML=STAGES.map(function(S,i){var on=!!g.bossDown[i];return '<div class="bs'+(on?" on":"")+'"><i>'+S.boss.e+'</i>'+S.boss.n+'<br><small>'+(on?"격파!":"미격파")+'</small></div>'}).join("");
-  $("rKills").textContent=g.kills;$("rWeap").textContent=g.maxWeap;$("rTips").textContent=saved.tips.length+"/"+TIPS.length;
+  $("rKills").textContent=g.kills;$("rQuiz").textContent=g.qOk+"/"+g.qTot;$("qbar").classList.add("hidden");
+  $("learn").innerHTML=g.learn.map(function(l){return '<div class="sv'+(l.ok?" got":"")+'"><i>'+(l.ok?"⭕":"❌")+'</i><div><b>'+l.q+" → "+l.a+'</b>'+l.x+'</div></div>'}).join("")||'<p class="hint">퀴즈 게이트까지 가면 지식이 여기에 쌓여요.</p>';$("rTips").textContent=saved.tips.length+"/"+TIPS.length;
   $("rBest").textContent=(best?"🎉 최고 기록 갱신! ":"최고 기록 ")+fmt(saved.best);
   $("svcList").innerHTML=TIPS.map(function(t){var got=saved.tips.indexOf(t.t)>=0;return '<div class="sv'+(got?" got":"")+'"><i>'+t.e+'</i><div><span class="tag">'+(got?"⭐ 획득한 팁 · ":"🔒 미획득 · ")+t.k+'</span><b>'+t.t+'</b>'+t.d+'</div></div>'}).join("")+'<a class="btn" style="margin-top:6px;text-align:center;text-decoration:none" href="https://karma7000.github.io/contact.html" target="_blank" rel="noopener">💬 제로투원에 무료 상담 받기</a>';
   updBest();show("sResult");g.result={s:s,t:tt[0],win:win};
 }
 function updBest(){$("bestBadge").textContent="최고 "+fmt(saved.best||0)}
-function start(){setup();newGame();hideOvl();show("sGame");last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function start(){setup();newGame();hideOvl();$("qbar").classList.add("hidden");$("tip").classList.remove("on");show("sGame");cancelAnimationFrame(raf);brief()}
 function share(){
   var r=g&&g.result||{s:saved.best,t:""};
-  var txt="✈️ 제로투원 글로벌 러시\n"+r.t+" · 수출액 "+fmt(r.s)+"\n짝퉁 대마왕·규제 거인·관세 장벽, 당신은 몇 마리 잡을 수 있나요?\nhttps://karma7000.github.io/zero-rush/";
+  var txt="✈️ 제로투원 글로벌 러시\n"+r.t+" · 수출액 "+fmt(r.s)+"\n짝퉁 대마왕·규제 거인·환율 드래곤·관세 장벽, 당신은 몇 마리 잡을 수 있나요?\nhttps://karma7000.github.io/zero-rush/";
   function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했습니다")}catch(e){toast("복사에 실패했습니다")}document.body.removeChild(ta)}
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){toast("복사했습니다")},fb);else fb();
 }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>해외진출 무료 진단 | Zero to One Company</title>
-<meta name="description" content="제품과 준비 상태를 넣으면 추천 국가 TOP 3 심층 분석, 국가별 인증·채널·현지화 전략, 90일 실행 로드맵, 지원사업과 수출 서류까지 담은 무료 해외진출 리포트를 만들어 드립니다.">
+<meta name="description" content="제품과 준비 상태를 넣으면 제품명에 맞춘 분석과 국가별 인증·채널·현지화 전략, 90일 실행 로드맵, 지원사업과 수출 서류까지 담은 무료 해외진출 리포트를 만들어 드립니다.">
 <meta name="theme-color" content="#0f1a2e">
 <link rel="manifest" href="/export-diagnosis/manifest.json">
 <link rel="icon" href="/export-diagnosis/icon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta property="og:title" content="해외진출 무료 진단 리포트 | Zero to One Company">
-<meta property="og:description" content="추천 국가 심층 분석 · 인증·채널·현지화 · 90일 로드맵 · 지원사업 · 수출 서류">
+<meta property="og:description" content="제품명 맞춤 분석 · 국가별 심층 분석 · 인증·채널·현지화 · 90일 로드맵 · 지원사업 · 수출 서류">
 <meta property="og:url" content="https://karma7000.github.io/export-diagnosis/">
 <style>
 :root{--bg:#0f1a2e;--bg2:#16233d;--card:#fff;--ink:#0f1a2e;--mute:#5b6b85;--line:#e3e8f1;--blue:#2f6fed;--blue-d:#1f55c4;--em:#10b981;--em-d:#0b8a62;--amber:#f59e0b;--red:#ef4444;--soft:#f4f7fb;--radius:16px}
@@ -57,6 +57,8 @@ input:focus{border-color:var(--blue)}
 .btn-main{background:linear-gradient(135deg,var(--blue),var(--em));color:#fff;width:100%;margin-top:20px;box-shadow:0 8px 20px rgba(47,111,237,.3)}
 .btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.seen{font-size:13px;color:var(--em-d);font-weight:700;margin-top:6px;min-height:1px}
+.rl{font-size:13px;font-weight:700;margin:10px 0 6px;color:var(--blue-d)}.rl small{font-weight:500;color:var(--mute);margin-left:4px}
 .hidden{display:none!important}
 /* report */
 .sum{background:linear-gradient(135deg,#0f1a2e,#1d3b6e);color:#fff;border:0}
@@ -148,8 +150,8 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
   <div class="wrap">
     <div class="brandline"><img src="/export-diagnosis/icon.svg" alt="">Zero to One Company · 해외진출 무료 진단</div>
     <h1>🌏 우리 제품, 해외 어디부터?</h1>
-    <p>제품과 준비 상태를 알려 주시면 컨설턴트가 쓰는 방식으로 <b>추천 국가 심층 분석 · 인증·채널·현지화 전략 · 90일 로드맵 · 지원사업 · 수출 서류</b>까지 한 번에 정리해 드립니다.</p>
-    <div class="pills"><span class="pill">가입 없음</span><span class="pill">완전 무료</span><span class="pill">12개국 비교</span><span class="pill">리포트 10개 섹션</span><span class="pill">PDF 저장</span></div>
+    <p>제품과 준비 상태를 알려 주시면 컨설턴트가 쓰는 방식으로 <b>제품명 맞춤 분석 · 국가별 심층 분석 · 인증·채널·현지화 전략 · 90일 로드맵 · 지원사업 · 수출 서류</b>까지 한 번에 정리해 드립니다.</p>
+    <div class="pills"><span class="pill">가입 없음</span><span class="pill">완전 무료</span><span class="pill">17개국 분석</span><span class="pill">제품명 맞춤 리포트</span><span class="pill">PDF 저장</span></div>
   </div>
 </header>
 
@@ -159,20 +161,22 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
     <p class="sub">입력값은 이 기기에만 저장됩니다.</p>
     <label class="f" for="pname">제품명</label>
     <input type="text" id="pname" maxlength="60" placeholder="예: 비건 수분크림 50ml" autocomplete="off">
-    <label class="f">카테고리</label>
+    <p class="seen" id="seen" aria-live="polite"></p>
+    <label class="f">카테고리 <small>(제품명을 넣으면 자동으로 골라 드려요)</small></label>
     <div class="cats" id="cats" role="group" aria-label="카테고리"></div>
     <label class="f" for="price">국내 판매가 (원)</label>
     <input type="text" id="price" inputmode="numeric" placeholder="예: 28,000" autocomplete="off">
-    <label class="f">제품 강점 <small>(여러 개 선택)</small></label>
-    <div class="chips" id="strengths"></div>
 
     <h2 style="margin-top:28px"><span class="no">2</span>판매 목표</h2>
     <label class="f">판매 방식</label>
     <div class="chips" id="goals"></div>
     <label class="f">수출 경험</label>
     <div class="chips" id="exps"></div>
-    <label class="f">관심 지역 <small>(선택 안 하면 전체 비교)</small></label>
-    <div class="chips" id="regions"></div>
+    <label class="f">관심 지역 <small>(여러 개 선택 · 선택 안 하면 전체에서 추천)</small></label>
+    <p class="rl">국가로 고르기 <small>고른 나라만 바로 분석해요</small></p>
+    <div class="chips" id="regC"></div>
+    <p class="rl">대륙·권역으로 고르기 <small>그 안에서 맞는 나라를 순위로 추천해요</small></p>
+    <div class="chips" id="regA"></div>
 
     <h2 style="margin-top:28px"><span class="no">3</span>준비 상태</h2>
     <p class="sub">이미 준비된 항목만 켜 주세요.</p>
@@ -182,11 +186,12 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
 
   <div id="result" class="hidden">
     <section class="card sum" id="secSum"></section>
+    <section class="card" id="secProd"></section>
     <section class="card"><h2><span class="no">01</span>준비 현황 상세 진단</h2><p class="sub">항목마다 지금 상태와 바로 할 일을 정리했습니다.</p><div class="items" id="items"></div></section>
-    <section class="card"><h2><span class="no">02</span>추천 국가 TOP 3 심층 분석</h2><p class="sub">카테고리 적합도 · 가격대 · 제품 강점 · 관심 지역 · 규제 부담을 함께 따졌습니다. 국가를 눌러 펼쳐 보세요.</p><div id="countries"></div></section>
-    <section class="card"><h2><span class="no">03</span>한눈에 비교</h2><p class="sub">TOP 3 국가를 같은 기준으로 놓고 봅니다.</p><div class="tbl-wrap" id="compare"></div></section>
+    <section class="card"><h2><span class="no">02</span><span id="ctyT">국가별 심층 분석</span></h2><p class="sub" id="ctyS"></p><div id="countries"></div></section>
+    <section class="card" id="secCmp"><h2><span class="no">03</span>한눈에 비교</h2><p class="sub">분석한 국가를 같은 기준으로 놓고 봅니다.</p><div class="tbl-wrap" id="compare"></div></section>
     <section class="card" id="secCat"></section>
-    <section class="card"><h2><span class="no">05</span>90일 실행 로드맵</h2><p class="sub">빠진 준비 항목과 1순위 국가를 기준으로 짰습니다.</p><div class="road" id="road"></div></section>
+    <section class="card"><h2><span class="no">05</span>90일 실행 로드맵</h2><p class="sub">빠진 준비 항목과 분석한 국가를 기준으로 짰습니다.</p><div class="road" id="road"></div></section>
     <section class="card"><h2><span class="no">06</span>수출 서류 체크리스트</h2><p class="sub">눌러서 완료 표시하면 이 기기에 저장됩니다.</p><ul class="chk" id="docs"></ul></section>
     <section class="card"><h2><span class="no">07</span>활용할 만한 정부·기관 지원</h2><p class="sub">비용 부담을 줄일 수 있는 대표 지원 제도입니다. 공고 시기·조건은 해마다 달라 확인이 필요합니다.</p><div class="sup" id="support"></div>
       <a class="radar" href="https://karma7000.github.io/radar/" target="_blank" rel="noopener"><span style="font-size:24px">📡</span><div><b>제로투원 지원사업 레이더</b><span>지금 신청 가능한 소상공인·수출 지원 공고를 매일 갱신합니다</span></div></a>
@@ -220,10 +225,11 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
 </footer>
 <div class="toast" id="toast"></div>
 
+<script src="/js/products.js?v=20261228"></script>
 <script>
 (function(){
 "use strict";
-var KEY="z21-export-diagnosis-v2";
+var KEY="z21-export-diagnosis-v3";
 var LINKS=[
   {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
   {t:"기존 해외진출 진단",d:"상세 진단표·PDF",u:"https://karma7000.github.io/app/#export"},
@@ -237,13 +243,10 @@ var CATS=[
   {id:"beauty",n:"뷰티·화장품",e:"💄"},{id:"food",n:"식품·건강식품",e:"🍜"},{id:"fashion",n:"패션·잡화",e:"👜"},
   {id:"living",n:"생활·주방",e:"🍳"},{id:"kids",n:"유아동",e:"🧸"},{id:"tech",n:"전자·소형가전",e:"🔌"}
 ];
-var STRENGTHS=[
-  {id:"value",n:"💰 가성비"},{id:"premium",n:"✨ 프리미엄·디자인"},{id:"func",n:"🧪 기능성·효능"},
-  {id:"eco",n:"🌱 친환경·비건"},{id:"kwave",n:"🎤 한류·K콘텐츠 연계"},{id:"halal",n:"☪️ 할랄 인증 보유"},{id:"patent",n:"🔬 특허·기술"}
-];
 var GOALS=[{id:"b2c",n:"🛒 온라인 소비자 판매(B2C)"},{id:"b2b",n:"🤝 바이어·유통사 납품(B2B)"},{id:"both",n:"🔀 둘 다"}];
 var EXPS=[{id:"none",n:"처음이에요"},{id:"some",n:"샘플·소량 수출 경험"},{id:"active",n:"정기적으로 수출 중"}];
-var REGIONS=[{id:"gc",n:"중화권"},{id:"jp",n:"일본"},{id:"sea",n:"동남아"},{id:"us",n:"미국"},{id:"me",n:"중동"}];
+var REG_C=[{id:"CN",n:"중국"},{id:"HK",n:"홍콩"},{id:"TW",n:"대만"},{id:"JP",n:"일본"}];
+var REG_A=[{id:"sea",n:"동남아"},{id:"us",n:"북미"},{id:"eu",n:"유럽"},{id:"me",n:"중동"}];
 var PREP=[
   {id:"cert",n:"인증·등록",d:"수출국 제품 인증·신고 서류"},
   {id:"tm",n:"해외 상표",d:"진출국 상표 출원·등록"},
@@ -374,7 +377,57 @@ var C=[
   logi:"제벨알리 자유구역 창고 활용",
   risk:"제품 등록·할랄 서류가 필요하고, 더운 기후에서의 보관에 주의해야 합니다.",
   pay:"카드·착불",
-  cert:["지자체 제품 등록(두바이 Montaji 등), 할랄 요구 가능, 아랍어 라벨","제품 등록, 할랄 인증, 아랍어 라벨","부담 낮음","ECAS/ESMA 대상 확인","ECAS 완구 적합성","TDRA(무선), ECAS(전기)"]}
+  cert:["지자체 제품 등록(두바이 Montaji 등), 할랄 요구 가능, 아랍어 라벨","제품 등록, 할랄 인증, 아랍어 라벨","부담 낮음","ECAS/ESMA 대상 확인","ECAS 완구 적합성","TDRA(무선), ECAS(전기)"]},
+ {id:"SA",n:"사우디아라비아",r:"me",rn:"중동",fit:[3,2,2,1,2,2],band:3,strict:3,lang:"아랍어·영어",
+  why:"중동에서 인구와 소비 규모가 큰 시장. 젊은 층의 K-뷰티·온라인 소비가 늘고 있는 곳",
+  insight:"젊은 인구 비중이 높고 모바일 쇼핑이 활발합니다. 할랄과 종교 규범을 지키는 표현이 기본입니다.",
+  b2c:"눈(Noon), 아마존 사우디, 자사몰+인스타그램·스냅챗",
+  b2b:"리야드·제다 수입상, 약국·뷰티 체인, 사우디 현지 전시회",
+  local:"아랍어 라벨과 상세페이지, 라마단·이드 시즌 기획, 노출이 적은 모델 이미지",
+  logi:"제다·담맘항 해상, UAE 창고를 거친 배송도 검토",
+  risk:"제품 등록과 적합성 인증에 시간이 걸리고, 현지 수입자가 필요한 품목이 많습니다.",
+  pay:"mada 카드·애플페이·착불",
+  cert:["SFDA 화장품 제품 등록, 아랍어 라벨","SFDA 식품 등록·수입 허가, 품목별 할랄 증명, 아랍어 라벨","SABER 적합성 인증(대상 품목), 아랍어 표시","SABER 적합성 인증(대상 품목)","SABER와 완구 G마크(걸프 적합성) 확인","SABER·전기 안전 인증, 무선은 통신당국 승인"]},
+ {id:"CA",n:"캐나다",r:"us",rn:"북미",fit:[2,2,2,2,2,2],band:3,strict:2,lang:"영어·프랑스어",
+  why:"아시아계 소비층이 두껍고 미국 확장과 함께 보기 좋은 시장",
+  insight:"성분·친환경 정보를 꼼꼼히 봅니다. 토론토·밴쿠버의 아시아계 유통망이 첫 접점이 됩니다.",
+  b2c:"아마존 캐나다, 자사몰(쇼피파이), 월마트 캐나다",
+  b2b:"아시안 마트(T&T·H마트 등) 벤더, 토론토·밴쿠버 수입 유통사",
+  local:"영어·프랑스어 병기 라벨, 성분·친환경 근거 제시",
+  logi:"밴쿠버항 해상, 국토가 넓어 지역별 배송비 차이가 큼",
+  risk:"이중 언어 라벨을 빠뜨리기 쉽고 배송비 부담이 큽니다.",
+  pay:"카드·페이팔·인터랙",
+  cert:["Health Canada 화장품 신고(CNF), 영어·프랑스어 표시","SFCR 수입 허가, 영어·프랑스어 라벨과 영양표시","섬유 라벨(영어·프랑스어 혼용률, 판매자 정보)","소비자제품안전법(CCPSA)·식품접촉 재질 확인","CCPSA 완구 규정, 유해물질·작은 부품 기준","ISED 무선 인증, CSA·cUL 등 전기 안전 인증"]},
+ {id:"GB",n:"영국",r:"eu",rn:"유럽",fit:[3,2,2,2,2,2],band:3,strict:2,lang:"영어",
+  why:"영어로 시작할 수 있는 유럽 시장. K-뷰티·K-푸드 매장이 꾸준히 늘고 있는 곳",
+  insight:"가격 비교와 리뷰 확인이 습관화되어 있고 비건·친환경 메시지에 민감합니다.",
+  b2c:"아마존 UK, 틱톡샵 UK, 자사몰",
+  b2b:"부츠 등 드럭스토어 벤더, 아시안 식품 유통사, 런던 전시회",
+  local:"영국식 영어, 비건·동물실험 관련 근거, 친환경 포장",
+  logi:"펠릭스토항 해상 또는 항공, EU와 통관이 분리되어 있음",
+  risk:"브렉시트 이후 EU와 인증·통관이 따로입니다. EU 등록만으로는 판매할 수 없습니다.",
+  pay:"카드·페이팔·후불결제",
+  cert:["영국 책임자(RP) 지정과 SCPN 제품 신고, 안전성 평가 보고서","영어 라벨·알레르기 표시, 동물성 성분은 별도 수입 요건","섬유 혼용률 표시, 영문 라벨","식품접촉 재질 기준, 일반제품안전 의무","완구 안전 규정(UKCA·CE 표시)과 연령 경고","UKCA·CE 표시(전기·무선), 영국식 플러그(BS 1363)"]},
+ {id:"DE",n:"독일",r:"eu",rn:"유럽",fit:[2,2,2,3,2,2],band:3,strict:3,lang:"독일어",
+  why:"유럽 최대 규모의 경제. 품질과 시험 근거가 확실한 제품에 유리",
+  insight:"시험 결과와 성분 정보를 신뢰하고 광고성 표현을 싫어합니다. 반품이 매우 흔합니다.",
+  b2c:"아마존 독일, 잘란도(패션), 오토(OTTO)",
+  b2b:"dm·로스만 등 드럭스토어 벤더, 메세(프랑크푸르트·쾰른 등) 전시회",
+  local:"독일어 상세·설명서, 시험 성적과 친환경 인증, 정확한 치수",
+  logi:"함부르크항 해상, 독일 창고에서 EU 전역 배송",
+  risk:"포장재 등록(LUCID)과 전자제품 WEEE 등록을 빠뜨리면 판매가 막힐 수 있고 반품률이 높습니다.",
+  pay:"페이팔·후불 청구서(Rechnung)·카드",
+  cert:["EU 책임자(RP) 지정과 CPNP 신고, 안전성 평가 보고서, 독일어 표시","EU 식품 표시 규정, 동물성 성분 별도 요건, 독일어 라벨","EU 섬유 표시 규정(혼용률), REACH 유해물질 기준","EU 식품접촉 재질 규정과 독일 LFGB 시험, GPSR 책임자","CE 표시·EN 71 완구 시험, GPSR 책임자","CE(무선 RED·전기), RoHS, WEEE 등록"]},
+ {id:"FR",n:"프랑스",r:"eu",rn:"유럽",fit:[3,2,2,2,2,1],band:3,strict:3,lang:"프랑스어",
+  why:"뷰티·패션의 상징성이 큰 시장. 브랜드 이미지를 만들기 좋은 곳",
+  insight:"브랜드의 이야기와 감성, 성분의 자연 유래 여부를 함께 봅니다. 약국 화장품 문화가 강합니다.",
+  b2c:"아마존 프랑스, 세포라(입점형), 자사몰",
+  b2b:"파리 뷰티·패션 전시회, 편집숍, 파라파머시 벤더",
+  local:"프랑스어 표시 필수, 브랜드 스토리와 디자인 완성도",
+  logi:"르아브르항 해상, EU 창고 공동 활용",
+  risk:"프랑스어 표기 의무와 포장재 분리배출 표시(Triman) 등 세부 규정이 많습니다.",
+  pay:"카드(CB)·페이팔",
+  cert:["EU 책임자(RP) 지정과 CPNP 신고, 안전성 평가 보고서, 프랑스어 표시","EU 식품 표시 규정, 동물성 성분 별도 요건, 프랑스어 라벨","EU 섬유 표시 규정, REACH 기준, 프랑스어 표시","EU 식품접촉 재질 규정, GPSR 책임자","CE 표시·EN 71 완구 시험, GPSR 책임자","CE(무선 RED·전기), RoHS, 전자제품 회수 등록"]}
 ];
 var CATINFO={
  beauty:{hs:"3304(기초·색조 화장품), 3305(헤어) 등",success:["성분·효능 근거(임상·인체적용시험) 제시","현지 기후·피부 고민 맞춤 라인업(동남아는 피지·자외선, 중화권은 미백·보습)","KOL 리뷰·체험단으로 초기 신뢰 확보","미니·트래블 사이즈로 첫 구매 장벽 낮추기"],fail:["국가별 화장품 신고 누락으로 통관 보류","국내 상세페이지를 그대로 번역","본품만 판매하고 샘플 전략 없음","효능 과장 표현으로 광고 제재"],page:["전성분·사용법·용량","사용 전후 비교(규정 허용 범위 안에서)","인증·신고 번호 표시","피부 타입별 추천"],mkt:"샤오홍슈·틱톡 리뷰, 체험단, 라이브커머스, 뷰티 크리에이터 협업"},
@@ -386,7 +439,7 @@ var CATINFO={
 };
 var PREPTIP={
  cert:{ok:"인증·등록 서류가 준비되어 있습니다. 국가별 유효기간, 현지어 라벨 표기, 수입자 명의 여부만 다시 확인하세요.",
-       steps:["관세사와 HS코드부터 확정(인증·관세가 모두 HS코드로 갈립니다)","1순위 국가의 필요 인증·신고 목록 확인(KOTRA 해외시장뉴스, 무역협회 Trade Navi, 현지 관할기관)","현지 수입자·책임판매자가 필요한 나라인지 확인","시험기관·대행사 2곳 이상 견적과 소요 기간 비교","라벨(현지어) 시안을 인증 서류와 같이 준비"]},
+       steps:["관세사와 HS코드부터 확정(인증·관세가 모두 HS코드로 갈립니다)","진출할 국가의 필요 인증·신고 목록 확인(KOTRA 해외시장뉴스, 무역협회 Trade Navi, 현지 관할기관)","현지 수입자·책임판매자가 필요한 나라인지 확인","시험기관·대행사 2곳 이상 견적과 소요 기간 비교","라벨(현지어) 시안을 인증 서류와 같이 준비"]},
  tm:{ok:"상표가 확보되어 있습니다. 중국·동남아는 먼저 출원한 사람이 권리를 갖는 선출원주의라 국가·상품분류 범위를 다시 확인하세요.",
        steps:["KIPRIS·WIPO Global Brand Database로 진출국 선등록 여부 검색","마드리드 국제출원(여러 나라 한 번에) 또는 개별국 출원 결정","중화권은 한자 상표, 동남아는 현지 표기 상표도 함께 검토","출원 전에는 현지 SNS·전시회 노출 최소화","유통사·바이어와 계약할 때 상표 귀속 조항 넣기"]},
  price:{ok:"수출 가격 체계가 있습니다. 채널 수수료·광고비·환율 변동분이 반영됐는지 분기마다 점검하세요.",
@@ -431,7 +484,7 @@ var HELP={
 };
 
 var $=function(id){return document.getElementById(id)};
-var state={cat:"beauty",str:{},goal:"b2c",exp:"none",reg:{},prep:{},checks:{}};
+var state={cat:"beauty",catManual:false,goal:"b2c",exp:"none",reg:{},prep:{},checks:{}};
 function num(v){v=String(v||"").replace(/[^0-9]/g,"");return v?parseInt(v,10):0}
 function won(n){return Math.round(n).toLocaleString("ko-KR")+"원"}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -447,17 +500,22 @@ function chipHtml(list,sel,attr,multi){return list.map(function(o){var on=multi?
 
 function renderForm(){
   $("cats").innerHTML=CATS.map(function(c){return '<button type="button" class="cat" data-c="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'"><span class="e">'+c.e+'</span>'+c.n+'</button>'}).join("");
-  $("strengths").innerHTML=chipHtml(STRENGTHS,state.str,"s",true);
   $("goals").innerHTML=chipHtml(GOALS,state.goal,"g",false);
   $("exps").innerHTML=chipHtml(EXPS,state.exp,"x",false);
-  $("regions").innerHTML=chipHtml(REGIONS,state.reg,"r",true);
+  $("regC").innerHTML=chipHtml(REG_C,state.reg,"r",true);$("regA").innerHTML=chipHtml(REG_A,state.reg,"r",true);
   $("toggles").innerHTML=PREP.map(function(p){return '<button type="button" class="tg" role="switch" data-p="'+p.id+'" aria-checked="'+(!!state.prep[p.id])+'"><span><b>'+p.n+'</b><small>'+p.d+'</small></span><span class="sw" aria-hidden="true"></span></button>'}).join("");
   $("pname").value=state.name||"";$("price").value=state.price?Number(state.price).toLocaleString("ko-KR"):"";
+  seen();
+}
+function ptype(){return state.catManual?Z21P.detect(state.name,"x",state.cat):Z21P.detect(state.name)}
+function setCat(id){state.cat=id;document.querySelectorAll(".cat").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.c===id)})}
+function seen(){
+  var T=state.name?ptype():null,tr=state.name?Z21P.traits(state.name,state.cat):[];
+  $("seen").textContent=T?"✔ '"+T.n+"' 제품으로 분석합니다"+(tr.length?" · 특징: "+tr.map(function(x){return x.n}).join(", "):""):state.name&&!state.catManual?"제품 종류를 찾지 못했어요. 아래 카테고리를 골라 주세요.":"";
 }
 document.addEventListener("click",function(e){
   var b;
-  if((b=e.target.closest(".cat"))){state.cat=b.dataset.c;document.querySelectorAll(".cat").forEach(function(x){x.setAttribute("aria-pressed",x===b)});save();return}
-  if((b=e.target.closest("[data-s]"))){var s=b.dataset.s;state.str[s]=!state.str[s];b.setAttribute("aria-pressed",!!state.str[s]);save();return}
+  if((b=e.target.closest(".cat"))){state.catManual=true;setCat(b.dataset.c);seen();save();return}
   if((b=e.target.closest("[data-r]"))){var r=b.dataset.r;state.reg[r]=!state.reg[r];b.setAttribute("aria-pressed",!!state.reg[r]);save();return}
   if((b=e.target.closest("[data-g]"))){state.goal=b.dataset.g;document.querySelectorAll("[data-g]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});save();return}
   if((b=e.target.closest("[data-x]"))){state.exp=b.dataset.x;document.querySelectorAll("[data-x]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});save();return}
@@ -467,31 +525,42 @@ document.addEventListener("click",function(e){
 function band(p){return p<15000?1:p<50000?2:3}
 var BANDN={1:"중저가",2:"중가",3:"프리미엄"};
 function analyze(){
-  var ci=CATS.findIndex(function(c){return c.id===state.cat});
-  var b=band(state.price||0),anyReg=Object.keys(state.reg).some(function(k){return state.reg[k]});
+  var ci=CATS.findIndex(function(c){return c.id===state.cat}),b=band(state.price||0);
+  var T=ptype(),tr=Z21P.traits(state.name,state.cat);
+  var pickC=REG_C.filter(function(r){return state.reg[r.id]}).map(function(r){return r.id});
+  var pickA=REG_A.filter(function(r){return state.reg[r.id]}).map(function(r){return r.id});
   var ranked=C.map(function(c){
-    var s=c.fit[ci]*20,reasons=[];
+    var s=c.fit[ci]*20,reasons=[],ad=T&&T.adj[c.id]||0;
+    if(T){
+      s+=ad;
+      if(ad>=4)reasons.push("'"+T.n+"' 제품은 이 시장과 특히 잘 맞는 편입니다");
+      if(T.c&&(T.c[c.id]||(T.c.EU&&c.r==="eu"&&c.id!=="GB")))reasons.push("단, '"+T.n+"'에만 적용되는 유의사항이 있으니 아래 인증 칸을 꼭 확인하세요");
+    }
+    tr.forEach(function(x){var v=x.adj[c.id]||0;s+=v;if(v>=4)reasons.push("제품명의 '"+x.n+"' 특징에 반응이 좋은 시장입니다")});
     if(c.fit[ci]===3)reasons.push(CATS[ci].n+" 수요가 큰 시장입니다");
     var diff=Math.abs(c.band-b);s+=(3-diff)*6;
     if(diff===0)reasons.push("국내가 "+won(state.price)+"이 현지 주력 가격대("+BANDN[c.band]+")와 잘 맞습니다");
-    if(state.str.value&&c.band===1){s+=8;reasons.push("가성비 제품이 잘 통하는 시장입니다")}
-    if(state.str.premium&&c.band===3){s+=8;reasons.push("프리미엄·디자인 제품에 지갑을 여는 소비층이 두껍습니다")}
-    if(state.str.halal&&(c.id==="MY"||c.id==="ID"||c.id==="AE")){s+=12;reasons.push("보유하신 할랄 인증이 큰 무기가 됩니다")}
-    if(state.str.eco&&(c.id==="SG"||c.id==="JP"||c.id==="US"||c.id==="TW")){s+=6;reasons.push("친환경·비건 키워드 반응이 좋습니다")}
-    if(state.str.kwave&&(c.r==="sea"||c.id==="TW"||c.id==="CN")){s+=6;reasons.push("한류 콘텐츠와 연계한 마케팅 효과가 큽니다")}
-    if(state.str.func&&(c.id==="CN"||c.id==="JP"||c.id==="TW")){s+=5;reasons.push("성분·효능 근거를 꼼꼼히 보는 소비자가 많아 기능성 제품이 유리합니다")}
-    if(state.str.patent&&(c.id==="US"||c.id==="JP")){s+=5;reasons.push("기술·특허 차별점을 브랜드 스토리로 풀기 좋은 시장입니다")}
     if(!state.prep.cert)s-=(c.strict-1)*6;
     if(state.exp==="none"&&c.strict===1){s+=5;reasons.push("규제 부담이 낮아 첫 수출 테스트에 적합합니다")}
     if(c.r==="gc"||c.r==="sea")s+=4;
-    var pref=anyReg&&!!state.reg[c.r];if(pref){s+=24;reasons.push("관심 지역으로 선택하신 곳입니다")}
     if(!reasons.length)reasons.push(c.why);
-    return {c:c,s:s,pref:pref,reasons:reasons,diff:c.band-b};
+    return {c:c,s:s,reasons:reasons,diff:c.band-b,rank:0,low:ad<=-12};
   }).sort(function(a,b){return b.s-a.s});
-  // 지역 다양성: 상위 3개 중 같은 지역 최대 2개
-  var top=[],cnt={};ranked.forEach(function(x){if(top.length<3&&(cnt[x.c.r]||0)<2){top.push(x);cnt[x.c.r]=(cnt[x.c.r]||0)+1}});
-  return {ci:ci,top:top,band:b,missing:PREP.filter(function(p){return !state.prep[p.id]})};
+  /* 나라를 직접 고르면 순위 없이 그 나라만, 대륙을 고르면 그 안에서 순위를 매깁니다. */
+  var own=pickC.map(function(id){return ranked.filter(function(x){return x.c.id===id})[0]}),rec=[];
+  if(pickA.length){
+    var pool=ranked.filter(function(x){return pickA.indexOf(x.c.r)>-1});
+    pickA.forEach(function(r){rec.push(pool.filter(function(x){return x.c.r===r})[0])});
+    pool.forEach(function(x){if(rec.length<3&&rec.indexOf(x)<0)rec.push(x)});
+    rec.sort(function(a,b){return b.s-a.s});
+  }else if(!own.length){
+    var cnt={};ranked.forEach(function(x){if(rec.length<3&&(cnt[x.c.r]||0)<2){rec.push(x);cnt[x.c.r]=(cnt[x.c.r]||0)+1}});
+  }
+  rec.forEach(function(x,i){x.rank=i+1});
+  return {ci:ci,top:own.concat(rec),own:own,rec:rec,area:pickA.map(function(id){return REG_A.find(function(r){return r.id===id}).n}).join("·"),T:T,tr:tr,band:b,missing:PREP.filter(function(p){return !state.prep[p.id]})};
 }
+function certOf(c,ci,T){var x=T&&T.c&&(T.c[c.id]||(c.r==="eu"&&c.id!=="GB"&&T.c.EU));return c.cert[ci]+(x?" ▶ "+T.n+" 유의: "+x:"")}
+function names(l){return l.map(function(x){return x.c.n}).join("·")}
 function mode(){
   var g=state.goal,x=state.exp;
   if(g==="b2b")return {t:"B2B 바이어 발굴형",d:"KOTRA 바이어 매칭·수출상담회·전시회로 현지 수입상(총판)을 확보하는 방식"+(x==="active"?". 이미 경험이 있으니 국가별 독점 총판 계약 조건을 검토하세요":"")};
@@ -507,11 +576,11 @@ function priceMsg(x){
 function channelFor(c){return state.goal==="b2b"?c.b2b:state.goal==="both"?c.b2c+" / B2B: "+c.b2b:c.b2c}
 
 function render(){
-  var A=analyze(),cat=CATS[A.ci],ci=A.ci,t1=A.top[0],m=mode(),miss=A.missing;
+  var A=analyze(),cat=CATS[A.ci],ci=A.ci,t1=A.top[0],m=mode(),miss=A.missing,T=A.T,nm=names(A.top),ranked=A.rec.length>1;
   var pri=["cert","tm"].filter(function(k){return !state.prep[k]});
   var first=[];
-  if(!state.prep.cert)first.push(t1.c.n+" 수출에 필요한 인증·신고 목록 확인: "+t1.c.cert[ci].split(",")[0]);
-  if(!state.prep.tm)first.push(t1.c.n+" 상표 선등록 여부 검색 후 출원");
+  if(!state.prep.cert)first.push((T?T.n+" ":"")+"인증·신고 목록 확인 — "+t1.c.n+": "+t1.c.cert[ci].split(",")[0]);
+  if(!state.prep.tm)first.push(nm+" 상표 선등록 여부 검색 후 출원");
   if(!state.prep.price)first.push("수출 원가표를 만들고 "+t1.c.n+" 경쟁 제품 5개 가격 조사");
   if(!state.prep.page&&state.goal!=="b2b")first.push(t1.c.lang+" 상세페이지 기획(원어민 감수 포함)");
   if(!state.prep.catalog&&state.goal!=="b2c")first.push("영문 카탈로그·스펙시트 제작");
@@ -521,16 +590,25 @@ function render(){
   first=first.slice(0,3);
   var stage=miss.length<=1?"바로 테스트 판매를 시작할 수 있는 단계":miss.length<=3?"핵심 몇 가지만 보완하면 되는 단계":miss.length<=5?"기초 준비를 차근차근 쌓아야 하는 단계":"시장 조사부터 시작하는 탐색 단계";
   $("secSum").innerHTML='<h2>📑 '+esc(state.name)+' 해외진출 진단 리포트</h2>'+
-    '<p class="lead">'+esc(cat.n)+' 제품으로 <b>'+t1.c.n+'</b>부터 시작하는 것을 추천합니다. 현재는 <b>'+stage+'</b>이며, '+(pri.length?'<b>'+pri.map(function(k){return PREP.find(function(p){return p.id===k}).n}).join("·")+'</b>을(를) 가장 먼저 챙기셔야 합니다.':'인증과 상표가 준비되어 있어 실행 속도를 낼 수 있습니다.')+'</p>'+
-    '<div class="sum-grid"><div class="sg"><span>추천 1순위 국가</span><b>'+t1.c.n+' · '+t1.c.rn+'</b></div><div class="sg"><span>추천 진출 방식</span><b>'+m.t+'</b></div><div class="sg"><span>보완 필요 항목</span><b>'+(miss.length?miss.length+'개 / 전체 '+PREP.length+'개':'없음')+'</b></div></div>'+
+    '<p class="lead">'+(T?"<b>"+esc(T.n)+"</b>":esc(cat.n))+(/품$/.test(T?T.n:cat.n)?'을 ':' 제품을 ')+(A.own.length?'선택하신 <b>'+names(A.own)+'</b>':'')+(A.own.length&&A.rec.length?', 그리고 ':'')+(A.rec.length?(A.area||'전체 국가')+' 중 추천 국가 <b>'+names(A.rec)+'</b>':'')+' 기준으로 분석했습니다. 현재는 <b>'+stage+'</b>이며, '+(pri.length?'<b>'+pri.map(function(k){return PREP.find(function(p){return p.id===k}).n}).join("·")+'</b>을(를) 가장 먼저 챙기셔야 합니다.':'인증과 상표가 준비되어 있어 실행 속도를 낼 수 있습니다.')+'</p>'+
+    '<div class="sum-grid"><div class="sg"><span>'+(ranked?(A.area?A.area+' ':'')+'추천 1순위':A.own.length?'분석 국가':'추천 국가')+'</span><b>'+(ranked?A.rec[0].c.n+(A.own.length?' <small>(선택: '+names(A.own)+')</small>':''):nm)+'</b></div><div class="sg"><span>추천 진출 방식</span><b>'+m.t+'</b></div><div class="sg"><span>보완 필요 항목</span><b>'+(miss.length?miss.length+'개 / 전체 '+PREP.length+'개':'없음')+'</b></div></div>'+
     '<div class="first3"><b>⚡ 이번 주에 할 일 3가지</b><ol>'+first.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ol></div>';
+  // 제품명 맞춤 분석
+  var pw=T&&T.c?A.top.map(function(x){var v=T.c[x.c.id]||(x.c.r==="eu"&&x.c.id!=="GB"&&T.c.EU);return v?x.c.n+": "+v:""}).filter(Boolean):[];
+  $("secProd").innerHTML='<h2><span class="no">01</span>제품명 맞춤 분석</h2><p class="sub">\''+esc(state.name)+'\'에서 읽은 제품 유형과 특징을 기준으로 정리했습니다.</p>'+
+    (T?'<div class="two"><div class="blk why"><h4>🔎 제품 유형</h4><p><b>'+esc(T.n)+'</b></p><p>영문 '+esc(T.en)+' · 중문 '+esc(Z21P.zhName(state.name,T))+'</p></div><div class="blk"><h4>🔢 참고 HS코드</h4><p>'+esc(T.hs)+'<br><small style="color:var(--mute)">정확한 코드는 관세사 확인</small></p></div></div>'+
+      '<div class="two" style="margin-top:10px"><div class="blk"><h4>💬 이렇게 파세요</h4><p>'+esc(T.f)+'</p></div><div class="blk" style="background:#fff1f2"><h4 style="color:#b91c1c">⚠️ 이 제품의 주의점</h4><p>'+esc(T.r)+'</p></div></div>'+
+      (pw.length?'<div class="blk" style="margin-top:10px;background:#fff7e6"><h4 style="color:#b45309">📌 국가별 추가 유의사항</h4>'+ul(pw)+'</div>':'')
+     :'<div class="blk"><p>제품명만으로는 세부 유형을 찾지 못해 <b>'+cat.n+'</b> 카테고리 기준으로 분석했습니다. 브랜드명 대신 "수분크림", "후드티"처럼 <b>제품 종류가 들어간 이름</b>을 넣으면 더 구체적으로 나옵니다.</p></div>')+
+    (A.tr.length?'<div class="blk" style="margin-top:10px"><h4>🏷 제품명에서 읽은 특징</h4>'+ul(A.tr.map(function(x){return x.n+": "+x.d}))+'</div>':'')+
+    '<p class="note">브랜드 인지도나 실제 판매 데이터는 이 진단에 포함되지 않습니다.</p>';
   // 01 prep
   $("items").innerHTML=PREP.map(function(p){
     var ok=!!state.prep[p.id],T=PREPTIP[p.id],crit=(p.id==="cert"||p.id==="tm");
     var cls=ok?"ok":crit?"bad":"warn",lab=ok?"준비됨":crit?"최우선 보완":"보완 필요";
     var body=ok?'<p>'+esc(T.ok)+'</p>':'';
     if(!ok){
-      var lead=p.id==="cert"?cat.n+"은(는) 나라마다 요구 서류가 다릅니다. 추천 1순위 "+t1.c.n+" 기준: "+t1.c.cert[ci]+".":
+      var lead=p.id==="cert"?(A.T?A.T.n:cat.n)+"은(는) 나라마다 요구 서류가 다릅니다. "+A.top.slice(0,4).map(function(x){return "["+x.c.n+"] "+x.c.cert[ci]}).join(" / "):
         p.id==="tm"?"중국·동남아는 선출원주의라 현지 브로커가 먼저 상표를 등록해 버리면 내 브랜드로 팔지 못하거나 비싸게 되사야 할 수 있습니다.":
         p.id==="price"?"국내 판매가를 그대로 쓰면 수수료·관세·물류비 때문에 적자가 나기 쉽습니다. 소매가와 바이어 공급가를 따로 설계해야 합니다.":
         p.id==="page"?"번역만 한 상세페이지는 전환율이 낮습니다. "+t1.c.n+" 소비자는 "+t1.c.insight.split(".")[0]+".":
@@ -542,20 +620,23 @@ function render(){
     return '<div class="it"><div class="it-h"><span class="st '+cls+'">'+lab+'</span><b>'+p.n+'</b></div>'+body+'</div>';
   }).join("");
   // 02 countries
+  $("ctyT").textContent=!A.rec.length?"선택하신 국가 심층 분석":A.own.length?"선택 국가 + "+A.area+" 추천 분석":(A.area?A.area+" ":"")+"추천 국가 심층 분석";
+  $("ctyS").textContent=(A.rec.length?"순위는 제품 유형 · 카테고리 · 가격대 · 규제 부담을 함께 따져 매겼습니다. ":"직접 고르신 나라라 순위 없이 정리했습니다. ")+"국가를 눌러 펼쳐 보세요.";
   $("countries").innerHTML=A.top.map(function(x,i){
     var c=x.c,df=difficulty(c);
-    return '<details class="cty"'+(i===0?" open":"")+'><summary><span class="rk">'+(i+1)+'</span><div class="nm"><b>'+c.n+'</b><span class="tag">'+c.rn+'</span>'+(x.pref?'<span class="tag g">관심 지역</span>':'')+'<span class="tag '+df[1]+'">진출 난이도 '+df[0]+'</span><p>'+esc(c.why)+'</p></div><span class="chev">▼</span></summary><div class="cty-b">'+
-      '<div class="blk why"><h4>✅ 이 나라를 추천하는 이유</h4>'+ul(x.reasons.slice(0,4))+'</div>'+
+    return '<details class="cty"'+(i===0?" open":"")+'><summary><span class="rk">'+(x.rank&&ranked?x.rank:'✓')+'</span><div class="nm"><b>'+c.n+'</b><span class="tag">'+c.rn+'</span>'+(x.rank?'':'<span class="tag g">선택 국가</span>')+(x.low?'<span class="tag r">이 제품엔 비추천</span>':'')+'<span class="tag '+df[1]+'">진출 난이도 '+df[0]+'</span><p>'+esc(c.why)+'</p></div><span class="chev">▼</span></summary><div class="cty-b">'+
+      '<div class="blk why"><h4>✅ '+(x.rank?'이 나라를 추천하는 이유':'이 나라에서 기대할 점')+'</h4>'+ul(x.reasons.slice(0,4))+'</div>'+
       '<div class="blk"><h4>👥 시장·소비자 특징</h4><p>'+esc(c.insight)+'</p></div>'+
-      '<div class="two"><div class="blk"><h4>🛒 추천 판매 채널</h4><p>'+esc(channelFor(c))+'</p></div><div class="blk"><h4>📜 필요한 인증·규제 ('+cat.n+')</h4><p>'+esc(c.cert[ci])+'</p></div></div>'+
+      '<div class="two"><div class="blk"><h4>🛒 추천 판매 채널</h4><p>'+esc(channelFor(c))+'</p></div><div class="blk"><h4>📜 필요한 인증·규제 ('+cat.n+')</h4><p>'+esc(certOf(c,ci,T))+'</p></div></div>'+
       '<div class="blk"><h4>💲 가격 포지셔닝</h4><p>'+esc(priceMsg(x))+'</p></div>'+
       '<div class="two"><div class="blk"><h4>🗣 현지화 포인트</h4><p>'+esc(c.local)+' (언어: '+esc(c.lang)+')</p></div><div class="blk"><h4>🚚 물류·결제</h4><p>'+esc(c.logi)+'. 주요 결제: '+esc(c.pay)+'</p></div></div>'+
       '<div class="blk" style="background:#fff1f2"><h4 style="color:#b91c1c">⚠️ 주의할 리스크</h4><p>'+esc(c.risk)+'</p></div>'+
       '</div></details>';
   }).join("");
   // 03 compare
+  $("secCmp").classList.toggle("hidden",A.top.length<2);
   var rows=[["지역",function(c){return c.rn}],["진출 난이도",function(c){return difficulty(c)[0]}],["언어",function(c){return c.lang}],["주력 가격대",function(c){return BANDN[c.band]}],["추천 채널",function(c){return (state.goal==="b2b"?c.b2b:c.b2c).split(",")[0]}],["핵심 인증",function(c){return c.cert[ci].split(",")[0]}],["결제",function(c){return c.pay}]];
-  $("compare").innerHTML='<table class="cmp"><thead><tr><th>구분</th>'+A.top.map(function(x,i){return "<th>"+(i+1)+". "+x.c.n+"</th>"}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return "<tr><th>"+r[0]+"</th>"+A.top.map(function(x){return "<td>"+esc(r[1](x.c))+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table>';
+  $("compare").innerHTML='<table class="cmp"><thead><tr><th>구분</th>'+A.top.map(function(x,i){return "<th>"+(x.rank&&ranked?x.rank+"순위 ":"")+x.c.n+"</th>"}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return "<tr><th>"+r[0]+"</th>"+A.top.map(function(x){return "<td>"+esc(r[1](x.c))+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table>';
   // 04 category
   var I=CATINFO[state.cat];
   $("secCat").innerHTML='<h2><span class="no">04</span>'+cat.e+' '+cat.n+' 수출 인사이트</h2><p class="sub">이 카테고리에서 해외 판매가 잘되는 회사와 실패하는 회사의 차이입니다.</p>'+
@@ -563,11 +644,11 @@ function render(){
     '<div class="two" style="margin-top:10px"><div class="blk"><h4>🖼 상세페이지 필수 요소</h4>'+ul(I.page)+'</div><div class="blk"><h4>📣 잘 통하는 마케팅</h4><p>'+esc(I.mkt)+'</p><h4 style="margin-top:8px">🔢 참고 HS코드</h4><p>'+esc(I.hs)+' <small style="color:var(--mute)">(정확한 코드는 관세사 확인)</small></p></div></div>';
   // 05 roadmap
   var P1=[],P2=[],P3=[],P4=[];
-  P1.push(t1.c.n+" 경쟁 제품 가격·리뷰·키워드 조사");
-  P1.push("관세사와 HS코드 확정");
-  if(!state.prep.tm)P1.push(t1.c.n+" 상표 검색·출원");
+  P1.push(nm+" "+(T?T.n+" ":"")+"경쟁 제품 가격·리뷰·키워드 조사"+(T?" (검색어: "+T.en+")":""));
+  P1.push("관세사와 HS코드 확정"+(T?" (후보: "+T.hs+")":""));
+  if(!state.prep.tm)P1.push(nm+" 상표 검색·출원");
   if(!state.prep.price)P1.push("수출 원가표와 현지 가격표 작성");
-  if(!state.prep.cert)P2.push(t1.c.n+" 인증·신고 진행 ("+t1.c.cert[ci].split(",")[0]+")");
+  if(!state.prep.cert)A.top.slice(0,3).forEach(function(x){P2.push(x.c.n+" 인증·신고 진행 ("+x.c.cert[ci].split(",")[0]+")")});
   if(!state.prep.page)P2.push(t1.c.lang+" 상세페이지·라벨 제작");
   if(!state.prep.catalog&&state.goal!=="b2c")P2.push("영문 카탈로그·스펙시트 제작");
   P2.push("수출바우처 등 지원사업 신청 검토");
@@ -576,7 +657,7 @@ function render(){
   P3.push("초기 리뷰·체험단 확보 계획 실행");
   P4.push("소량 테스트 판매·바이어 오더 진행");
   P4.push("판매 데이터로 가격·상세페이지 개선");
-  P4.push("2순위 "+A.top[1].c.n+" 확장 여부 판단");
+  P4.push(A.top[1]?A.top[1].c.n+" 확장 여부 판단":"주변 국가 확장 여부 판단");
   var PH=[["1~2주차","시장 확인·기초 다지기",P1],["3~6주차","인증·콘텐츠 준비",P2],["7~10주차","채널 오픈",P3],["11~13주차","테스트 판매·검증",P4]];
   $("road").innerHTML=PH.map(function(p){return '<div class="ph"><span>'+p[0]+'</span><b>'+p[1]+'</b>'+ul(p[2])+'</div>'}).join("")+'<p class="note">인증 소요 기간은 나라·품목에 따라 수주에서 수개월까지 차이가 큽니다. 인증이 오래 걸리는 나라는 크로스보더 채널로 먼저 테스트하는 방법도 검토하세요.</p>';
   // 06 docs
@@ -587,6 +668,7 @@ function render(){
   var hl=miss.map(function(p){return HELP[p.id]});
   hl.unshift({e:"🗺️",t:"9개국 시장조사·진출 전략",d:"중화권·동남아 9개국 중 "+esc(state.name)+"이(가) 팔릴 시장과 순서를 데이터로 정리합니다."});
   $("help").innerHTML=hl.map(function(h){return '<div class="hp"><i>'+h.e+'</i><div><b>'+h.t+'</b><span>'+h.d+'</span></div></div>'}).join("")+'<a class="btn btn-main" style="margin-top:6px" href="https://karma7000.github.io/contact.html" target="_blank" rel="noopener">💬 이 리포트로 무료 상담 받기</a>';
+  document.querySelectorAll("#result .card:not(.hidden) .no").forEach(function(x,i){x.textContent=(i<9?"0":"")+(i+1)});
   $("result").classList.remove("hidden");
   return A;
 }
@@ -595,10 +677,10 @@ $("price").addEventListener("input",function(){var n=this.value.replace(/[^0-9]/
 
 function resultText(){
   var A=analyze(),cat=CATS[A.ci],ci=A.ci,m=mode();
-  var t="[해외진출 무료 진단 리포트]\n제품: "+state.name+" ("+cat.n+", 국내가 "+won(state.price)+")\n추천 진출 방식: "+m.t+" - "+m.d+"\n\n[준비 현황]\n";
+  var t="[해외진출 무료 진단 리포트]\n제품: "+state.name+" ("+cat.n+", 국내가 "+won(state.price)+")\n제품 유형: "+(A.T?A.T.n+" (참고 HS "+A.T.hs+")\n- 판매 포인트: "+A.T.f+"\n- 주의점: "+A.T.r:cat.n)+"\n추천 진출 방식: "+m.t+" - "+m.d+"\n\n[준비 현황]\n";
   PREP.forEach(function(p){t+="- "+p.n+": "+(state.prep[p.id]?"준비됨":"보완 필요")+"\n"});
-  t+="\n[추천 국가 TOP 3]\n";
-  A.top.forEach(function(x,i){var c=x.c;t+=(i+1)+". "+c.n+" ("+c.rn+", 난이도 "+difficulty(c)[0]+")\n   - 이유: "+x.reasons.slice(0,3).join(" / ")+"\n   - 채널: "+channelFor(c)+"\n   - 인증: "+c.cert[ci]+"\n   - 리스크: "+c.risk+"\n"});
+  t+="\n["+(A.rec.length?"추천 국가":"선택 국가")+" 분석]\n";
+  A.top.forEach(function(x,i){var c=x.c;t+=(x.rank&&A.rec.length>1?x.rank+"순위 ":"- ")+c.n+" ("+c.rn+", 난이도 "+difficulty(c)[0]+")\n   - 이유: "+x.reasons.slice(0,3).join(" / ")+"\n   - 채널: "+channelFor(c)+"\n   - 인증: "+certOf(c,ci,A.T)+"\n   - 리스크: "+c.risk+"\n"});
   t+="\n※ 참고용 자가진단입니다. 인증·관세·계약 등은 관할기관·전문가 확인이 필요합니다.\nZero to One Company · https://karma7000.github.io/export-diagnosis/";
   return t;
 }
@@ -606,6 +688,9 @@ function aiText(){
   var A=analyze(),cat=CATS[A.ci],miss=A.missing.map(function(p){return p.n});
   return "나는 한국 중소기업이고 '"+state.name+"'("+cat.n+", 국내 판매가 "+won(state.price)+")을 해외에 팔려고 해. 판매 방식은 "+GOALS.find(function(g){return g.id===state.goal}).n.replace(/^\S+\s/,"")+", 수출 경험은 '"+EXPS.find(function(x){return x.id===state.exp}).n+"'이야. 후보 국가는 "+A.top.map(function(x){return x.c.n}).join(", ")+"이고, 아직 준비 안 된 항목은 "+(miss.join(", ")||"없음")+"이야.\n1) 국가별 이 제품에 필요한 인증·등록과 대략적인 기간·비용\n2) 현지 경쟁 제품 가격대와 적정 판매가\n3) 추천 판매 채널과 첫 90일 실행 계획\n을 표로 정리해 줘. 확실하지 않은 규제 정보는 확인 필요라고 표시해 줘.";
 }
+$("pname").addEventListener("input",function(){
+  state.name=this.value.trim();state.catManual=false;var T=Z21P.detect(state.name);if(T)setCat(T.x);seen();
+});
 $("runBtn").addEventListener("click",function(){
   state.name=$("pname").value.trim();state.price=num($("price").value);
   if(!state.name){$("pname").focus();toast("제품명을 입력해 주세요");return}

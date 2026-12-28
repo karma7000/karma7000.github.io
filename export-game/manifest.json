@@ -1,7 +1,7 @@
 {
-  "name": "해외진출 탐험 레이싱 | Zero to One",
-  "short_name": "해외진출 레이싱",
-  "description": "5개국 로드 레이싱으로 배우는 해외진출 미션 게임",
+  "name": "해외진출 세계일주 보드게임 | Zero to One",
+  "short_name": "해외진출 세계일주",
+  "description": "주사위를 굴려 16개국을 여행하며 퀴즈로 배우는 해외진출 보드게임",
   "start_url": "/export-game/",
   "scope": "/export-game/",
   "display": "standalone",

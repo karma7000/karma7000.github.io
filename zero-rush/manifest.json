@@ -1,7 +1,7 @@
 {
   "name": "제로투원 글로벌 러시 | Zero to One",
   "short_name": "글로벌 러시",
-  "description": "수출 리스크를 격파하는 3스테이지 보스전 슈팅 게임",
+  "description": "첫 수출 샘플을 싣고 떠나는 4챕터 스토리 비행 슈팅 게임",
   "start_url": "/zero-rush/",
   "scope": "/zero-rush/",
   "display": "standalone",

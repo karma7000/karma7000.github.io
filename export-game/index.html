@@ -2,461 +2,468 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>해외진출 탐험 레이싱 | Zero to One Company</title>
-<meta name="description" content="수출 트럭을 몰고 중국→베트남→태국→말레이시아→싱가포르를 달리는 레이싱 게임. 나라마다 미션을 깨고 국경 심사 퀴즈를 통과하며 해외진출 실전 노하우를 배웁니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해외진출 세계일주 보드게임 | Zero to One Company</title>
+<meta name="description" content="주사위를 굴려 16개 나라를 여행하며 매장을 여는 1인용 보드게임. 나라별 해외진출 퀴즈를 맞히면 진출 비용이 할인되고, CPU 라이벌 2명과 경쟁합니다.">
 <meta name="theme-color" content="#0c4a6e">
+<link rel="canonical" href="https://karma7000.github.io/export-game/">
 <link rel="manifest" href="/export-game/manifest.json">
 <link rel="icon" href="/export-game/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/export-game/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="해외진출 탐험 레이싱 | Zero to One Company">
-<meta property="og:description" content="5개국 로드 레이싱 · 나라별 미션 · 국경 심사 퀴즈 · 여권 스탬프">
+<meta property="og:title" content="해외진출 세계일주 보드게임 | Zero to One Company">
+<meta property="og:description" content="16개국 여행 · 나라별 해외진출 퀴즈 · CPU 라이벌 2명과 대결">
 <meta property="og:url" content="https://karma7000.github.io/export-game/">
 <style>
-:root{--deep:#0c4a6e;--sky:#0ea5e9;--teal:#0d9488;--coral:#f97316;--gold:#f5b301;--ink:#0b2238;--mute:#5a7088;--line:#dbe7f1;--soft:#eef7fc}
+:root{--deep:#0c4a6e;--sky:#0ea5e9;--coral:#f97316;--ink:#0b2238;--mute:#52687f;--line:#dbe7f1;--soft:#eef7fc;--p0:#ea580c;--p1:#2563eb;--p2:#9333ea}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:linear-gradient(180deg,#bfe6fb 0%,var(--soft) 50%);color:var(--ink);line-height:1.55;word-break:keep-all;min-height:100vh}
-button{font:inherit;cursor:pointer;border:0}
-.wrap{max-width:560px;margin:0 auto;padding:14px 12px 24px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:600px;margin:0 auto;padding:12px 10px 24px}
 .top{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--deep)}
 .top img{width:24px;height:24px}
-.top .best{margin-left:auto;background:#fff;border-radius:99px;padding:4px 12px;box-shadow:0 2px 8px rgba(12,74,110,.12)}
+.top .best{margin-left:auto;background:#fff;border-radius:99px;padding:4px 12px;white-space:nowrap}
 .hidden{display:none!important}
-.screen{animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.card{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 10px 30px rgba(12,74,110,.12);margin-top:12px}
-.hero{background:linear-gradient(160deg,#0c4a6e,#0e7490 60%,#f97316 140%);color:#fff;text-align:center;padding:26px 18px 22px}
-.hero h1{font-size:28px;font-weight:900;line-height:1.25}
-.hero p{font-size:14px;color:#dbeafe;margin-top:8px}
-.route{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;font-weight:800}
-.route span{background:rgba(255,255,255,.15);border-radius:99px;padding:4px 9px}
-.route i{font-style:normal;opacity:.7}
-.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.lg{border-radius:12px;padding:10px 12px;font-size:13px;background:var(--soft)}
-.lg b{display:block;font-size:14px}
-.lg.g{background:#ecfdf5}.lg.b{background:#fff1f2}.lg.y{background:#fef3c7}
-.btn{display:block;width:100%;padding:15px;border-radius:14px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--deep),var(--sky));box-shadow:0 8px 20px rgba(12,74,110,.3);margin-top:16px}
-.btn:active{transform:scale(.98)}
-.btn.sub{background:#fff;color:var(--deep);border:2px solid var(--deep);box-shadow:none;font-size:15px;padding:12px}
-.hint{font-size:12.5px;color:var(--mute);text-align:center;margin-top:10px}
-/* game */
-.stage{position:relative;margin:10px auto 0;width:100%;max-width:max(260px,calc((100vh - 150px)*0.6));max-width:max(260px,calc((100dvh - 150px)*0.6));border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(12,74,110,.3);touch-action:none;user-select:none;-webkit-user-select:none}
-canvas{display:block;width:100%;height:auto;background:#3f4b57}
-.hud{position:absolute;left:0;right:0;top:0;padding:8px 10px;color:#fff;font-weight:900;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6);font-size:13px}
-.hud .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hud .sc{font-size:18px}
-.bar{height:7px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;border-radius:9px;transition:width .15s}
-.prog i{background:linear-gradient(90deg,#fde047,#f97316)}
-.fuel i{background:linear-gradient(90deg,#ef4444,#22c55e)}
-.mini{display:flex;gap:6px;align-items:center;font-size:11.5px;margin-top:5px}
-.mini .lab{white-space:nowrap}
-.mini .bar{flex:1;margin:0}
-.mis{margin-top:5px;font-size:12px;background:rgba(0,0,0,.35);display:inline-block;border-radius:8px;padding:2px 8px}
-.nitro{position:absolute;right:10px;bottom:10px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde047,#f97316);color:#3b1d00;font-weight:900;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-.nitro[disabled]{filter:grayscale(1);opacity:.55}
-.nitro span{font-size:20px}
-.pausebtn{position:absolute;left:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:15px;pointer-events:auto}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,30,50,.82);color:#fff;text-align:center;padding:18px;overflow:auto}
-.overlay h3{font-size:20px;font-weight:900}
-.overlay .tag{display:inline-block;background:var(--gold);color:#3b2a00;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:900;margin-bottom:8px}
-.overlay p{font-size:14px;color:#dbeafe;margin-top:6px}
-.opts{display:grid;gap:8px;width:100%;max-width:330px;margin-top:12px}
-.opt{background:#fff;color:var(--ink);border-radius:12px;padding:12px;font-size:14px;font-weight:700;text-align:left}
-.opt.ok{background:#22c55e;color:#fff}.opt.no{background:#ef4444;color:#fff}
-.exp{margin-top:10px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:13.5px;text-align:left;max-width:330px}
-.stampbig{font-size:46px;margin:4px 0}
-.overlay .btn{max-width:260px}
-.ctrl{max-width:420px;margin:10px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ctrl button{padding:15px;border-radius:14px;background:#fff;font-size:22px;font-weight:900;color:var(--deep);box-shadow:0 4px 12px rgba(12,74,110,.1);touch-action:none}
-/* result */
-.res-top{text-align:center}
-.res-top .ttl{display:inline-block;background:linear-gradient(90deg,var(--deep),var(--sky));color:#fff;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:800}
-.res-top .big{font-size:38px;font-weight:900;margin-top:8px}
-.res-top .big small{font-size:15px;color:var(--mute)}
-.res-top p{color:var(--mute);font-size:14px}
-.pass{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
-.stp{border:2px dashed var(--line);border-radius:12px;padding:8px 2px;text-align:center;font-size:11.5px;font-weight:800;color:var(--mute)}
-.stp i{font-style:normal;font-size:24px;display:block;filter:grayscale(1);opacity:.35}
-.stp.on{border-color:var(--coral);color:var(--coral);background:#fff7ed}
-.stp.on i{filter:none;opacity:1}
-.stp small{display:block;font-weight:600;font-size:10.5px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.st{background:var(--soft);border-radius:12px;padding:10px 6px;text-align:center}
-.st b{display:block;font-size:19px;font-weight:900;color:var(--deep)}
-.st span{font-size:11.5px;color:var(--mute)}
+.card{background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 10px 30px rgba(12,74,110,.12);margin-top:12px}
 .card h3{font-size:16px;margin-bottom:10px}
+.hero{background:linear-gradient(160deg,#0369a1,var(--deep));color:#fff;text-align:center;padding:28px 18px}
+.hero h1{font-size:28px;font-weight:900;line-height:1.25}
+.hero p{font-size:14.5px;color:#d6efff;margin-top:10px}
+.hero .emo{font-size:30px;letter-spacing:6px;margin-bottom:8px}
+.how{display:grid;gap:8px;font-size:14px;list-style:none}
+.how li{display:flex;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.how i{font-style:normal;font-size:20px}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;font-size:16.5px;font-weight:900;color:#fff;background:var(--coral);margin-top:14px;text-align:center;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.sub{background:#fff;color:var(--deep);border:2px solid var(--deep)}
+.hint{font-size:12.8px;color:var(--mute);text-align:center;margin-top:10px}
+.players{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.pl{background:#fff;border-radius:12px;padding:7px 8px;border:2px solid transparent;font-size:12px;min-width:0}
+.pl b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .m{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.pl small{color:var(--mute);font-size:11.5px;display:block}
+.pl.on{border-color:var(--c)}
+.pl.out{opacity:.45}
+.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px;aspect-ratio:1;background:#0c4a6e;border-radius:14px;padding:5px}
+.t{position:relative;background:#fff;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5px;font-weight:800;line-height:1.1;overflow:hidden;min-width:0}
+.t::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--g,transparent)}
+.t .e{font-size:clamp(13px,3.7vw,25px);line-height:1.15}
+.t .n{font-size:clamp(9.5px,2.6vw,13px);white-space:nowrap}
+.t .lv{font-size:clamp(8.5px,2.2vw,11.5px);line-height:1.15;font-weight:800;color:#fff;background:var(--o);position:absolute;left:0;right:0;bottom:0;text-align:center}
+.t.sp{background:#e0f2fe}
+.t.cur{box-shadow:0 0 0 3px #fde047 inset}
+.t.pickable{box-shadow:0 0 0 3px var(--coral) inset;cursor:pointer}
+.t .n.lg{font-size:clamp(8.5px,2.25vw,12px);letter-spacing:-.6px}
+.tok{position:absolute;display:flex;top:12%;left:50%;transform:translateX(-50%);z-index:2}
+.tok span+span{margin-left:-.75em}
+.tok span{font-size:clamp(10px,2.7vw,16px);background:var(--c);border-radius:50%;width:1.55em;height:1.55em;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.mid{grid-column:2/7;grid-row:2/7;background:linear-gradient(170deg,#e0f2fe,#fff);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;min-width:0;overflow:hidden}
+.mid .rd{font-size:12.5px;font-weight:800;color:var(--deep)}
+.dice{display:flex;gap:8px;margin:8px 0}
+.die{width:clamp(38px,10vw,54px);height:clamp(38px,10vw,54px);background:#fff;border-radius:11px;border:2px solid var(--deep);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:6px;box-sizing:border-box}
+.die i{display:block;width:80%;aspect-ratio:1;margin:auto;border-radius:50%;background:transparent}
+.die i.d{background:var(--deep)}
+.mid .msg{font-size:clamp(13px,3.6vw,16px);font-weight:800;min-height:3em;display:grid;place-items:center}
+.mid .btn{margin-top:6px;max-width:230px;padding:11px}
+.bar{display:flex;gap:8px;margin-top:8px}
+.bar button{flex:1;background:#fff;border-radius:10px;padding:9px;font-size:13px;font-weight:800;color:var(--deep)}
+.log{margin-top:8px;background:#fff;border-radius:12px;padding:10px 12px;font-size:12.8px;height:92px;overflow-y:auto;color:var(--mute)}
+.log div:first-child{color:var(--ink);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(8,35,56,.62);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.box{background:#fff;border-radius:20px;padding:20px 18px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto}
+.box .big{font-size:44px;text-align:center;line-height:1.2}
+.box h3{font-size:19px;text-align:center;font-weight:900}
+.box .s{font-size:13.5px;color:var(--mute);text-align:center;margin-top:4px}
+.box .q{font-size:16px;font-weight:800;margin:14px 0 10px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-weight:700;margin-bottom:8px}
+.opt.ok{border-color:#059669;background:#ecfdf5}.opt.no{border-color:#dc2626;background:#fef2f2}
+.ex{border-radius:12px;padding:12px;font-size:14px;background:var(--soft);margin-top:4px}
+.ex.ok{background:#ecfdf5}.ex.no{background:#fff7ed}
+.ex b{display:block}
+.rank{display:grid;gap:8px;margin-top:14px}
+.rk{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:800}
+.rk span:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
+.pass{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pp{border:2px dashed var(--line);border-radius:10px;text-align:center;padding:7px 2px;font-size:12px;font-weight:800;color:var(--mute)}
+.pp i{display:block;font-style:normal;font-size:22px;filter:grayscale(1);opacity:.35}
+.pp.on{border:2px solid var(--coral);color:#c2410c}.pp.on i{filter:none;opacity:1}
 .learn{display:grid;gap:8px}
-.ln{border-radius:12px;padding:10px 12px;font-size:13.5px;background:var(--soft)}
-.ln b{display:block;font-size:14px}
-.ln.ok{background:#ecfdf5}.ln.no{background:#fff7ed}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.lk{display:block;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;background:#fff;color:var(--ink)}
-.lk b{display:block;font-size:13.5px}
-.lk span{font-size:11.8px;color:var(--mute)}
-.lk.hl{background:linear-gradient(120deg,var(--deep),var(--sky));color:#fff;border:0}
-.lk.hl span{color:#d6efff}
+.ln{border-radius:12px;padding:10px 12px;font-size:13.5px;background:#fff7ed}
+.ln.ok{background:#ecfdf5}.ln b{display:block;font-size:14px}
+.row2,.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lk{display:block;padding:12px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink)}
+.lk b{display:block;font-size:13.5px}.lk span{font-size:12px;color:var(--mute)}
+.lk.hl{background:var(--deep);color:#fff}.lk.hl span{color:#d6efff}
 footer{background:var(--deep);color:#cfe8f7;padding:26px 18px 40px;font-size:12.8px;margin-top:20px}
-footer .in{max-width:560px;margin:0 auto}
-footer .in>*{margin-bottom:10px}
-footer b{color:#fff}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
-footer nav a{color:#fff;text-decoration:none;font-weight:700}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
-.toast.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:380px){.links,.legend{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.screen{animation:none!important}}
+footer .in{max-width:560px;margin:0 auto}footer .in>*{margin-bottom:10px}footer b{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}footer nav a{color:#fff;font-weight:700;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+@media(max-width:360px){.links{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><img src="/export-game/icon.svg" alt="">Zero to One · 해외진출 탐험 레이싱<span class="best" id="bestBadge">최고 0점</span></div>
+  <div class="top"><img src="/export-game/icon.svg" alt="">Zero to One · 해외진출 세계일주<span class="best" id="bestBadge"></span></div>
 
-  <section class="screen" id="sStart">
+  <section id="sStart">
     <div class="card hero">
-      <h1>🚚 해외진출<br>탐험 레이싱</h1>
-      <p>수출 트럭을 몰고 아시안 하이웨이를 달리세요!<br>나라마다 미션을 깨고, 국경 심사 퀴즈를 통과하면 여권에 스탬프가 찍힙니다.</p>
-      <div class="route"><span>🏯 중국</span><i>→</i><span>🛵 베트남</span><i>→</i><span>🐘 태국</span><i>→</i><span>🌴 말레이시아</span><i>→</i><span>🏙 싱가포르</span></div>
+      <div class="emo" aria-hidden="true">🎲🌏✈️</div>
+      <h1>해외진출<br>세계일주 보드게임</h1>
+      <p>인천에서 출발해 16개 나라를 돌며 매장을 여세요.<br>나라별 퀴즈를 맞히면 진출 비용이 내려갑니다.</p>
     </div>
     <div class="card">
-      <h3 style="font-size:16px">🎮 이렇게 달려요</h3>
-      <div class="legend">
-        <div class="lg g"><b>💰 수출 대금</b>모을수록 점수 UP</div>
-        <div class="lg y"><b>🎯 나라별 미션 아이템</b>5개 모으면 미션 성공 보너스</div>
-        <div class="lg b"><b>🚧 규제 바리케이드 · 🚗 차량</b>부딪히면 하트 −1</div>
-        <div class="lg b"><b>🛢 오일(환율 쇼크)</b>미끄러져 속도가 떨어져요</div>
-        <div class="lg g"><b>⛽ 연료</b>연료가 바닥나면 게임 끝!</div>
-        <div class="lg y"><b>⚡ 니트로</b>게이지가 차면 버튼으로 무적 질주</div>
-      </div>
-      <button class="btn" id="btnStart">🏁 출발하기</button>
-      <p class="hint">모바일: 화면 좌우 탭·스와이프 / PC: ← → 차선 변경, 스페이스 니트로</p>
+      <h3>이렇게 진행해요</h3>
+      <ul class="how">
+        <li><i>🎲</i><span>주사위를 굴려 도착한 나라에서 <b>해외진출 퀴즈</b>를 풉니다. 맞히면 진출 비용 30% 할인!</span></li>
+        <li><i>🏬</i><span>내 나라에 다시 오면 팝업 → 매장 → 플래그십으로 키웁니다. 라이벌이 오면 입점 수수료를 받아요.</span></li>
+        <li><i>🤖</i><span>라이벌 <b>판다무역</b>과 <b>타이거상사</b>는 자동으로 진행합니다. 라이벌 나라에서 퀴즈를 맞히면 수수료가 절반!</span></li>
+        <li><i>🏆</i><span>12라운드 뒤 자산(현금+매장)이 가장 많은 회사가 이깁니다. 같은 지역을 모두 차지하면 수수료 1.5배.</span></li>
+      </ul>
+      <button class="btn" id="btnStart">🎲 세계일주 시작</button>
+      <p class="hint">한 판에 약 5~8분 · 가입 없이 무료</p>
     </div>
   </section>
 
-  <section class="screen hidden" id="sGame">
-    <div class="stage" id="stage">
-      <canvas id="cv" width="360" height="600" aria-label="레이싱 게임 화면"></canvas>
-      <div class="hud">
-        <div class="row"><span class="sc" id="hScore">0점</span><span id="hStage">1/5 중국</span><span id="hLives">❤️❤️❤️</span></div>
-        <div class="bar prog"><i id="hProg" style="width:0%"></i></div>
-        <div class="mini"><span class="lab">⛽연료</span><div class="bar fuel"><i id="hFuel" style="width:100%"></i></div></div>
-        <span class="mis" id="hMis">🎯 미션</span>
-      </div>
-      <button class="pausebtn" id="btnPause" aria-label="일시정지">⏸</button>
-      <button class="nitro" id="btnNitro" disabled aria-label="니트로"><span>⚡</span><b id="hNitro">0%</b></button>
-      <div class="overlay hidden" id="ovl"></div>
-    </div>
-    <div class="ctrl"><button id="bL" aria-label="왼쪽 차선">◀</button><button id="bR" aria-label="오른쪽 차선">▶</button></div>
+  <section class="hidden" id="sGame">
+    <div class="players" id="players"></div>
+    <div class="board" id="board"></div>
+    <div class="bar"><button id="btnSpeed">⏩ CPU 빠르게</button><button id="btnQuit">↺ 처음부터</button></div>
+    <div class="log" id="log" aria-live="polite"></div>
   </section>
 
-  <section class="screen hidden" id="sResult">
-    <div class="card res-top">
-      <span class="ttl" id="rTitle">-</span>
-      <div class="big" id="rScore">0<small> 점</small></div>
-      <p id="rMsg">-</p>
-      <div class="pass" id="rPass"></div>
-      <div class="stats">
-        <div class="st"><b id="rKm">0</b><span>주행 거리(km)</span></div>
-        <div class="st"><b id="rMis">0/5</b><span>미션 성공</span></div>
-        <div class="st"><b id="rQuiz">0/5</b><span>국경 심사 통과</span></div>
-      </div>
-      <p class="hint" id="rBest"></p>
-      <div class="row2">
-        <button class="btn" id="btnAgain">🔁 다시 달리기</button>
-        <button class="btn sub" id="btnShare" style="margin-top:16px">📋 기록 공유</button>
-      </div>
+  <section class="hidden" id="sResult">
+    <div class="card" style="text-align:center">
+      <div style="font-size:48px" id="rEmo"></div>
+      <h2 id="rTitle" style="font-size:23px;font-weight:900"></h2>
+      <p id="rMsg" style="font-size:14px;color:var(--mute)"></p>
+      <div class="rank" id="rRank" style="text-align:left"></div>
+      <div class="row2"><button class="btn" id="btnAgain">🔁 다시 하기</button><button class="btn sub" id="btnShare">📋 결과 공유</button></div>
     </div>
-    <div class="card">
-      <h3>📚 이번 여행에서 배운 해외진출 노하우</h3>
-      <div class="learn" id="learn"></div>
-    </div>
-    <div class="card">
-      <h3>🚀 게임 말고 진짜 해외진출도</h3>
+    <div class="card"><h3>🛂 내 여권 <small id="rPass" style="color:var(--mute)"></small></h3><div class="pass" id="pass"></div></div>
+    <div class="card"><h3>📚 이번 여행에서 만난 해외진출 지식</h3><div class="learn" id="learn"></div></div>
+    <div class="card"><h3>🚀 이제 진짜 제품으로 떠나 볼까요?</h3>
       <p style="font-size:14px;color:var(--mute);margin-bottom:10px">제로투원은 중화권·동남아 9개국 진출을 시장조사부터 인증·입점·바이어 발굴까지 함께합니다.</p>
-      <div class="links" id="nextLinks"></div>
-    </div>
+      <div class="links" id="nextLinks"></div></div>
   </section>
 </div>
 
-<footer>
-  <div class="in">
-    <div><b>Zero to One Company</b> · 중화권 &amp; 동남아권 전문 B2B 컨설팅</div>
-    <nav id="footLinks"></nav>
-    <div>기기 안에서만 동작하는 참고용 학습 게임이며, 인증·관세·계약 등 비용이 걸린 결정은 관할기관·전문가 확인이 필요합니다.</div>
-    <div>© Zero to One Company</div>
-  </div>
-</footer>
-<div class="toast" id="toast"></div>
+<footer><div class="in">
+  <div><b>Zero to One Company</b> · 중화권 &amp; 동남아권 전문 B2B 컨설팅</div>
+  <nav id="footLinks"></nav>
+  <div>기기 안에서만 동작하는 참고용 학습 게임입니다. 인증·관세·계약 등 비용이 걸린 결정은 관할기관·전문가 확인이 필요합니다.</div>
+  <div>© Zero to One Company</div>
+</div></footer>
+<div id="modal"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
 "use strict";
-var KEY="z21-export-game-v2";
+var KEY="z21-world-board-v1",ROUNDS=12,START=300,SALARY=40;
 var LINKS=[
-  {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"https://karma7000.github.io/ai-diagnosis.html"},
-  {t:"해외진출 무료 진단",d:"내 제품으로 실제 진단",u:"https://karma7000.github.io/export-diagnosis/",hl:1},
-  {t:"중국 소싱 무료 진단",d:"산지·공장·문의문",u:"https://karma7000.github.io/china-sourcing/"},
-  {t:"마진 계산기",d:"수수료·광고비·발주 자금",u:"https://karma7000.github.io/app/#margin"},
-  {t:"AI 해외진출 심층 리포트",d:"AI가 쓰는 맞춤 리포트",u:"https://zero-to-one-ai-report.vercel.app"},
-  {t:"AI 중국 소싱 리포트",d:"AI 소싱 전략 리포트",u:"https://ai-china-sourcing-diagnosis.vercel.app"},
-  {t:"컨설팅·문의",d:"대표가 직접 상담",u:"https://karma7000.github.io/contact.html",hl:1}
+  {t:"해외진출 무료 진단",d:"내 제품으로 실제 진단",u:"/export-diagnosis/",hl:1},
+  {t:"중국 소싱 무료 진단",d:"산지·공장·문의문",u:"/china-sourcing/"},
+  {t:"제로투원 글로벌 러시",d:"스토리 비행 슈팅 게임",u:"/zero-rush/"},
+  {t:"무료 진단 안내",d:"진단 종류와 이용 방법",u:"/ai-diagnosis.html"},
+  {t:"컨설팅·문의",d:"대표가 직접 상담",u:"/contact.html",hl:1}
 ];
-var ST=[
- {n:"중국",mark:"🏯",deco:["🏯","🏮","🎋","🏙"],grass:"#7a9a3a",grass2:"#6b8a30",road:"#4a4f57",mi:"📜",mn:"인증 서류",
-  q:"중국 크로스보더 이커머스(티몰글로벌 등)로 한국 화장품을 팔 때 맞는 설명은?",
-  o:["정식 NMPA 등록 전에도 판매 가능한 경로가 있다","중국 안에 공장이 반드시 있어야 한다","한국어 상세페이지만 있으면 된다"],a:0,
-  e:"크로스보더 이커머스는 일반무역보다 등록 부담이 낮아 테스트 진입로로 많이 씁니다. 다만 일반무역(오프라인 유통)으로 가려면 NMPA 신고·등록이 필요하고, 상표는 미리 출원해 두는 게 안전합니다."},
- {n:"베트남",mark:"🛵",deco:["🌾","🛵","🏞","🌴"],grass:"#5f9e48",grass2:"#528c3e",road:"#50555c",mi:"📦",mn:"COD 주문",
-  q:"베트남 이커머스에서 아직 비중이 큰 결제 방식은?",
-  o:["착불(COD, 받을 때 현금 결제)","수표","암호화폐"],a:0,
-  e:"베트남·인도네시아·필리핀 등은 착불(COD) 비중이 높아 반품·미수령 비용까지 가격에 넣어야 합니다. 쇼피·라자다 물류를 쓰면 COD 정산을 맡길 수 있습니다."},
- {n:"태국",mark:"🐘",deco:["🛕","🐘","🌺","🌴"],grass:"#6aa84f",grass2:"#5a9844",road:"#4d525a",mi:"🎤",mn:"라이브 방송",
-  q:"태국에서 화장품을 정식 판매하려면 Thai FDA 신고는 보통 누구 명의로 하나요?",
-  o:["현지 수입자(태국 법인) 명의","한국 본사 명의만 가능","신고가 필요 없다"],a:0,
-  e:"태국은 현지 수입자 명의로 신고하는 구조라 파트너 선택이 중요합니다. 신고 명의를 가진 쪽이 판매권을 쥐게 되므로 계약 조건을 꼼꼼히 정해야 합니다."},
- {n:"말레이시아",mark:"🌴",deco:["🕌","🌴","🌿","🏝"],grass:"#3f9d5a",grass2:"#358a4e",road:"#4b5058",mi:"☪️",mn:"할랄 마크",
-  q:"말레이시아·인도네시아에 식품을 팔 때 특히 중요한 인증은?",
-  o:["할랄 인증","CE 마크","FCC 인증"],a:0,
-  e:"무슬림 인구 비중이 높은 두 나라는 할랄 인증이 유통 입점의 핵심 조건이 되는 경우가 많습니다. 인도네시아는 할랄 인증 의무화가 품목별로 단계 적용되고 있습니다."},
- {n:"싱가포르",mark:"🏙",deco:["🏙","🌳","🎡","🏢"],grass:"#4f9a6a",grass2:"#43885c",road:"#454a52",mi:"🌐",mn:"영문 상세페이지",
-  q:"싱가포르를 동남아 진출 거점으로 많이 쓰는 이유는?",
-  o:["영어 사용·높은 구매력·물류 허브","인구가 동남아에서 가장 많아서","어떤 인증도 필요 없어서"],a:0,
-  e:"싱가포르는 시장은 작지만 영어로 테스트할 수 있고 구매력이 높으며, 주변국으로 보내는 물류·유통 거점 역할을 합니다. 단독보다 동남아 확장 계획과 함께 보세요."}
+var GC={sea:"#16a34a",gc:"#dc2626",am:"#d97706",we:"#4f46e5"};
+var GN={sea:"동남아",gc:"중화권",am:"일본·중동",we:"유럽·미국"};
+/* 퀴즈: [문제, 정답, 오답, 오답, 해설] — 보기는 화면에서 섞습니다. */
+var CT={
+VN:{n:"베트남",e:"🛵",g:"sea",p:60,q:[
+ ["베트남 온라인 쇼핑에서 아직 많이 쓰이는 결제 방식은?","착불(COD)","수표","우편환","착불 비중이 있어 미수령·반품 비용까지 가격에 넣어야 합니다."],
+ ["베트남에 화장품을 정식 판매하기 전에 해야 하는 절차는?","화장품 공표(신고)","자동차 등록","선박 검사","화장품은 보건 당국에 제품 공표를 한 뒤 판매합니다."],
+ ["수입 제품에 베트남어 정보를 붙이는 라벨을 흔히 뭐라고 하나요?","보조라벨","세탁라벨","경품라벨","외국어 포장 제품에는 베트남어 보조라벨이 필요합니다."]]},
+PH:{n:"필리핀",e:"🏝️",g:"sea",p:55,q:[
+ ["필리핀에서 상품 상세페이지를 비교적 쉽게 시작할 수 있는 이유는?","영어가 널리 통해서","한글이 공용어라서","상세페이지가 필요 없어서","영어 상세페이지로 시작할 수 있어 초기 현지화 부담이 낮습니다."],
+ ["필리핀 물류에서 특히 신경 써야 하는 점은?","섬이 많아 배송 기간이 다르다","겨울 폭설이 잦다","철도로만 배송된다","7천 개가 넘는 섬으로 이루어져 지역별 배송 기간과 비용 차이가 큽니다."],
+ ["필리핀에서 많이 쓰는 전자지갑은?","GCash","카카오페이","라인페이 재팬","GCash는 필리핀의 대표적인 모바일 지갑입니다."]]},
+TH:{n:"태국",e:"🐘",g:"sea",p:70,q:[
+ ["태국에서 화장품 신고는 보통 누구 명의로 하나요?","현지 수입자","한국 소비자","배송 기사","현지 수입자 명의로 신고하므로 파트너 선택과 계약 조건이 중요합니다."],
+ ["태국의 새해 물축제 이름은?","송끄란","오봉","디왈리","4월 송끄란은 여름 프로모션의 대표 시즌입니다."],
+ ["태국 소비자에게 어울리는 화장품 특징은?","가볍고 산뜻한 사용감","한겨울용 고보습","김 서림 방지","덥고 습한 기후라 가벼운 제형과 자외선 차단 제품의 반응이 좋은 편입니다."]]},
+ID:{n:"인도네시아",e:"🌋",g:"sea",p:75,q:[
+ ["동남아에서 인구가 가장 많은 나라는?","인도네시아","싱가포르","라오스","2억 7천만 명이 넘는 동남아 최대 인구 국가입니다."],
+ ["인도네시아에서 식품·화장품 등록을 맡는 기관은?","BPOM","FDA","PMDA","BPOM(식약청) 등록과 할랄 요건을 함께 준비해야 합니다."],
+ ["인도네시아 식품 판매에서 핵심이 되는 인증은?","할랄","코셔","KS","무슬림 인구가 많아 할랄 인증이 단계적으로 의무화되고 있습니다."]]},
+MY:{n:"말레이시아",e:"🌴",g:"sea",p:75,q:[
+ ["말레이시아의 공식 할랄 인증을 담당하는 기관은?","JAKIM","CPSC","KATRI","JAKIM 인증 또는 JAKIM이 인정한 해외 기관의 인증이 널리 쓰입니다."],
+ ["말레이시아의 콘텐츠 언어로 함께 고려하면 좋은 조합은?","말레이어·영어·중국어","스페인어·독일어","포르투갈어·러시아어","다민족 국가라 고객층에 따라 언어를 나누면 효과적입니다."],
+ ["말레이시아에서 화장품 신고를 담당하는 기관은?","NPRA","FCC","TISI","화장품은 NPRA에 신고(Notification)한 뒤 판매합니다."]]},
+SG:{n:"싱가포르",e:"🏙️",g:"sea",p:100,q:[
+ ["싱가포르를 동남아 거점으로 많이 쓰는 이유는?","영어·구매력·물류 허브","인구가 가장 많아서","인증이 전혀 없어서","시장은 작지만 영어로 테스트하고 주변국으로 확장하기 좋습니다."],
+ ["싱가포르에서 화장품 신고를 담당하는 기관은?","HSA","BSMI","KOTRA","화장품은 HSA에 신고하고 현지 책임 회사가 필요합니다."],
+ ["싱가포르의 부가세에 해당하는 세금 이름은?","GST","VAT-K","JCT","싱가포르는 상품서비스세(GST)를 부과합니다. 판매가에 미리 반영하세요."]]},
+TW:{n:"대만",e:"🧋",g:"gc",p:90,q:[
+ ["대만 상세페이지에 써야 하는 글자는?","번체 중국어","간체 중국어","일본어","간체를 그대로 쓰면 신뢰도가 떨어집니다. 표현도 대만식으로 바꿔야 합니다."],
+ ["대만에서 화장품 안전성 자료를 정리한 파일을 부르는 말은?","PIF","PPT","B/L","제품정보파일(PIF) 준비가 단계적으로 의무화되고 있습니다."],
+ ["대만 온라인 쇼핑에서 흔한 수령 방법은?","편의점 픽업","우체통 투입","항구 수령","편의점 수령과 결제가 생활화되어 있습니다."]]},
+HK:{n:"홍콩",e:"🥟",g:"gc",p:105,q:[
+ ["홍콩이 자유무역항으로 불리는 이유로 맞는 것은?","대부분의 수입품에 관세가 없다","모든 수입이 금지된다","배가 다니지 않는다","주류·담배 등 일부를 빼면 수입 관세가 없습니다."],
+ ["중국 본토에 상표를 등록하면 홍콩에서도 보호될까요?","아니요, 따로 출원해야 한다","네, 자동 보호된다","1년만 보호된다","홍콩은 별도의 상표 제도를 운영해 따로 출원해야 합니다."],
+ ["홍콩에서 주로 쓰는 말과 글자 조합은?","광둥어와 번체","태국어와 간체","일본어와 가나","광둥어와 번체를 쓰고 영어도 널리 통합니다."]]},
+CN:{n:"중국",e:"🏮",g:"gc",p:130,q:[
+ ["중국에서 상표권은 원칙적으로 누가 갖게 되나요?","먼저 출원한 사람","먼저 사용한 사람","가장 유명한 사람","선출원주의라 진출을 알리기 전에 상표부터 출원하는 것이 안전합니다."],
+ ["중국 최대 온라인 쇼핑 축제 '쌍십일'은 언제?","11월 11일","1월 1일","6월 1일","11.11(광군제)과 6.18이 대표 쇼핑 시즌입니다."],
+ ["중국 공장을 찾을 때 많이 쓰는 내수 도매 사이트는?","1688","라쿠텐","토코피디아","1688은 중국 내수용 도매 사이트로 단가가 낮은 편입니다."],
+ ["춘절 전후 중국 소싱에서 조심할 점은?","공장이 길게 쉬어 납기가 밀린다","공장이 24시간 돈다","관세가 없어진다","전후 3~4주는 생산이 멈출 수 있어 미리 발주해야 합니다."]]},
+JP:{n:"일본",e:"🗻",g:"am",p:120,q:[
+ ["일본에서 K-뷰티 판매로 잘 알려진 온라인몰은?","Qoo10 재팬","쇼피 베트남","눈(Noon)","Qoo10의 메가와리 할인 행사는 K-뷰티의 대표 판매 시즌입니다."],
+ ["일본에서 전기용품에 필요한 안전 표시는?","PSE","CCC","SABER","전기용품안전법에 따른 PSE 표시가 필요합니다."],
+ ["일본 소비자를 상대할 때 특히 중요한 것은?","꼼꼼한 설명과 품질 일관성","빠른 말투","큰 포장","작은 하자에도 클레임이 생길 수 있어 품질과 안내가 중요합니다."]]},
+SA:{n:"사우디",e:"🕌",g:"am",p:95,q:[
+ ["사우디 수입 제품의 적합성 인증을 신청하는 플랫폼은?","SABER","UNI-PASS","CPNP","대상 품목은 SABER에서 적합성 인증서를 받아야 합니다."],
+ ["사우디에서 매출이 커지는 대표적인 시즌은?","라마단과 이드","추수감사절","춘절","라마단·이드 기간에는 선물과 식품 소비가 늘어납니다."],
+ ["사우디 진출에 맞지 않는 제품은?","주류","화장품","의류","주류 판매는 엄격히 제한됩니다. 할랄 기준도 함께 확인하세요."]]},
+AE:{n:"UAE",e:"🐪",g:"am",p:110,q:[
+ ["두바이가 중동 진출 거점으로 꼽히는 이유는?","주변국 재수출 허브라서","석유만 팔 수 있어서","아랍어만 써서","자유구역과 물류망을 활용해 중동·아프리카로 재수출하기 좋습니다."],
+ ["두바이의 대표적인 항만·자유구역은?","제벨알리","함부르크","옌톈","제벨알리 자유구역은 창고·재수출 거점으로 많이 쓰입니다."],
+ ["UAE 상세페이지에 함께 쓰면 좋은 언어는?","아랍어와 영어","베트남어와 태국어","독일어와 폴란드어","외국인 거주자가 많아 영어도 널리 쓰입니다."]]},
+FR:{n:"프랑스",e:"🥐",g:"we",p:125,q:[
+ ["EU에서 화장품을 팔기 전에 제품을 신고하는 곳은?","CPNP","SABER","1688","EU 책임자(RP)를 지정하고 CPNP에 신고해야 합니다."],
+ ["프랑스에서 소비자용 제품 표시에 꼭 필요한 언어는?","프랑스어","한국어","라틴어","영어만으로는 부족하고 프랑스어 표시가 필요합니다."],
+ ["유럽 공통 통화 '유로'를 쓰는 나라는?","프랑스","영국","스위스","가격표를 만들 때 유로·파운드·프랑을 구분해야 합니다."]]},
+DE:{n:"독일",e:"🏰",g:"we",p:130,q:[
+ ["독일에서 온라인으로 팔 때 등록해야 하는 포장재 제도는?","LUCID","HSA","NPRA","포장재를 유통하려면 LUCID 등록과 재활용 시스템 가입이 필요합니다."],
+ ["유럽에서 완구에 붙는 안전 표시는?","CE","KC","PSE","CE 표시와 EN 71 시험 자료를 준비해야 합니다."],
+ ["독일 온라인 판매에서 미리 대비할 비용은?","반품 비용","폭염 수당","편의점 픽업비","특히 패션은 반품률이 높아 비용을 가격에 반영해야 합니다."]]},
+GB:{n:"영국",e:"💂",g:"we",p:120,q:[
+ ["EU에 화장품을 신고하면 영국(그레이트브리튼)에서도 그대로 팔 수 있을까요?","아니요, 영국에 따로 신고한다","네, 자동 적용된다","신고 제도가 없다","브렉시트 이후 영국 책임자 지정과 SCPN 신고가 따로 필요합니다."],
+ ["영국의 통화는?","파운드","유로","달러","환율이 다르므로 유로 가격표와 따로 관리하세요."],
+ ["영국에 전자제품을 팔 때 확인할 것은?","영국식 플러그 규격","젓가락 포함 여부","번체 설명서","영국은 3핀 플러그(BS 1363)를 씁니다."]]},
+US:{n:"미국",e:"🗽",g:"we",p:150,q:[
+ ["미국에서 자외선 차단제는 어떻게 관리될까요?","OTC 의약품","문구류","일반 식품","일반 화장품보다 요건이 까다로워 성분부터 확인해야 합니다."],
+ ["무선 이어폰을 미국에 팔 때 필요한 전파 인증은?","FCC","할랄","JAKIM","무선 기능이 있는 전자제품은 FCC 인증을 확인하세요."],
+ ["아마존에 재고를 맡겨 배송까지 처리하는 서비스는?","FBA","FTA","FOB","FBA는 보관·포장·배송을 아마존이 대행하는 서비스입니다."]]}
+};
+var GQ=[
+ ["수출입에서 관세율과 규제를 정하는 기준이 되는 번호는?","HS코드","우편번호","바코드","HS코드가 달라지면 관세율과 인증도 달라집니다."],
+ ["FTA 특혜관세를 받기 위해 필요한 서류는?","원산지증명서","재직증명서","졸업증명서","협정별 원산지 기준을 충족하고 원산지증명을 갖춰야 합니다."],
+ ["박스별 수량·중량·부피를 적는 수출 서류는?","포장명세서(P/L)","이력서","견적 요청서","상업송장과 포장명세서는 통관의 기본 서류입니다."],
+ ["FOB 조건에서 국제 해상운임은 보통 누가 부담하나요?","구매자(수입자)","판매자(수출자)","세관","FOB는 본선에 실을 때까지를 판매자가 책임지고, 이후 운임은 구매자가 부담합니다."],
+ ["공장이 받는 최소 주문 수량을 뜻하는 말은?","MOQ","CEO","ETA","MOQ는 단가와 재고 부담을 함께 결정합니다."],
+ ["수출 대금의 환율 변동 위험을 줄이는 방법은?","환변동보험","화재보험","여행자보험","한국무역보험공사의 환변동보험 등을 활용할 수 있습니다."]
 ];
-var W=360,H=600,LANES=[110,180,250],ROADL=70,ROADR=290,CARY=H-110,STAGE_LEN=5200,NEED=5;
+var TILES=["START","VN","PH","CARD","TH","ID","CUSTOMS","MY","SG","CARD","TW","HK","EXPO","CN","JP","TAX","SA","AE","AIR","FR","DE","CARD","GB","US"];
+var SPT={START:["인천","🚩"],CARD:["찬스","🎁"],CUSTOMS:["세관","🛃"],EXPO:["상담회","🤝"],TAX:["관세","🧾"],AIR:["공항","✈️"]};
+var CARDS=[
+ ["📺","K-드라마에 우리 제품이 등장!","해외 주문이 몰렸습니다.",50],
+ ["🎟️","수출바우처 선정","인증·번역 비용을 지원받았습니다.",40],
+ ["📱","틱톡 영상 100만 조회","현지 크리에이터 덕분에 완판!",45],
+ ["🏅","우수 수출기업 표창","바이어 신뢰도가 올라갔습니다.",30],
+ ["💱","환율이 유리하게 움직임","환차익이 생겼습니다.",25],
+ ["🦠","짝퉁 발견","지재권 신고 비용이 들었습니다.",-30],
+ ["🚢","항만 혼잡으로 선적 지연","창고 보관료가 나왔습니다.",-25],
+ ["📦","라벨 표기 오류","현지어 라벨을 다시 붙였습니다.",-30],
+ ["⛴️","직항편 확보","앞으로 3칸 이동합니다.",0,3],
+ ["🌪️","태풍으로 회항","뒤로 2칸 이동합니다.",0,-2]
+];
+var LV=["","팝업","매장","플래그십"];
 var $=function(id){return document.getElementById(id)};
-var cv=$("cv"),ctx=cv.getContext("2d");
-var g=null,raf=0,last=0,saved=load();
-
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{best:0}}catch(e){return {best:0}}}
+var G=null,run=0,saved=load(),fast=false;
+function load(){var d={best:0,wins:0,pass:[]};try{return Object.assign(d,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return d}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
-function show(id){["sStart","sGame","sResult"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mon(n){return Math.round(n).toLocaleString("ko-KR")+"만"}
+function josa(w,a,b){var c=w.charCodeAt(w.length-1);return w+(c>=0xAC00&&c<=0xD7A3?((c-0xAC00)%28?a:b):b)}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},1800)}
-function buzz(ms){try{if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
-function setup(){var d=Math.min(window.devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+function show(id){["sStart","sGame","sResult"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo(0,0)}
+/* 새 판을 시작하면 이전 판의 진행을 멈추기 위한 대기 함수 */
+function wait(ms){var r=run;return new Promise(function(ok){setTimeout(function(){if(r===run)ok()},ms)})}
+function pace(ms){return wait(G.p[G.turn].cpu?(fast?ms*.25:ms):ms)}
+function log(m){var d=document.createElement("div");d.textContent=m;$("log").prepend(d)}
+function msg(m){$("msg").textContent=m}
 
 function newGame(){
-  g={stage:0,dist:0,total:0,speed:280,lane:1,x:LANES[1],lives:3,fuel:100,nitro:0,nitroT:0,inv:0,spin:0,score:0,coins:0,mis:0,
-     objs:[],deco:[],dash:0,nextRow:300,pops:[],state:"run",paused:false,stamps:[],quiz:[],misDone:[],shake:0,finishSpawned:false};
-  for(var i=0;i<10;i++)g.deco.push(mkDeco(Math.random()*H));
+  run++;fast=false;$("btnSpeed").textContent="⏩ CPU 빠르게";
+  G={round:1,turn:0,own:{},learn:[],visited:[],qs:{},gq:[],cards:[],right:0,total:0,
+    p:[{n:"제로투원(나)",e:"🧑‍✈️",c:"var(--p0)",m:START,at:0,skip:0},{n:"판다무역",e:"🐼",c:"var(--p1)",m:START,at:0,skip:0,cpu:.62},{n:"타이거상사",e:"🐯",c:"var(--p2)",m:START,at:0,skip:0,cpu:.72}]};
+  $("log").innerHTML="";$("modal").innerHTML="";build();draw();show("sGame");log("인천에서 세 회사가 출발합니다!");loop();
 }
-function mkDeco(y){var s=ST[g?g.stage:0],left=Math.random()<.5;return {x:left?18+Math.random()*30:ROADR+18+Math.random()*30,y:y,e:s.deco[Math.floor(Math.random()*s.deco.length)],sz:22+Math.random()*10}}
-function spawnRow(){
-  var s=g.stage,lanes=[0,1,2].sort(function(){return Math.random()-.5});
-  var nObs=Math.random()<0.35+s*0.07?2:1;
-  for(var i=0;i<3;i++){
-    var ln=lanes[i],o=null,r=Math.random();
-    if(i<nObs){
-      if(r<0.45)o={k:"car",c:["#e11d48","#2563eb","#9333ea","#f59e0b","#14b8a6"][Math.floor(Math.random()*5)],rel:0.55};
-      else if(r<0.8)o={k:"bar",rel:1};
-      else o={k:"oil",rel:1};
-    }else{
-      if(r<0.42)o={k:"coin",rel:1};
-      else if(r<0.62)o={k:"mi",rel:1};
-      else if(r<0.76)o={k:"fuel",rel:1};
-      else if(r<0.86)o={k:"bolt",rel:1};
-    }
-    if(o){o.lane=ln;o.x=LANES[ln];o.y=-40-(o.k==="car"?20:0);g.objs.push(o)}
-  }
+function pos(i){return i<=6?[7,7-i]:i<=12?[7-(i-6),1]:i<=18?[1,1+(i-12)]:[1+(i-18),7]}
+function build(){
+  $("board").innerHTML=TILES.map(function(k,i){var c=CT[k],s=SPT[k],rc=pos(i);
+    return '<div class="t'+(c?"":" sp")+'" id="t'+i+'" style="grid-row:'+rc[0]+';grid-column:'+rc[1]+(c?';--g:'+GC[c.g]:'')+'"><span class="e">'+(c?c.e:s[1])+'</span><span class="n'+(c&&c.n.length>4?" lg":"")+'">'+(c?c.n:s[0])+'</span><span class="own"></span><span class="tok"></span></div>'}).join("")+
+    '<div class="mid"><div class="rd" id="rd"></div><div class="dice"><div class="die" id="d1"></div><div class="die" id="d2"></div></div><div class="msg" id="msg"></div><button class="btn" id="btnRoll">🎲 주사위 굴리기</button></div>';
+  die("d1",1);die("d2",1);
 }
-function pop(x,y,t,c){g.pops.push({x:x,y:y,t:t,c:c,l:1})}
-function hit(o){
-  if(g.inv>0||g.nitroT>0){pop(o.x,CARY-40,"무적 돌파!","#fde047");g.score+=30;return true}
-  g.lives--;g.inv=1.4;g.shake=0.35;g.speed=Math.max(200,g.speed*0.7);buzz(90);
-  pop(o.x,CARY-40,o.k==="car"?"충돌! ♥−1":"규제 걸림! ♥−1","#fb7185");
-  return true;
-}
-function collect(o){
-  var s=ST[g.stage];
-  if(o.k==="coin"){g.score+=50;g.coins++;pop(o.x,CARY-40,"+50","#fde047")}
-  else if(o.k==="mi"){g.mis++;g.score+=80;pop(o.x,CARY-40,s.mi+" "+g.mis+"/"+NEED,"#a5f3fc");if(g.mis===NEED){g.score+=500;toast("🎯 "+s.n+" 미션 성공! +500");buzz(40)}}
-  else if(o.k==="fuel"){g.fuel=Math.min(100,g.fuel+28);pop(o.x,CARY-40,"⛽ 연료+","#86efac")}
-  else if(o.k==="bolt"){g.nitro=Math.min(100,g.nitro+34);pop(o.x,CARY-40,"⚡ 니트로+","#fde047")}
-}
-function update(dt){
-  var s=ST[g.stage];
-  var target=280+g.stage*30+Math.min(80,g.dist/STAGE_LEN*80);
-  if(g.spin>0)target*=0.6;
-  var v=g.nitroT>0?target*1.7:target;
-  g.speed+=(v-g.speed)*Math.min(1,dt*2.5);
-  var dy=g.speed*dt;
-  g.dist+=dy;g.total+=dy;g.dash=(g.dash+dy)%60;
-  g.fuel-=dt*(4.2+g.stage*0.35);
-  if(g.nitroT>0)g.nitroT-=dt;if(g.inv>0)g.inv-=dt;if(g.spin>0)g.spin-=dt;if(g.shake>0)g.shake-=dt;
-  var tx=LANES[g.lane];g.x+=(tx-g.x)*Math.min(1,dt*(g.spin>0?4:14));
-  if(g.spin>0)g.x+=Math.sin(g.spin*30)*1.5;
-  // spawn
-  if(!g.finishSpawned){
-    g.nextRow-=dy;
-    if(g.nextRow<=0&&g.dist<STAGE_LEN-500){spawnRow();g.nextRow=Math.max(150,230-g.stage*16)}
-    if(g.dist>=STAGE_LEN-CARY){g.objs.push({k:"finish",x:W/2,y:-30,rel:1});g.finishSpawned=true}
-  }
-  for(var i=g.objs.length-1;i>=0;i--){
-    var o=g.objs[i];o.y+=dy*o.rel;
-    if(o.k==="finish"){if(o.y>=CARY-10){g.objs.splice(i,1);checkpoint();return}continue}
-    if(!o.done&&Math.abs(o.x-g.x)<40&&Math.abs(o.y-CARY)<(o.k==="car"?58:44)){
-      o.done=true;
-      if(o.k==="car"||o.k==="bar"){hit(o);g.objs.splice(i,1);continue}
-      if(o.k==="oil"){if(g.inv<=0&&g.nitroT<=0){g.spin=1.1;pop(o.x,CARY-40,"환율 쇼크! 미끄러짐","#fdba74");buzz(50)}g.objs.splice(i,1);continue}
-      collect(o);g.objs.splice(i,1);continue;
-    }
-    if(o.y>H+60)g.objs.splice(i,1);
-  }
-  g.deco.forEach(function(d){d.y+=dy;if(d.y>H+30){var n=mkDeco(-30-Math.random()*60);d.x=n.x;d.y=n.y;d.e=n.e;d.sz=n.sz}});
-  g.pops.forEach(function(p){p.y-=50*dt;p.l-=dt*1.2});g.pops=g.pops.filter(function(p){return p.l>0});
-  g.score+=dy*0.02;
-  if(g.lives<=0)return end("하트를 모두 잃었어요");
-  if(g.fuel<=0)return end("연료가 바닥났어요");
-}
-function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-function drawTruck(x,y,blink){
-  if(blink)ctx.globalAlpha=0.45;
-  if(g.nitroT>0){ctx.fillStyle="rgba(253,224,71,.8)";for(var f=0;f<3;f++){ctx.beginPath();ctx.moveTo(x-14+f*14,y+44);ctx.lineTo(x-8+f*14,y+44);ctx.lineTo(x-11+f*14,y+62+Math.random()*16);ctx.fill()}}
-  ctx.fillStyle="rgba(0,0,0,.25)";roundRect(x-24,y-40,52,90,10);ctx.fill();
-  ctx.fillStyle="#f97316";roundRect(x-24,y-6,48,52,8);ctx.fill();
-  ctx.fillStyle="#fff";ctx.font="900 13px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("0→1",x,y+20);
-  ctx.fillStyle="#0c4a6e";roundRect(x-21,y-44,42,40,9);ctx.fill();
-  ctx.fillStyle="#7dd3fc";roundRect(x-16,y-38,32,13,4);ctx.fill();
-  ctx.fillStyle="#fde047";ctx.fillRect(x-17,y-46,7,4);ctx.fillRect(x+10,y-46,7,4);
-  ctx.globalAlpha=1;
-}
-function drawCar(x,y,c){
-  ctx.fillStyle="rgba(0,0,0,.25)";roundRect(x-20,y-34,44,74,9);ctx.fill();
-  ctx.fillStyle=c;roundRect(x-20,y-36,40,72,10);ctx.fill();
-  ctx.fillStyle="rgba(255,255,255,.75)";roundRect(x-14,y+8,28,14,4);ctx.fill();
-  ctx.fillStyle="rgba(15,23,42,.55)";roundRect(x-14,y-24,28,18,4);ctx.fill();
-  ctx.fillStyle="#ef4444";ctx.fillRect(x-17,y+31,8,4);ctx.fillRect(x+9,y+31,8,4);
-}
+var PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function die(id,n){var h="";for(var i=0;i<9;i++)h+='<i class="'+(PIP[n].indexOf(i)>-1?"d":"")+'"></i>';$(id).innerHTML=h;$(id).setAttribute("aria-label","주사위 "+n)}
+function worth(i){var a=G.p[i].m;for(var k in G.own)if(G.own[k].by===i)a+=CT[k].p*(1+(G.own[k].lv-1)*.6);return Math.round(a)}
+function mono(g,by){return Object.keys(CT).every(function(k){return CT[k].g!==g||(G.own[k]&&G.own[k].by===by)})}
+function toll(k){var o=G.own[k],c=CT[k];return Math.round(c.p*[0,.35,.75,1.3][o.lv]*(mono(c.g,o.by)?1.5:1))}
 function draw(){
-  var s=ST[g.stage];
-  ctx.save();if(g.shake>0)ctx.translate((Math.random()-.5)*8,(Math.random()-.5)*6);
-  ctx.fillStyle=s.grass;ctx.fillRect(-10,-10,W+20,H+20);
-  ctx.fillStyle=s.grass2;for(var gy=-60+(g.dash*2%120);gy<H;gy+=120){ctx.fillRect(0,gy,ROADL-10,60);ctx.fillRect(ROADR+10,gy,W-ROADR,60)}
-  ctx.fillStyle="#d1d5db";ctx.fillRect(ROADL-10,0,10,H);ctx.fillRect(ROADR,0,10,H);
-  ctx.fillStyle="#ef4444";for(var ky=-40+g.dash;ky<H;ky+=40){ctx.fillRect(ROADL-10,ky,10,20);ctx.fillRect(ROADR,ky,10,20)}
-  ctx.fillStyle=s.road;ctx.fillRect(ROADL,0,ROADR-ROADL,H);
-  ctx.fillStyle="rgba(255,255,255,.75)";for(var y=-60+g.dash;y<H;y+=60){ctx.fillRect(143,y,5,32);ctx.fillRect(213,y,5,32)}
-  if(g.nitroT>0){ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2;for(var l=0;l<8;l++){var lx=ROADL+Math.random()*(ROADR-ROADL),ly=Math.random()*H;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(lx,ly+40);ctx.stroke()}}
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  g.deco.forEach(function(d){ctx.font=d.sz+"px sans-serif";ctx.fillText(d.e,d.x,d.y)});
-  g.objs.forEach(function(o){
-    if(o.k==="car")drawCar(o.x,o.y,o.c);
-    else if(o.k==="bar"){ctx.fillStyle="#f8fafc";roundRect(o.x-30,o.y-12,60,24,5);ctx.fill();ctx.fillStyle="#ef4444";for(var b=0;b<4;b++){ctx.beginPath();ctx.moveTo(o.x-30+b*16,o.y+12);ctx.lineTo(o.x-22+b*16,o.y-12);ctx.lineTo(o.x-14+b*16,o.y-12);ctx.lineTo(o.x-22+b*16,o.y+12);ctx.fill()}ctx.fillStyle="#0f172a";ctx.font="900 9px sans-serif";ctx.fillText("규제",o.x,o.y+20)}
-    else if(o.k==="oil"){ctx.fillStyle="rgba(17,24,39,.85)";ctx.beginPath();ctx.ellipse(o.x,o.y,26,14,0,0,6.28);ctx.fill();ctx.fillStyle="rgba(147,51,234,.5)";ctx.beginPath();ctx.ellipse(o.x-6,o.y-3,10,5,0,0,6.28);ctx.fill()}
-    else if(o.k==="finish"){for(var fx=ROADL;fx<ROADR;fx+=20){ctx.fillStyle=((fx/20)|0)%2?"#111":"#fff";ctx.fillRect(fx,o.y-10,20,10);ctx.fillStyle=((fx/20)|0)%2?"#fff":"#111";ctx.fillRect(fx,o.y,20,10)}ctx.fillStyle="#fde047";ctx.font="900 14px sans-serif";ctx.fillText("🛂 "+ST[g.stage].n+" 국경 심사",W/2,o.y-24)}
-    else{ctx.font="28px sans-serif";var e=o.k==="coin"?"💰":o.k==="mi"?s.mi:o.k==="fuel"?"⛽":"⚡";
-      if(o.k==="mi"){ctx.fillStyle="rgba(165,243,252,.35)";ctx.beginPath();ctx.arc(o.x,o.y,22,0,6.28);ctx.fill()}
-      ctx.fillText(e,o.x,o.y)}
+  $("players").innerHTML=G.p.map(function(p,i){return '<div class="pl'+(G.turn===i?" on":"")+(p.out?" out":"")+'" style="--c:'+p.c+'"><b>'+p.e+" "+p.n+'</b><span class="m">'+mon(p.m)+'</span><small>'+(p.out?"파산":"자산 "+mon(worth(i)))+'</small></div>'}).join("");
+  TILES.forEach(function(k,i){var el=$("t"+i),o=G.own[k];
+    el.querySelector(".own").innerHTML=o?'<span class="lv" style="--o:'+G.p[o.by].c+'">'+LV[o.lv]+'</span>':"";
+    el.querySelector(".tok").innerHTML=G.p.map(function(p){return !p.out&&p.at===i?'<span style="--c:'+p.c+'">'+p.e+'</span>':""}).join("");
+    el.classList.toggle("cur",G.p[G.turn].at===i)});
+  $("rd").textContent="라운드 "+Math.min(G.round,ROUNDS)+" / "+ROUNDS;
+}
+function modal(h){$("modal").innerHTML='<div class="modal" role="dialog" aria-modal="true"><div class="box">'+h+'</div></div>';var b=$("modal").querySelector("button");if(b)b.focus({preventScroll:true})}
+/* 버튼 중 하나를 누를 때까지 기다립니다 */
+function ask(h){modal(h);var r=run;return new Promise(function(ok){$("modal").onclick=function(e){var b=e.target.closest("[data-v]");if(b&&r===run){$("modal").onclick=null;$("modal").innerHTML="";ok(b.dataset.v)}}})}
+function nextQ(k){
+  if(k){if(!G.qs[k]||!G.qs[k].length)G.qs[k]=shuffle(CT[k].q);return G.qs[k].pop()}
+  if(!G.gq.length)G.gq=shuffle(GQ);return G.gq.pop();
+}
+function quiz(k,title,sub){
+  var q=nextQ(k),c=k&&CT[k],os=shuffle([q[1],q[2],q[3]]),r=run;
+  modal('<div class="big">'+(c?c.e:"🛃")+'</div><h3>'+title+'</h3><p class="s">'+sub+'</p><p class="q">Q. '+esc(q[0])+'</p>'+os.map(function(o){return '<button class="opt">'+esc(o)+'</button>'}).join("")+'<div id="ex"></div>');
+  return new Promise(function(ok){
+    var done=false;
+    $("modal").onclick=function(e){
+      if(r!==run)return;
+      var b=e.target.closest(".opt");
+      if(b&&!done){done=true;var win=b.textContent===q[1];G.total++;if(win)G.right++;
+        G.learn.push({t:(c?c.e+" "+c.n:"📦 무역 상식"),q:q[0],a:q[1],x:q[4],ok:win});
+        document.querySelectorAll(".opt").forEach(function(o){o.disabled=true;if(o.textContent===q[1])o.classList.add("ok");else if(o===b)o.classList.add("no")});
+        $("ex").innerHTML='<div class="ex '+(win?"ok":"no")+'"><b>'+(win?"⭕ 정답입니다!":"❌ 아쉬워요. 정답: "+esc(q[1]))+'</b>'+esc(q[4])+'</div><button class="btn" data-go>계속하기</button>';
+        $("ex").querySelector("button").focus();$("ex").scrollIntoView({block:"nearest"});
+        G._win=win;return}
+      if(e.target.closest("[data-go]")){$("modal").onclick=null;$("modal").innerHTML="";ok(G._win)}
+    }
   });
-  drawTruck(g.x,CARY,g.inv>0&&Math.floor(g.inv*12)%2===0);
-  g.pops.forEach(function(p){ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.font="900 15px sans-serif";ctx.strokeStyle="rgba(0,0,0,.5)";ctx.lineWidth=3;ctx.strokeText(p.t,p.x,p.y);ctx.fillText(p.t,p.x,p.y);ctx.globalAlpha=1});
-  ctx.restore();
-  hud();
 }
-function hud(){
-  var s=ST[g.stage];
-  $("hScore").textContent=Math.floor(g.score).toLocaleString("ko-KR")+"점";
-  $("hStage").textContent=(g.stage+1)+"/5 "+s.mark+" "+s.n;
-  var lv="";for(var i=0;i<3;i++)lv+=i<g.lives?"❤️":"🤍";$("hLives").textContent=lv;
-  $("hProg").style.width=Math.min(100,g.dist/STAGE_LEN*100)+"%";
-  $("hFuel").style.width=Math.max(0,g.fuel)+"%";
-  $("hMis").textContent="🎯 "+s.mn+" "+s.mi+" "+Math.min(g.mis,NEED)+"/"+NEED+(g.mis>=NEED?" ✅":"");
-  $("hNitro").textContent=g.nitroT>0?"ON":Math.floor(g.nitro)+"%";
-  $("btnNitro").disabled=!(g.nitro>=100||g.nitroT>0);
-}
-function loop(ts){
-  if(!g||g.state!=="run")return;
-  var dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
-  if(!g.paused){update(dt);if(g&&g.state==="run")draw()}
-  raf=requestAnimationFrame(loop);
-}
-function ovl(html){var o=$("ovl");o.innerHTML=html;o.classList.remove("hidden")}
-function hideOvl(){$("ovl").classList.add("hidden")}
-function checkpoint(){
-  g.state="quiz";cancelAnimationFrame(raf);draw();
-  var s=ST[g.stage],md=g.mis>=NEED;g.misDone[g.stage]=md;
-  var order=[0,1,2].sort(function(){return Math.random()-.5});
-  ovl('<span class="tag">🛂 '+s.n+' 국경 심사</span><h3>'+s.q+'</h3><p>'+(md?"🎯 미션 성공! ":"🎯 미션 "+g.mis+"/"+NEED+" ")+'맞히면 +600점, 연료 가득!</p><div class="opts">'+order.map(function(i){return '<button class="opt" data-i="'+i+'">'+s.o[i]+'</button>'}).join("")+'</div>');
-}
-$("ovl").addEventListener("click",function(e){
-  var b=e.target.closest(".opt");
-  if(b&&g&&g.state==="quiz"){
-    var s=ST[g.stage],i=+b.dataset.i,ok=i===s.a;
-    document.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(+x.dataset.i===s.a)x.classList.add("ok");else if(x===b)x.classList.add("no")});
-    g.quiz[g.stage]=ok;g.stamps[g.stage]=ok||g.misDone[g.stage];
-    if(ok){g.score+=600;g.fuel=100}else{g.fuel=Math.max(g.fuel,55)}
-    g.state="stamp";
-    var isLast=g.stage===ST.length-1;
-    $("ovl").insertAdjacentHTML("beforeend",'<div class="exp">'+(ok?"✅ 정답! ":"❌ 아쉬워요. ")+s.e+'</div><div class="stampbig">'+(g.stamps[g.stage]?s.mark:"📄")+'</div><p>'+(g.stamps[g.stage]?s.n+" 여권 스탬프 획득!":"스탬프는 놓쳤지만 계속 달릴 수 있어요")+'</p><button class="btn" id="btnNext">'+(isLast?"🏁 최종 결과 보기":"🚚 "+ST[g.stage+1].n+"(으)로 출발")+'</button>');
-    return;
+function cpuQuiz(p){return Math.random()<p.cpu}
+/* 돈이 모자라면 싼 매장부터 정리하고, 그래도 모자라면 파산합니다 */
+function pay(i,amt,to){
+  var p=G.p[i];p.m-=amt;
+  while(p.m<0){
+    var ks=Object.keys(G.own).filter(function(k){return G.own[k].by===i}).sort(function(a,b){return CT[a].p-CT[b].p});
+    if(!ks.length)break;
+    var k=ks[0],v=Math.round(CT[k].p*(1+(G.own[k].lv-1)*.6)*.7);p.m+=v;delete G.own[k];log("💸 "+p.n+", 자금이 부족해 "+CT[k].n+" 매장을 "+mon(v)+"에 정리했습니다.");
   }
-  if(e.target.id==="btnNext"){
-    if(g.stage===ST.length-1){end("5개국 완주!");return}
-    g.stage++;g.dist=0;g.mis=0;g.objs=[];g.finishSpawned=false;g.nextRow=300;g.inv=1.5;
-    g.deco=[];for(var k=0;k<10;k++)g.deco.push(mkDeco(Math.random()*H));
-    hideOvl();g.state="run";last=performance.now();raf=requestAnimationFrame(loop);
-    return;
+  var got=amt+Math.min(0,p.m);if(to!==undefined)G.p[to].m+=Math.max(0,got);
+  if(p.m<0){p.m=0;p.out=true;log("🏳️ "+p.n+" 파산! 게임에서 물러납니다.")}
+}
+async function move(p,n){
+  var step=n>0?1:-1;
+  for(var i=0;i<Math.abs(n);i++){p.at=(p.at+step+TILES.length)%TILES.length;
+    if(step>0&&p.at===0){p.m+=SALARY;log("🚩 "+p.n+" 인천 통과, 국내 매출 "+mon(SALARY)+" 입금")}
+    draw();await pace(190)}
+}
+async function land(p,i,depth){
+  var k=TILES[p.at],c=CT[k];
+  if(c)return country(p,i,k,c);
+  if(k==="CARD"){
+    if(!G.cards.length)G.cards=shuffle(CARDS);var d=G.cards.pop(),t=d[3]?(d[3]>0?"+":"−")+mon(Math.abs(d[3])):"";
+    log(d[0]+" "+p.n+": "+d[1]+(t?" ("+t+")":""));
+    if(p.cpu){msg(d[0]+" "+d[1]);await pace(900)}else await ask('<div class="big">'+d[0]+'</div><h3>'+d[1]+'</h3><p class="s">'+d[2]+(t?" <b>"+t+"</b>":"")+'</p><button class="btn" data-v="1">확인</button>');
+    if(d[3]>0)p.m+=d[3];else if(d[3]<0)pay(i,-d[3]);
+    draw();if(d[4]&&!depth){await move(p,d[4]);await land(p,i,1)}
+  }else if(k==="CUSTOMS"){
+    var ok=p.cpu?cpuQuiz(p):await quiz(null,"세관 심사","맞히면 바로 통과, 틀리면 다음 차례를 쉽니다");
+    if(ok)log("🛃 "+p.n+" 통관 완료!");else{p.skip=1;log("🛃 "+p.n+" 서류 보완으로 다음 차례를 쉽니다.")}
+    if(p.cpu){msg(ok?"통관 완료!":"서류 보완 중…");await pace(800)}
+  }else if(k==="TAX"){
+    var full=Math.max(20,Math.round(p.m*.1)),ok2=p.cpu?cpuQuiz(p):await quiz(null,"관세 납부","맞히면 관세 "+mon(full)+"을 절반만 냅니다"),v=ok2?Math.round(full/2):full;
+    pay(i,v);log("🧾 "+p.n+" 관세 "+mon(v)+" 납부"+(ok2?" (FTA 활용 절반)":""));if(p.cpu){msg("관세 "+mon(v)+" 납부");await pace(800)}
+  }else if(k==="EXPO"){
+    p.m+=30;log("🤝 "+p.n+" 수출상담회에서 샘플 계약 "+mon(30));msg("수출상담회 계약 +"+mon(30));draw();await pace(1100);
+  }else if(k==="AIR"){
+    var to;
+    if(p.cpu){to=bestDest(p,i);msg("✈️ "+CT[to].n+"(으)로 비행!");await pace(800)}
+    else to=await pickDest();
+    p.at=TILES.indexOf(to);log("✈️ "+p.n+", 공항에서 "+CT[to].n+"행 비행기를 탔습니다.");draw();await pace(500);await country(p,i,to,CT[to]);
   }
-  if(e.target.id==="btnResume"){pause(false)}
-});
-function pause(p){if(!g||g.state!=="run")return;g.paused=p;if(p)ovl('<h3>⏸ 일시정지</h3><p>준비되면 계속 달리세요</p><button class="btn" id="btnResume">계속하기</button>');else{hideOvl();last=performance.now()}}
-function title(n,sc){
-  if(n===5&&sc>=9000)return ["🏆 아시안 하이웨이 레전드","5개국을 모두 정복했습니다! 실전 해외진출도 이 기세로."];
-  if(n===5)return ["🚚 아세안 완주 드라이버","완주 성공! 놓친 미션과 퀴즈를 채우면 레전드 등극."];
-  if(n>=3)return ["🌏 동남아 개척 드라이버","절반 이상 진출 성공. 연료와 규제 바리케이드 관리가 관건!"];
-  if(n>=1)return ["🛣 국경 돌파 루키","첫 국경을 넘었어요. 다음엔 니트로를 아껴 쓰세요."];
-  return ["🔰 수출 초보 드라이버","출발이 반! 미션 아이템과 연료를 챙기며 다시 달려 보세요."];
 }
-function end(reason){
-  var done=g.quiz.filter(function(x){return x!==undefined}).length;
-  g.state="end";cancelAnimationFrame(raf);hideOvl();
-  var sc=Math.floor(g.score),tt=title(done,sc),best=sc>saved.best;if(best){saved.best=sc;save()}
-  $("rTitle").textContent=tt[0];$("rScore").innerHTML=sc.toLocaleString("ko-KR")+"<small> 점</small>";$("rMsg").textContent=reason+" "+tt[1];
-  $("rPass").innerHTML=ST.map(function(s,i){var on=!!g.stamps[i];return '<div class="stp'+(on?" on":"")+'"><i>'+s.mark+'</i>'+s.n+'<small>'+(g.quiz[i]===undefined?"미도착":on?"스탬프":"통과")+'</small></div>'}).join("");
-  $("rKm").textContent=Math.floor(g.total/10);
-  $("rMis").textContent=g.misDone.filter(Boolean).length+"/5";
-  $("rQuiz").textContent=g.quiz.filter(Boolean).length+"/5";
-  $("rBest").textContent=(best?"🎉 최고 기록 갱신! ":"최고 기록 ")+saved.best.toLocaleString("ko-KR")+"점";
-  $("learn").innerHTML=ST.map(function(s,i){var a=g.quiz[i];return '<div class="ln '+(a===true?"ok":a===false?"no":"")+'"><b>'+s.mark+" "+s.n+(a===true?" ✅":a===false?" 💡":" 🔒")+'</b>'+(a===undefined?"다음 도전에서 이 나라 국경 심사를 통과하면 열립니다.":s.e)+'</div>'}).join("");
-  updBest();show("sResult");g.result={sc:sc,t:tt[0],n:done};
+function bestDest(p,i){
+  var ks=Object.keys(CT),free=ks.filter(function(k){return !G.own[k]&&CT[k].p<=p.m}).sort(function(a,b){return CT[b].p-CT[a].p});
+  if(free.length)return free[0];
+  var mine=ks.filter(function(k){return G.own[k]&&G.own[k].by===i}).sort(function(a,b){return G.own[a].lv-G.own[b].lv||CT[b].p-CT[a].p});
+  return mine[0]||ks.filter(function(k){return !G.own[k]})[0]||ks.sort(function(a,b){return toll(a)-toll(b)})[0];
 }
-function updBest(){$("bestBadge").textContent="최고 "+(saved.best||0).toLocaleString("ko-KR")+"점"}
-function start(){setup();newGame();hideOvl();show("sGame");last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
-function move(d){if(!g||g.state!=="run"||g.paused)return;g.lane=Math.max(0,Math.min(2,g.lane+d))}
-function nitro(){if(!g||g.state!=="run"||g.paused)return;if(g.nitro>=100){g.nitro=0;g.nitroT=3.5;toast("⚡ 니트로 질주! 3.5초 무적");buzz(40)}}
-function share(){
-  var r=g&&g.result||{sc:saved.best,t:"",n:0};
-  var txt="🚚 해외진출 탐험 레이싱\n"+r.t+" · "+r.sc.toLocaleString("ko-KR")+"점 ("+r.n+"/5개국)\n중국→베트남→태국→말레이시아→싱가포르, 같이 달려요!\nhttps://karma7000.github.io/export-game/";
-  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했습니다")}catch(e){toast("복사에 실패했습니다")}document.body.removeChild(ta)}
+function pickDest(){
+  msg("가고 싶은 나라를 누르세요");toast("✈️ 가고 싶은 나라를 눌러 주세요");var r=run;
+  return new Promise(function(ok){
+    TILES.forEach(function(k,i){if(!CT[k])return;var el=$("t"+i);el.classList.add("pickable");el.tabIndex=0;el.setAttribute("role","button")});
+    function pickIt(e){
+      if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;
+      var el=e.target.closest(".pickable");if(!el||r!==run)return;
+      document.querySelectorAll(".pickable").forEach(function(x){x.classList.remove("pickable");x.removeAttribute("tabindex");x.removeAttribute("role")});
+      $("board").onclick=boardClick;$("board").onkeydown=null;ok(TILES[+el.id.slice(1)]);
+    }
+    $("board").onclick=pickIt;$("board").onkeydown=pickIt;
+  });
+}
+async function country(p,i,k,c){
+  var o=G.own[k];
+  if(!p.cpu){if(G.visited.indexOf(k)<0)G.visited.push(k);if(saved.pass.indexOf(k)<0){saved.pass.push(k);save()}}
+  if(!o){
+    var win=p.cpu?cpuQuiz(p):await quiz(k,c.n+" 도착!","맞히면 진출 비용 "+mon(c.p)+" → "+mon(Math.round(c.p*.7))),cost=win?Math.round(c.p*.7):c.p;
+    if(p.m<cost){log(p.e+" "+p.n+", "+c.n+" 진출 자금이 부족합니다.");if(p.cpu){msg("자금 부족");await pace(700)}else await ask('<div class="big">'+c.e+'</div><h3>자금이 부족해요</h3><p class="s">진출 비용 '+mon(cost)+' · 보유 현금 '+mon(p.m)+'</p><button class="btn" data-v="0">다음에 도전</button>');return}
+    var buy=p.cpu?p.m-cost>=25||G.round>ROUNDS-3:(await ask('<div class="big">'+c.e+'</div><h3>'+c.n+'에 팝업을 열까요?</h3><p class="s">진출 비용 <b>'+mon(cost)+'</b>'+(win?' (퀴즈 30% 할인)':'')+' · 보유 현금 '+mon(p.m)+'<br>지역: '+GN[c.g]+' · 라이벌이 오면 수수료 '+mon(Math.round(c.p*.35))+'</p><button class="btn" data-v="1">🏬 진출하기</button><button class="btn sub" data-v="0">이번엔 지나가기</button>'))==="1";
+    if(buy){p.m-=cost;G.own[k]={by:i,lv:1};log("🏬 "+p.n+", "+c.n+" 진출! (−"+mon(cost)+")");
+      if(mono(c.g,i)){log("👑 "+p.n+", "+GN[c.g]+" 지역 독점! 수수료 1.5배");toast("👑 "+GN[c.g]+" 지역 독점!")}}
+    else log(p.e+" "+p.n+", "+josa(c.n,"을","를")+" 둘러보고 지나갑니다.");
+    if(p.cpu){msg(buy?c.e+" "+c.n+" 진출!":c.n+" 관망");draw();await pace(900)}
+  }else if(o.by===i){
+    if(o.lv>=3){p.m+=20;log("⭐ "+p.n+", "+c.n+" 플래그십 매출 "+mon(20));msg("플래그십 매출 +"+mon(20));draw();return pace(900)}
+    var up=Math.round(c.p*.6),w2=p.cpu?cpuQuiz(p):await quiz(k,c.n+" 매장 성장 기회","맞히면 확장 비용 "+mon(up)+" → "+mon(Math.round(up/2))),uc=w2?Math.round(up/2):up;
+    if(p.m<uc){log(p.e+" "+p.n+", "+c.n+" 확장 자금이 부족합니다.");if(!p.cpu)toast("확장 자금이 부족해요");return pace(600)}
+    var yes=p.cpu?p.m-uc>=20:(await ask('<div class="big">'+c.e+'</div><h3>'+LV[o.lv+1]+'으로 키울까요?</h3><p class="s">확장 비용 <b>'+mon(uc)+'</b> · 보유 현금 '+mon(p.m)+'</p><button class="btn" data-v="1">📈 확장하기</button><button class="btn sub" data-v="0">그대로 두기</button>'))==="1";
+    if(yes){p.m-=uc;o.lv++;log("📈 "+p.n+", "+c.n+" "+LV[o.lv]+" 확장!")}
+    if(p.cpu){msg(yes?c.n+" "+LV[o.lv]+" 확장!":c.n+" 유지");draw();await pace(900)}
+  }else{
+    var f=toll(k),w=p.cpu?Math.random()<p.cpu*.6:await quiz(k,G.p[o.by].n+"의 "+c.n+" 매장","맞히면 입점 수수료 "+mon(f)+" → "+mon(Math.round(f/2))),v=w?Math.round(f/2):f;
+    pay(i,v,o.by);log("💳 "+p.n+" → "+G.p[o.by].n+" 수수료 "+mon(v)+" ("+c.n+")");msg("수수료 "+mon(v)+" 지불");draw();await pace(900);
+  }
+  draw();
+}
+function rollBtn(){var b=$("btnRoll");b.classList.remove("hidden");b.disabled=false;b.focus({preventScroll:true});return new Promise(function(ok){var r=run;G.roll=function(){if(r!==run)return;G.roll=null;b.classList.add("hidden");ok()}})}
+async function turn(p,i,again){
+  G.turn=i;draw();
+  if(p.skip){p.skip=0;msg(p.n+" 서류 보완으로 한 번 쉬어요");log("⏸ "+p.n+" 이번 차례는 쉽니다.");return pace(1200)}
+  if(p.cpu){$("btnRoll").classList.add("hidden");msg(p.e+" "+p.n+" 차례");await pace(700)}
+  else{msg(again?"더블! 한 번 더 굴리세요":"내 차례예요!");await rollBtn()}
+  var a,b;for(var n=0;n<7;n++){a=1+Math.floor(Math.random()*6);b=1+Math.floor(Math.random()*6);die("d1",a);die("d2",b);await pace(70)}
+  msg((a+b)+"칸 이동!"+(a===b?" 더블!":""));await pace(350);
+  await move(p,a+b);await land(p,i);draw();
+  if(a===b&&!again&&!p.out&&!p.skip)await turn(p,i,true);
+}
+function alive(){return G.p.filter(function(p){return !p.out}).length}
+async function loop(){
+  for(;G.round<=ROUNDS;G.round++){
+    for(var i=0;i<3;i++){if(G.p[i].out)continue;await turn(G.p[i],i);if(G.p[0].out||alive()<2)return finish();await pace(250)}
+    if(G.round===ROUNDS-3)toast("⏰ 3라운드 남았어요!");
+  }
+  finish();
+}
+function finish(){
+  run++;$("modal").innerHTML="";
+  var r=G.p.map(function(p,i){return {p:p,i:i,w:p.out?0:worth(i)}}).sort(function(a,b){return b.w-a.w||a.i-b.i}),me=r.findIndex(function(x){return x.i===0}),mw=r[me].w;
+  var win=me===0,best=mw>saved.best;if(best)saved.best=mw;if(win)saved.wins++;save();
+  $("rEmo").textContent=win?"🏆":me===1?"🥈":"🧳";
+  $("rTitle").textContent=win?"세계일주 1위! 글로벌 브랜드 등극":me===1?"아깝다! 2위로 여행 마무리":G.p[0].out?"자금이 바닥났어요. 다시 도전!":"3위, 다음 여행을 준비해요";
+  $("rMsg").textContent="퀴즈 "+G.right+"/"+G.total+" 정답 · 방문 "+G.visited.length+"개국"+(best?" · 🎉 최고 기록!":"");
+  $("rRank").innerHTML=r.map(function(x,n){return '<div class="rk"><span>'+(n+1)+'위</span><span>'+x.p.e+" "+x.p.n+'</span><span>'+(x.p.out?"파산":mon(x.w))+'</span></div>'}).join("");
+  $("rPass").textContent="누적 "+saved.pass.length+"/16개국";
+  $("pass").innerHTML=Object.keys(CT).map(function(k){return '<div class="pp'+(saved.pass.indexOf(k)>-1?" on":"")+'"><i>'+CT[k].e+'</i>'+CT[k].n+'</div>'}).join("");
+  $("learn").innerHTML=G.learn.map(function(l){return '<div class="ln'+(l.ok?" ok":"")+'"><b>'+(l.ok?"⭕":"❌")+" "+l.t+" · "+esc(l.q)+'</b>정답: '+esc(l.a)+". "+esc(l.x)+'</div>'}).join("")||'<p class="hint">아직 푼 퀴즈가 없습니다.</p>';
+  G.result=(me+1)+"위 · 자산 "+mon(mw)+" · 퀴즈 "+G.right+"/"+G.total;badge();show("sResult");
+}
+function badge(){$("bestBadge").textContent="최고 "+mon(saved.best)}
+function boardClick(e){if(e.target.closest("#btnRoll")&&G&&G.roll)G.roll()}
+$("board").onclick=boardClick;
+$("btnStart").onclick=newGame;$("btnAgain").onclick=newGame;
+$("btnSpeed").onclick=function(){fast=!fast;this.textContent=fast?"▶ CPU 보통 속도":"⏩ CPU 빠르게"};
+var qt=0;$("btnQuit").onclick=function(){if(Date.now()-qt<3000)newGame();else{qt=Date.now();toast("한 번 더 누르면 새 게임을 시작합니다")}};
+$("btnShare").onclick=function(){
+  var txt="🎲 해외진출 세계일주 보드게임\n"+G.result+"\n퀴즈 풀며 16개국에 매장을 열어 보세요!\nhttps://karma7000.github.io/export-game/";
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했습니다")}catch(e){toast("복사에 실패했습니다")}ta.remove()}
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){toast("복사했습니다")},fb);else fb();
-}
-document.addEventListener("keydown",function(e){
-  if(!g||g.state!=="run")return;
-  if(e.key==="ArrowLeft"||e.key==="a"){move(-1);e.preventDefault()}
-  else if(e.key==="ArrowRight"||e.key==="d"){move(1);e.preventDefault()}
-  else if(e.key===" "||e.key==="ArrowUp"){nitro();e.preventDefault()}
-  else if(e.key==="Escape"||e.key==="p")pause(!g.paused);
-});
-var sx=null;
-cv.addEventListener("pointerdown",function(e){sx=e.clientX});
-cv.addEventListener("pointerup",function(e){
-  if(sx===null)return;var dx=e.clientX-sx;sx=null;
-  if(Math.abs(dx)>25){move(dx>0?1:-1);return}
-  var r=cv.getBoundingClientRect();move((e.clientX-r.left)<r.width/2?-1:1);
-});
-$("bL").addEventListener("pointerdown",function(e){e.preventDefault();move(-1)});
-$("bR").addEventListener("pointerdown",function(e){e.preventDefault();move(1)});
-$("btnNitro").addEventListener("click",nitro);
-$("btnPause").addEventListener("click",function(){if(g)pause(!g.paused)});
-document.addEventListener("visibilitychange",function(){if(document.hidden&&g&&g.state==="run"&&!g.paused)pause(true)});
-$("btnStart").onclick=start;$("btnAgain").onclick=start;$("btnShare").onclick=share;
-$("nextLinks").innerHTML=LINKS.map(function(l){return '<a class="lk'+(l.hl?" hl":"")+'" href="'+l.u+'" target="_blank" rel="noopener"><b>'+l.t+'</b><span>'+l.d+'</span></a>'}).join("");
-$("footLinks").innerHTML=LINKS.map(function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener">'+l.t+'</a>'}).join("");
-updBest();
+};
+$("nextLinks").innerHTML=LINKS.map(function(l){return '<a class="lk'+(l.hl?" hl":"")+'" href="'+l.u+'"><b>'+l.t+'</b><span>'+l.d+'</span></a>'}).join("");
+$("footLinks").innerHTML=LINKS.map(function(l){return '<a href="'+l.u+'">'+l.t+'</a>'}).join("");
+badge();
 })();
 </script>
 </body>
