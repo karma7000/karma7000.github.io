@@ -58,7 +58,6 @@ input:focus{border-color:var(--blue)}
 .btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .seen{font-size:13px;color:var(--em-d);font-weight:700;margin-top:6px;min-height:1px}
-.rl{font-size:13px;font-weight:700;margin:10px 0 6px;color:var(--blue-d)}.rl small{font-weight:500;color:var(--mute);margin-left:4px}
 .hidden{display:none!important}
 /* report */
 .sum{background:linear-gradient(135deg,#0f1a2e,#1d3b6e);color:#fff;border:0}
@@ -173,10 +172,8 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
     <label class="f">수출 경험</label>
     <div class="chips" id="exps"></div>
     <label class="f">관심 지역 <small>(여러 개 선택 · 선택 안 하면 전체에서 추천)</small></label>
-    <p class="rl">국가로 고르기 <small>고른 나라만 바로 분석해요</small></p>
-    <div class="chips" id="regC"></div>
-    <p class="rl">대륙·권역으로 고르기 <small>그 안에서 맞는 나라를 순위로 추천해요</small></p>
-    <div class="chips" id="regA"></div>
+    <div class="chips" id="regs"></div>
+    <p class="note" style="margin-top:6px">나라를 고르면 그 나라만, 동남아·북미·유럽·중동을 고르면 그 안에서 맞는 나라를 순위로 알려 드려요.</p>
 
     <h2 style="margin-top:28px"><span class="no">3</span>준비 상태</h2>
     <p class="sub">이미 준비된 항목만 켜 주세요.</p>
@@ -502,7 +499,7 @@ function renderForm(){
   $("cats").innerHTML=CATS.map(function(c){return '<button type="button" class="cat" data-c="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'"><span class="e">'+c.e+'</span>'+c.n+'</button>'}).join("");
   $("goals").innerHTML=chipHtml(GOALS,state.goal,"g",false);
   $("exps").innerHTML=chipHtml(EXPS,state.exp,"x",false);
-  $("regC").innerHTML=chipHtml(REG_C,state.reg,"r",true);$("regA").innerHTML=chipHtml(REG_A,state.reg,"r",true);
+  $("regs").innerHTML=chipHtml(REG_C.concat(REG_A),state.reg,"r",true);
   $("toggles").innerHTML=PREP.map(function(p){return '<button type="button" class="tg" role="switch" data-p="'+p.id+'" aria-checked="'+(!!state.prep[p.id])+'"><span><b>'+p.n+'</b><small>'+p.d+'</small></span><span class="sw" aria-hidden="true"></span></button>'}).join("");
   $("pname").value=state.name||"";$("price").value=state.price?Number(state.price).toLocaleString("ko-KR"):"";
   seen();
