@@ -13,7 +13,7 @@
    "action": "1/8 마감 전 중소 브랜드 고객사에 신청 안내·사업계획서 작성 지원 패키지를 이번 주 안에 제안",
    "link": "https://www.exportvoucher.com/portal/board/boardList?bbs_id=1",
    "kakao": "Y",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "export-voucher-provider",
@@ -23,12 +23,42 @@
    "fit": "상",
    "status": "상시",
    "deadline": "",
-   "expected": "상시 모집(공지 확인 필요)",
+   "expected": "수시 신청, 선정 연 6회(13개 분야, 조사·일반컨설팅 포함)",
    "amount": "고객이 바우처로 제로투원 컨설팅 결제",
-   "action": "제로투원을 수행기관으로 등록 → 바우처 고객이 제로투원 컨설팅을 구매할 수 있게 됨. 2027 매출 핵심 구조",
-   "link": "https://www.exportvoucher.com/portal/board/boardList?bbs_id=1",
+   "action": "수출바우처 홈페이지 '수행기관 신청하기'에서 조사·일반컨설팅 분야 신청요건과 구비서류를 확인하고 서류 준비 시작",
+   "link": "https://www.exportvoucher.com/portal/board/boardView?bbs_id=1&ntt_id=8410",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "export-growth-package-2027-1",
+   "title": "2027 1차 수출성장패키지 (중기부 수출바우처)",
+   "agency": "중소벤처기업부·중진공",
+   "category": "수출·해외진출",
+   "fit": "상",
+   "status": "접수예정",
+   "deadline": "2027-01-15",
+   "expected": "신청 2026-12-30 ~ 2027-01-15, 약 2,000개사 선정(2차 2027-04)",
+   "amount": "기업당 최대 5천만~1.2억원, 매출 100억 미만은 국고보조 80%(1~2회차)",
+   "action": "12/30 공고가 열리면 대상 요건을 확인하고, 브랜드 고객사에 신청 안내와 사업계획서 자문 패키지를 제안",
+   "link": "https://www.mss.go.kr/common/board/Download.do?bcIdx=1073241&cbIdx=315&streFileNm=973aadea-0316-4a52-a757-093a8c2e85b9.pdf",
+   "kakao": "Y",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "export-base-voucher-2027",
+   "title": "2027 수출기반바우처 (내수·수출 초보기업)",
+   "agency": "중소벤처기업부",
+   "category": "수출·해외진출",
+   "fit": "상",
+   "status": "공고예정",
+   "deadline": "",
+   "expected": "2027-03(1차), 2027-06(2차) 접수 예정",
+   "amount": "1,000억원, 5,000개사 내외. 기업당 2천만원(최대 4천만원), 국고보조 80% 예정",
+   "action": "3월 접수 전까지 수출 초보 셀러 고객 명단을 만들고, 제로투원 수행기관 등록을 먼저 끝내기",
+   "link": "https://www.mss.go.kr/common/board/Download.do?bcIdx=1073241&cbIdx=315&streFileNm=973aadea-0316-4a52-a757-093a8c2e85b9.pdf",
+   "kakao": "N",
+   "checked": "2026-12-28"
   },
   {
    "id": "startup-integrated-2027",
@@ -43,7 +73,7 @@
    "action": "K-Startup 통합공고에서 초기창업패키지·모두의 창업 1~2월 공고 일정과 업력 요건 확인",
    "link": "https://www.k-startup.go.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "early-startup-2027",
@@ -53,42 +83,42 @@
    "fit": "상",
    "status": "공고예정",
    "deadline": "",
-   "expected": "2027-01~02 예상(2026년은 1/23 공고)",
-   "amount": "최대 1억원 내외 사업화자금",
-   "action": "업력 3년 이내면 1순위 지원. 'AI 기반 중화권·동남아 이커머스 진출 컨설팅' 사업계획서 초안을 12월에 미리 작성",
+   "expected": "2027-01 공고 예정(통합공고 계획 기준, 변동 가능. 2026년은 1/23 공고)",
+   "amount": "신규 모집 예산 469.2억원(기업당 한도는 세부 공고에서 확정)",
+   "action": "업력 3년 이내인지 확인하고, 'AI 기반 중화권·동남아 이커머스 진출 컨설팅' 사업계획서 초안을 1월 공고 전에 완성",
    "link": "https://www.kised.or.kr/menu.es?mid=a10205020000",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "modu-startup-2027",
-   "title": "모두의 창업 (예비창업패키지 통합 검토)",
+   "title": "모두의 창업 프로젝트",
    "agency": "중기부",
    "category": "창업·사업화",
    "fit": "하",
-   "status": "미확정",
+   "status": "공고예정",
    "deadline": "",
-   "expected": "2027 상반기, 운영 여부 미확정",
-   "amount": "미정",
-   "action": "이미 사업자가 있다면 대상 아닐 가능성 큼. 통합공고에서 대상 조건만 확인",
+   "expected": "2027-02~03 공고 예정(통합공고 계획 기준), 연 2회",
+   "amount": "총 4,411억원",
+   "action": "예비창업자와 다른 업종으로 창업하려는 기창업자가 대상. 2~3월 공고에서 이종 창업 요건만 확인",
    "link": "https://www.k-startup.go.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "sbiz-global-voucher-2027",
-   "title": "소상공인 글로벌시장 지원 (온라인 수출 단계별, 바우처)",
+   "title": "글로벌 소상공인 육성 (소상공인 글로벌시장 지원)",
    "agency": "소상공인시장진흥공단",
    "category": "이커머스·판로",
    "fit": "상",
    "status": "공고예정",
    "deadline": "",
-   "expected": "2027-01 예상(2026년 1차 1월)",
-   "amount": "업체당 최대 600만원 바우처",
-   "action": "제로투원 쇼피·라자다 스토어로 직접 신청. 사전에 소상공인확인서 발급 필요",
+   "expected": "2027-02 접수 예정(중기부 수출지원 통합공고)",
+   "amount": "95억원, 약 100개사(업체당 한도는 세부 공고에서 확정)",
+   "action": "소상공인확인서를 준비해 두고 2월 세부 공고에서 자체 쇼피 스토어 상품으로 신청 가능한지 확인",
    "link": "https://www.sbiz24.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "sbiz-overseas-platform-2027",
@@ -98,12 +128,12 @@
    "fit": "상",
    "status": "공고예정",
    "deadline": "",
-   "expected": "2027 1차 3월경 예상(2026 통합모집 11/24~12/8은 마감, 해외 온라인 플랫폼 판로지원 100억원·2,200개사)",
-   "amount": "활용지원 최대 437.5만원 마케팅비",
+   "expected": "2027-03 접수 예정(중기부 수출지원 통합공고)",
+   "amount": "100억원, 약 2,200개사(입점·광고·물류 지원)",
    "action": "이미 쇼피 입점 → '활용지원' 트랙. 동시에 크몽 고객(셀러)에게도 신청 안내 → 컨설팅 연계",
    "link": "https://www.sbiz24.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "kosmes-ecommerce-2027",
@@ -113,12 +143,12 @@
    "fit": "상",
    "status": "공고예정",
    "deadline": "",
-   "expected": "2027-01 공고 예상(394억원·약 5,000개사, 민간 자료 기준)",
-   "amount": "입점·마케팅 지원(쇼피 협력 이력)",
+   "expected": "2027-01 접수 예정(중기부 수출지원 통합공고, 고비즈코리아 신청)",
+   "amount": "394억원, 5,000개사 내외(글로벌 쇼핑몰 입점·마케팅, 물류)",
    "action": "1월 공고가 나오면 쇼피·라자다 입점 트랙을 확인하고, 크몽 셀러 고객에게 정부지원과 자동화 세팅을 묶은 패키지 공지",
-   "link": "https://www.kosmes.or.kr",
+   "link": "https://www.gobizkorea.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "online-sales-2027",
@@ -133,7 +163,7 @@
    "action": "국내 판매도 병행 시 신청. 고객 소상공인에게 안내 콘텐츠로 활용(블로그 소재)",
    "link": "https://fanfandaero.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "ai-voucher-2027",
@@ -148,7 +178,7 @@
    "action": "클로드코드 자동화 솔루션을 '공급기업'으로 등록 가능한지 공고 요건 확인(기술 요건 높음)",
    "link": "https://www.nipa.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "smart-factory-2027",
@@ -163,7 +193,7 @@
    "action": "제로투원 직접 대상 아님(제조기업). 제조업 고객사에 정보 전달용",
    "link": "https://www.smart-factory.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "sbiz-policy-fund-2027",
@@ -173,12 +203,12 @@
    "fit": "중",
    "status": "공고예정",
    "deadline": "",
-   "expected": "2027-01 예상(2027 소상공인 융자 4.55조원, 전년보다 약 35% 증가)",
-   "amount": "저금리 운영자금 대출",
-   "action": "운영자금 필요 시만. 매출 증빙이 적으면 한도 낮음 → 우선순위 낮게",
+   "expected": "통합공고 2026-12-29 발표 예정, 접수일은 자금별 공고 확인",
+   "amount": "총 4.55조원(전년보다 35.3% 증가), 6개 자금+이차보전으로 개편",
+   "action": "운영자금이 필요할 때만 검토. 선착순 대신 정책우선도 평가로 바뀌므로 12/29 통합공고에서 대상 조건 확인",
    "link": "https://ols.semas.or.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "id": "kotra-shopee",
@@ -193,7 +223,37 @@
    "action": "중화권·동남아 무역관 공고를 주 1회 확인. 대만·홍콩 공고는 경력과 직결",
    "link": "https://www.kotra.or.kr",
    "kakao": "N",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "sbiz-integrated-2027",
+   "title": "2027 소상공인 지원사업·융자 통합공고",
+   "agency": "중소벤처기업부 / 소진공",
+   "category": "이커머스·판로",
+   "fit": "중",
+   "status": "공고예정",
+   "deadline": "",
+   "expected": "2026-12-29 공고, 세부 사업은 12-30부터 순차 공고",
+   "amount": "7개 분야 25개 사업, 중기부 소관 4.8조원",
+   "action": "12/29 소상공인24에서 통합공고문을 내려받아 신청할 사업과 접수월을 달력에 표시",
+   "link": "https://www.sbiz24.kr",
+   "kakao": "N",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "kotra-export-star-2027",
+   "title": "2027 글로벌 수출스타",
+   "agency": "산업통상부 / KOTRA",
+   "category": "수출·해외진출",
+   "fit": "하",
+   "status": "접수중",
+   "deadline": "2027-01-15",
+   "expected": "신청 2026-12-28 ~ 2027-01-15 18시",
+   "amount": "매칭펀드형 사업비 기업당 최대 2억원",
+   "action": "제로투원 직접 대상 아님(강소·중견기업). 규모 있는 브랜드 고객사에 정보 전달용",
+   "link": "https://www.exportvoucher.com/portal/board/boardView?bbs_id=1&ntt_id=13434",
+   "kakao": "N",
+   "checked": "2026-12-28"
   },
   {
    "id": "sbiz-cert",
@@ -208,7 +268,7 @@
    "action": "오늘 중소기업현황정보시스템에서 소상공인(중소기업)확인서를 온라인으로 발급받아 PDF로 보관(무료)",
    "link": "https://sminfo.mss.go.kr",
    "kakao": "Y",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   }
  ]
 }
