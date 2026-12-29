@@ -20,7 +20,7 @@ Zero to One Company의 기존 홈페이지([zero-to-one-landing](https://karma70
 | 코드 구조 | 단일 CSS 파일 | `css/`, `js/`, `assets/` 분리 |
 | SEO | meta 최소 | OG/Twitter 카드, JSON-LD, sitemap.xml, robots.txt |
 | 접근성 | 이모지 아이콘, 낮은 대비 | Semantic HTML, skip link, aria 속성, SVG 아이콘 |
-| 기능 | 카카오톡/전화/이메일 링크 | **동일 링크 100% 유지** (변경 없음) + AI 진단 서비스 연동 |
+| 기능 | 카카오톡/전화/이메일 링크 | **동일 링크 100% 유지** (변경 없음) |
 | 스크롤 성능 | nav에 `backdrop-filter` 상시 적용, 카드 hover에서 `box-shadow` 직접 애니메이션 | `backdrop-filter` 제거(불투명 배경), 카드 그림자는 opacity 트랜지션 pseudo-element로 전환, scroll 리스너 rAF 쓰로틀링 |
 
 기존 사이트에 없던 정보(마켓플레이스 플랫폼별 세부 서비스, 9개국 B2B 진출 서비스 목록, 글로벌 비즈니스 자문 항목)는
@@ -28,20 +28,10 @@ Zero to One Company의 기존 홈페이지([zero-to-one-landing](https://karma70
 
 ### 무료 진단 앱과 방한 비즈니스 (2026-12-23)
 
-- `app/`: 설치 없이 쓰는 무료 진단. 첫 화면과 홈페이지(`data-quick` 폼)는 제품명·가격만 받아 `app/#quick?name=…&price=…`로 결과를 연다. 서버와 유료 API 없이 브라우저에서만 계산합니다. 점수 없이 항목별 상태를 보여 주며, 국가·기본 자료는 `app/data.js`, 제품군별 문구와 추가 국가는 `app/guide.js`에서 수정합니다.
+- 무료 웹앱은 `export-diagnosis/`, `china-sourcing/`, `export-game/`, `zero-rush/` 4종만 운영합니다. 각 페이지의 `LINKS`에는 홈페이지와 이 4종만 넣습니다.
+- `app/`, `sourcing-game/`: 2026-12-29 종료. 옛 링크용 자동 이동만 남겼습니다.
 - `tourism.html`: 관광통역 × 글로벌 비즈니스 소개. 대표가 관광통역안내사(중국어) 자격을 보유합니다. 여행업 등록 전에는 등록 여행사 제휴 문구를 유지합니다.
 - `ai-diagnosis.html`: 2026-12-28 메뉴에서 제거. 이미 공유된 링크를 위해 `export-diagnosis/`로 자동 이동만 합니다. 홈페이지 `data-quick` 폼도 `export-diagnosis/`로 연결합니다.
-
-### AI 해외진출 진단 서비스 연동
-
-Zero to One Company가 별도로 운영 중인 **AI 해외진출 진단 서비스**([zero-to-one-ai-report.vercel.app](https://zero-to-one-ai-report.vercel.app), 저장소: `karma7000/zero-to-one-ai-report`)를
-`ai-diagnosis.html` 신규 페이지와 홈/서비스/문의 페이지 곳곳에 연결했습니다.
-
-- 국가·제품 정보를 입력하면 AI가 해외진출 매력도·이커머스/오프라인 채널·사업성을 분석 (건당 20,000원, Toss Payments 결제)
-- 정식 컨설팅과의 관계를 "AI 진단(빠른 자가진단) → 정식 컨설팅(심층 실행 파트너십)"으로 명확히 구분해 안내
-- 리포트 예시 화면(매력도 스코어·채널 적합도 바)은 실제 수치가 아닌 **UI 설명용 목업**이며, 실제 예시 리포트는 [샘플 리포트](https://zero-to-one-ai-report.vercel.app/sample) 링크로 직접 확인 가능
-
-> 이 AI 서비스는 별도 Next.js 프로젝트로 이미 배포되어 있으며, 이 저장소(v2 정적 사이트)의 일부가 아닙니다. 링크로만 연결됩니다.
 
 ---
 

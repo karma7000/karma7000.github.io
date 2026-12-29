@@ -113,7 +113,7 @@
   /* 두 칸 무료 진단 → 앱 결과 화면. 입력값은 # 뒤에 붙여 서버로 전송되지 않게 한다 */
   document.querySelectorAll("[data-quick]").forEach(function (form) {
     var name = form.querySelector("[data-q=name]"), price = form.querySelector("[data-q=price]");
-    var base = form.getAttribute("data-quick") || "app/", cur = form.querySelector("[data-q=cur]"); /* 영문·중문은 통화를 함께 넘긴다 */
+    var base = form.getAttribute("data-quick") || "export-diagnosis/", cur = form.querySelector("[data-q=cur]"); /* 영문·중문은 통화를 함께 넘긴다 */
     if (!cur) price.addEventListener("input", function () {
       var n = price.value.replace(/[^0-9]/g, "").slice(0, 12);
       price.value = n ? Number(n).toLocaleString("ko-KR") : "";
