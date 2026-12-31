@@ -235,6 +235,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}footer nav a{color:#fff;font
 <div class="toast" id="toast" role="status"></div>
 
 <script src="/js/z21-sound.js?v=1"></script>
+<script src="/export-game/questions.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -324,6 +325,9 @@ var GQ=[
  ["공장이 받는 최소 주문 수량을 뜻하는 말은?","MOQ","CEO","ETA","MOQ는 단가와 재고 부담을 함께 결정합니다."],
  ["수출 대금의 환율 변동 위험을 줄이는 방법은?","환변동보험","화재보험","여행자보험","한국무역보험공사의 환변동보험 등을 활용할 수 있습니다."]
 ];
+/* questions.js의 추가 문제를 합칩니다 */
+var XQ=window.Z21_BOARD_Q||{};
+Object.keys(CT).forEach(function(k){CT[k].q=CT[k].q.concat(XQ[k]||[])});GQ=GQ.concat(XQ.GQ||[]);
 var TILES=["START","VN","PH","CARD","TH","ID","CUSTOMS","MY","SG","CARD","TW","HK","EXPO","CN","JP","TAX","SA","AE","AIR","FR","DE","CARD","GB","US"];
 var SPT={START:["인천","🚩"],CARD:["황금열쇠","🔑"],CUSTOMS:["세관","🛃"],EXPO:["상담회","🤝"],TAX:["관세","🧾"],AIR:["공항","✈️"]};
 /* 황금열쇠: e 그림, t 제목, d 설명, m 돈, mv 칸 이동, go 특정 칸으로, keep 보관 카드, each 다른 회사에게 받는 돈, free 무료 건설, fix 건물 한 채당 비용 */
@@ -366,7 +370,7 @@ function msg(m){$("msg").textContent=m}
 
 function newGame(){
   run++;fast=false;$("btnSpeed").textContent="⏩ CPU 빠르게";
-  G={round:1,turn:0,own:{},learn:[],visited:[],qs:{},gq:[],cards:[],right:0,total:0,view:0,
+  G={round:1,turn:0,own:{},learn:[],visited:[],cards:[],right:0,total:0,view:0,
     p:[{n:"제로투원(나)",e:"🧑‍✈️",c:"var(--p0)",m:START,at:0,skip:0},{n:"판다무역",e:"🐼",c:"var(--p1)",m:START,at:0,skip:0,cpu:.62},{n:"타이거상사",e:"🐯",c:"var(--p2)",m:START,at:0,skip:0,cpu:.72}]};
   G.p.forEach(function(p){p.keep=[];p.sm=p.m;p.d=0;p.st={fin:0,fout:0,sal:0,save:0,etc:0,bld:0}});
   $("log").innerHTML="";$("modal").innerHTML="";build();draw();show("sGame");SND.hold(false);SND.music(null);SND.music("board");SND.sfx("fly");log("인천에서 세 회사가 출발합니다!");loop();
@@ -420,10 +424,14 @@ function info(k){
 function modal(h){$("modal").innerHTML='<div class="modal" role="dialog" aria-modal="true"><div class="box">'+h+'</div></div>';var b=$("modal").querySelector("button");if(b)b.focus({preventScroll:true})}
 /* 버튼 중 하나를 누를 때까지 기다립니다 */
 function ask(h){modal(h);var r=run;return new Promise(function(ok){$("modal").onclick=function(e){var b=e.target.closest("[data-v]");if(b&&r===run){$("modal").onclick=null;$("modal").innerHTML="";ok(b.dataset.v)}}})}
-function nextQ(k){
-  if(k){if(!G.qs[k]||!G.qs[k].length)G.qs[k]=shuffle(CT[k].q);return G.qs[k].pop()}
-  if(!G.gq.length)G.gq=shuffle(GQ);return G.gq.pop();
+/* 이 기기에서 이미 본 문제는 빼고 무작위로 뽑습니다. 다 봤으면 최근에 본 절반만 빼고 다시 섞습니다 */
+function pickQ(key,pool){
+  var all=saved.seen||(saved.seen={}),s=Array.isArray(all[key])?all[key]:[];
+  function fresh(){return pool.filter(function(q){return s.indexOf(q[0])<0})}
+  var c=fresh();if(!c.length){s=s.slice(-Math.floor(pool.length/2));c=fresh()}
+  var q=c[Math.floor(Math.random()*c.length)];s.push(q[0]);all[key]=s;save();return q;
 }
+function nextQ(k){return k?pickQ(k,CT[k].q):pickQ("GQ",GQ)}
 function quiz(k,title,sub){
   var q=nextQ(k),c=k&&CT[k],os=shuffle([q[1],q[2],q[3]]),r=run;
   modal('<div class="big">'+(c?c.e:"🛃")+'</div><h3>'+title+'</h3><p class="s">'+sub+'</p><p class="q">Q. '+esc(q[0])+'</p>'+os.map(function(o){return '<button class="opt">'+esc(o)+'</button>'}).join("")+'<div id="ex"></div>');

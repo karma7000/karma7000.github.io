@@ -192,6 +192,7 @@ footer nav a{color:#fff;text-decoration:none;font-weight:700}
 <div class="toast" id="toast"></div>
 
 <script src="/js/z21-sound.js?v=1"></script>
+<script src="/zero-rush/questions.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -234,6 +235,8 @@ var STAGES=[
   quiz:[["FTA 특혜관세를 받으려면?","원산지증명서","사업자등록증","협정별 원산지 기준을 충족하고 원산지증명을 갖춰야 합니다."],["EU 화장품 신고 포털은?","CPNP","FDA","EU는 책임자(RP)를 지정하고 CPNP에 신고합니다."],["관세율을 정하는 번호는?","HS코드","바코드","HS코드가 달라지면 관세율과 필요한 인증도 달라집니다."]],
   boss:{e:"🧱",n:"관세 장벽",hp:145,sol:"실전에선: HS코드 확인과 FTA 원산지증명으로 관세를 줄이고, 관세까지 넣은 가격표를 만듭니다.",svc:"가격·마진 설계",after:"장벽 너머로 뉴욕의 불빛이 보여요. 바이어가 손을 흔들고 있어요!"}}
 ];
+/* questions.js의 추가 문제를 합칩니다 */
+(window.Z21_RUSH_Q||[]).forEach(function(a,i){if(STAGES[i])STAGES[i].quiz=STAGES[i].quiz.concat(a)});
 var EN={
  bomb:{e:"💣",hp:1,sc:100,r:16},
  drop:{e:"📉",hp:1,sc:120,r:16},
@@ -254,17 +257,25 @@ function setup(){var d=Math.min(window.devicePixelRatio||1,2);cv.width=W*d;cv.he
 function rnd(a,b){return a+Math.random()*(b-a)}
 
 function newGame(){
-  g={stage:0,t:0,qset:[],x:W/2,y:H-90,tx:null,ty:null,lives:3,inv:0,shield:0,boost:0,weap:1,maxWeap:1,fire:0,score:0,kills:0,
+  g={stage:0,t:0,x:W/2,y:H-90,tx:null,ty:null,lives:3,inv:0,shield:0,boost:0,weap:1,maxWeap:1,fire:0,score:0,kills:0,
      bul:[],eb:[],en:[],items:[],parts:[],pops:[],stars:[],spawn:1,boss:null,bossDown:[],tipsGot:[],gate:null,qN:0,qOk:0,qTot:0,weak:0,infoN:0,learn:[],state:"run",paused:false,shake:0};
   for(var i=0;i<60;i++)g.stars.push({x:Math.random()*W,y:Math.random()*H,z:rnd(.3,1)});
 }
+/* 이 기기에서 이미 본 문제는 빼고 무작위로 뽑습니다. 다 봤으면 최근에 본 절반만 빼고 다시 섞습니다 */
+function pickQ(key,pool){
+  var all=saved.seen||(saved.seen={}),s=Array.isArray(all[key])?all[key]:[];
+  function fresh(){return pool.filter(function(q){return s.indexOf(q[0])<0})}
+  var c=fresh();if(!c.length){s=s.slice(-Math.floor(pool.length/2));c=fresh()}
+  var q=c[Math.floor(Math.random()*c.length)];s.push(q[0]);all[key]=s;save();return q;
+}
 function brief(){
   var S=STAGES[g.stage];g.state="brief";
-  g.qset=S.quiz.slice().sort(function(){return Math.random()-.5}).slice(0,2);g.qN=0;g.weak=0;g.infoN=0;draw();SND.hold(false);SND.music("story");
+  g.qN=0;g.weak=0;g.infoN=0;draw();SND.hold(false);SND.music("story");
   ovl('<div class="ch">'+S.ch+'</div><h3>'+S.tt+'</h3><div class="talk">'+S.talk.map(function(t){return '<div class="tk'+(t[3]?" boss":"")+'"><i>'+t[0]+'</i><div><b>'+t[1]+'</b>'+t[2]+'</div></div>'}).join("")+'</div><button class="btn" id="btnFly">✈️ 비행 시작</button>');
 }
 function startGate(){
-  var q=g.qset[g.qN++],left=Math.random()<.5;
+  var q=pickQ(g.stage,STAGES[g.stage].quiz),left=Math.random()<.5;
+  g.qN++;
   g.gate={q:q,l:left?q[1]:q[2],r:left?q[2]:q[1],ok:left?0:1,y:150,t:0};
   $("tip").classList.remove("on");
   $("qbar").innerHTML="<small>🚪 퀴즈 게이트 · 정답 쪽으로 이동!</small>"+q[0];$("qbar").classList.remove("hidden");buzz(40);SND.sfx("gate");
@@ -362,7 +373,7 @@ function update(dt){
     if(g.gate){
       var Q=g.gate;Q.t+=dt;if(Q.t>1.6)Q.y+=88*dt;
       if(Q.y>=g.y-6)endGate();
-    }else if(g.qN<g.qset.length&&g.t>(g.qN?S.dur*0.72:S.dur*0.3)){if(!g.en.length&&!g.eb.length)startGate();}
+    }else if(g.qN<2&&g.t>(g.qN?S.dur*0.72:S.dur*0.3)){if(!g.en.length&&!g.eb.length)startGate();}
     else if(g.t<S.dur){
       if(g.infoN<S.info.length&&g.t>3+g.infoN*S.dur*0.36){SND.sfx("radio");say("📡 하나의 무전<br><span style='font-weight:600'>"+S.info[g.infoN++]+"</span>",3800)}
       g.spawn-=dt;if(g.spawn<=0){spawnWave();g.spawn=Math.max(0.45,1.05-g.stage*0.15-g.t*0.008)}}
